@@ -96,7 +96,8 @@ const MAGIC_CARDS = [
   },
   {
     card: { rank: Rank.TEN, suit: Suit.DIAMONDS },
-    effect: 'Plays on any card and burns the pile.',
+    effect:
+      'Plays on any card and burns the pile out of the game. You then play again.',
   },
 ] as const satisfies { card: StandardPlayingCard; effect: string }[];
 
@@ -125,15 +126,9 @@ function MagicCardsSlide() {
         </TableBody>
       </Table>
       <p>
-        The symbol in the corner of each magic card shows what it does. Several
-        5s in a row are all invisible, and a 5 on a 7 keeps the 7&apos;s effect
-        going.
-      </p>
-      <p>
-        A burn takes every card in the discard pile out of the game. Four
-        matching cards in a row, such as four Queens, burn it too, across any
-        number of plays and players and even with 5s between them. Whoever burnt
-        the pile draws back up, then plays again onto the empty pile.
+        Four matching cards in a row, such as four Queens, burn the pile too,
+        even with 5s between them. Several 5s in a row are all invisible, and a
+        5 on a 7 keeps the 7&apos;s effect going.
       </p>
     </HowToSlide>
   );
