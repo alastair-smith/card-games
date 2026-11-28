@@ -19,6 +19,7 @@ import {
   type ReactionEmoji,
   reactionEmojis,
 } from '~/types/games/shithead';
+import { HowToDialog } from '../how-to';
 import { PlayArea } from '../play-area';
 import { PlayerArea } from '../player-area';
 import { TurnAnnouncement, TurnStatus } from '../turn-status';
@@ -82,6 +83,7 @@ export default function Game({
   return (
     <GameLayout
       gameType={GameType.SHITHEAD}
+      actions={<HowToDialog />}
       className='not-prose w-full overflow-hidden px-2 pb-2'
     >
       <TurnAnnouncement gameStage={gameStage} players={players} />
