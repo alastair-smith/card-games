@@ -12,7 +12,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const SLIDE_COUNT = 6;
+const SLIDE_COUNT = 4;
 
 /** Opens the dialog and moves to the slide, checking it has that title. */
 const showSlide = async (
@@ -41,24 +41,16 @@ export const Summary: Story = {
   play: ({ canvasElement }) => showSlide(canvasElement, 1, 'Summary'),
 };
 
-export const Swapping: Story = {
-  play: ({ canvasElement }) => showSlide(canvasElement, 2, 'Swapping cards'),
-};
-
 export const TakingATurn: Story = {
-  play: ({ canvasElement }) => showSlide(canvasElement, 3, 'Taking a turn'),
+  play: ({ canvasElement }) => showSlide(canvasElement, 2, 'Taking a turn'),
 };
 
 // The table of magic cards, the widest slide
 export const MagicCards: Story = {
-  play: ({ canvasElement }) => showSlide(canvasElement, 4, 'Magic cards'),
-};
-
-export const Burning: Story = {
-  play: ({ canvasElement }) => showSlide(canvasElement, 5, 'Burning the pile'),
+  play: ({ canvasElement }) => showSlide(canvasElement, 3, 'Magic cards'),
 };
 
 export const PlayingOut: Story = {
   play: ({ canvasElement }) =>
-    showSlide(canvasElement, 6, 'Playing out your cards'),
+    showSlide(canvasElement, 4, 'Playing out your cards'),
 };

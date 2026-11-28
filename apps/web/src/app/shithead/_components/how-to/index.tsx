@@ -25,29 +25,17 @@ function SummarySlide() {
         down, 3 face up on top of them, and 3 in their hand.
       </p>
       <p>
+        Before the first turn, everyone can swap any of their hand cards with
+        their face-up cards, as often as they like. Confirm when you&apos;re
+        done, and the game starts once everyone has.
+      </p>
+      <p>
         Take turns playing cards that match or beat the top of the discard pile.
         Magic cards bend the rules, and a burn clears the pile away.
       </p>
       <p>
         Once you have no cards left you&apos;re out. The game ends when only one
         player still has cards, and they come last.
-      </p>
-    </HowToSlide>
-  );
-}
-
-function SwappingSlide() {
-  return (
-    <HowToSlide title='Swapping cards'>
-      <p>
-        Before the first turn, everyone swaps at the same time. Switch any of
-        your hand cards with your face-up cards, as often as you like. Everyone
-        can see each other&apos;s face-up cards change as they swap.
-      </p>
-      <p>
-        Confirm when you&apos;re done, whether or not you swapped anything. Once
-        confirmed your cards are locked in, and the game starts when everyone
-        has confirmed.
       </p>
     </HowToSlide>
   );
@@ -141,27 +129,11 @@ function MagicCardsSlide() {
         5s in a row are all invisible, and a 5 on a 7 keeps the 7&apos;s effect
         going.
       </p>
-    </HowToSlide>
-  );
-}
-
-function BurningSlide() {
-  return (
-    <HowToSlide title='Burning the pile'>
       <p>
-        A burn takes every card in the discard pile out of the game. It happens
-        when:
-      </p>
-      <ul className='list-disc list-inside flex flex-col gap-1'>
-        <li>Someone plays a 10.</li>
-        <li>
-          Four matching cards, such as four Queens, land in a row across any
-          number of plays and players. 5s in between don&apos;t break the run.
-        </li>
-      </ul>
-      <p>
-        Whoever burnt the pile draws back up, then plays again onto the empty
-        pile.
+        A burn takes every card in the discard pile out of the game. Four
+        matching cards in a row, such as four Queens, burn it too, across any
+        number of plays and players and even with 5s between them. Whoever burnt
+        the pile draws back up, then plays again onto the empty pile.
       </p>
     </HowToSlide>
   );
@@ -200,10 +172,8 @@ export function HowToDialog() {
   return (
     <HowToDialogBase gameType={GameType.SHITHEAD}>
       <SummarySlide />
-      <SwappingSlide />
       <TakingATurnSlide />
       <MagicCardsSlide />
-      <BurningSlide />
       <PlayingOutSlide />
     </HowToDialogBase>
   );
