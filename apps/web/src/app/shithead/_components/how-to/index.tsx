@@ -60,7 +60,7 @@ function TakingATurnSlide() {
       <ol className='list-decimal list-inside flex flex-col gap-1'>
         <li>
           <span className='font-medium'>
-            Play one or more cards of the same rank.
+            Play one card, or several matching cards such as three 8s.
           </span>
           <ul className='list-disc list-inside ml-4 mt-0.5 flex flex-col gap-0.5'>
             <li>
@@ -95,7 +95,7 @@ const MAGIC_CARDS = [
   {
     card: { rank: Rank.TWO, suit: Suit.CLUBS },
     effect:
-      'Plays on any card and resets the pile, so the next player can play any card.',
+      'Plays on any card and brings the pile back down to the lowest card, so the next player can play any card.',
   },
   {
     card: { rank: Rank.FIVE, suit: Suit.HEARTS },
@@ -155,8 +155,8 @@ function BurningSlide() {
       <ul className='list-disc list-inside flex flex-col gap-1'>
         <li>Someone plays a 10.</li>
         <li>
-          Four cards of the same rank land in a row, across any number of plays
-          and players. 5s in between don&apos;t break the run.
+          Four matching cards, such as four Queens, land in a row across any
+          number of plays and players. 5s in between don&apos;t break the run.
         </li>
       </ul>
       <p>
@@ -178,8 +178,8 @@ function PlayingOutSlide() {
         </li>
         <li>
           <span className='font-medium'>Your face-up cards</span>, once your
-          hand is empty. If none of them can be played, choose one to pick up
-          along with the discard pile.
+          hand is empty. If none of them can be played, still play one, or
+          several matching cards, and pick them up along with the discard pile.
         </li>
         <li>
           <span className='font-medium'>Your face-down cards</span>, once the
@@ -188,8 +188,9 @@ function PlayingOutSlide() {
         </li>
       </ol>
       <p>
-        Picking up puts cards back in your hand, so play those before going back
-        to the cards on the table.
+        So on the table, you pick up by playing a card that can&apos;t go down,
+        rather than by choosing the discard pile. Picking up puts cards back in
+        your hand, so play those before going back to the table.
       </p>
     </HowToSlide>
   );

@@ -48,5 +48,12 @@ export const LastSlide: Story = {
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
 
     await expect(screen.getByText('3 of 3')).toBeInTheDocument();
+    await expect(
+      screen.queryByRole('button', { name: 'Next' }),
+    ).not.toBeInTheDocument();
+    // Beside the dialog's own X close button
+    await expect(screen.getAllByRole('button', { name: 'Close' })).toHaveLength(
+      2,
+    );
   },
 };

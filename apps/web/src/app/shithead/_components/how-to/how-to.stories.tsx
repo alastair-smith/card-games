@@ -35,6 +35,11 @@ export const MagicCards: Story = {
       await userEvent.click(screen.getByRole('button', { name: 'Next' }));
     }
 
+    // Every slide stays in the page, so check the magic cards are on this one
+    const slide = screen.getByRole('group', { name: '4 of 6' });
     await expect(screen.getByText('4 of 6')).toBeInTheDocument();
+    await expect(
+      within(slide).getByRole('heading', { name: 'Magic cards' }),
+    ).toBeInTheDocument();
   },
 };
