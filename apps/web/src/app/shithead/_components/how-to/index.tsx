@@ -125,11 +125,6 @@ function MagicCardsSlide() {
           ))}
         </TableBody>
       </Table>
-      <p>
-        Four matching cards in a row, such as four Queens, burn the pile too,
-        even with 5s between them. Several 5s in a row are all invisible, and a
-        5 on a 7 keeps the 7&apos;s effect going.
-      </p>
     </HowToSlide>
   );
 }
