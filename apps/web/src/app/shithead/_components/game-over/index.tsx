@@ -6,6 +6,7 @@ import {
 } from '~/components/player-tag';
 import { GameType } from '~/types/game';
 import { FINISHING_POSITIONS } from '~/utils/shithead/finishing-positions';
+import { HowToDialog } from '../how-to';
 import { buildShareText, type GameOverPlayer, sortByFinish } from './share';
 
 type GameOverProps = {
@@ -23,6 +24,7 @@ export default function GameOver({ players }: GameOverProps) {
       isUserWinner={winner?.isUser ?? false}
       loserEmoji='💩'
       shareText={() => buildShareText(players)}
+      actions={<HowToDialog />}
     >
       <div className='flex justify-center'>
         <ol

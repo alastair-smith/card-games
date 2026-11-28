@@ -1,5 +1,6 @@
 'use client';
 
+import { HowToDialog } from '~/app/shithead/_components/how-to';
 import LobbyView, {
   type GameLobbyViewProps,
 } from '~/components/lobby/lobby-view';
@@ -12,6 +13,7 @@ export default function ShitheadLobbyView(props: GameLobbyViewProps) {
       gameType={GameType.SHITHEAD}
       minPlayers={MIN_PLAYERS}
       maxPlayers={MAX_PLAYERS}
+      actions={<HowToDialog />}
       {...props}
     />
   );

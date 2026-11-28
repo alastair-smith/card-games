@@ -1,29 +1,8 @@
-'use client';
-
+import { ClubIcon, DiamondIcon, HeartIcon, SpadeIcon } from 'lucide-react';
 import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ClubIcon,
-  DiamondIcon,
-  HeartIcon,
-  SpadeIcon,
-} from 'lucide-react';
-import type React from 'react';
-import { Button } from '~/components/ui/button';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  useCarousel,
-} from '~/components/ui/carousel';
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '~/components/ui/dialog';
+  HowToDialog as HowToDialogBase,
+  HowToSlide,
+} from '~/components/how-to';
 import { PlayingCard } from '~/components/ui/playing-card';
 import {
   Table,
@@ -41,12 +20,12 @@ import {
   Suit,
   suitColorClass,
 } from '~/types/cards';
+import { GameType } from '~/types/game';
 import { cn } from '~/utils/cn';
 
 function OverviewSlide() {
   return (
-    <section className='flex flex-col gap-1'>
-      <h3 className='text-base/relaxed font-semibold'>Summary</h3>
+    <HowToSlide title='Summary'>
       <p>
         Yaniv is a fast card game where the smallest hand wins. Shed your cards,
         and draw carefully from the deck or discard pile to make your hand total
@@ -62,14 +41,13 @@ function OverviewSlide() {
         Once a player reaches a total score over 100 the game ends and the
         player with the lowest total score wins!
       </p>
-    </section>
+    </HowToSlide>
   );
 }
 
 function CardValuesSlide() {
   return (
-    <section className='flex flex-col gap-1'>
-      <h3 className='text-base/relaxed font-semibold'>Card values</h3>
+    <HowToSlide title='Card values'>
       <Table rootClassName='overflow-x-clip'>
         <TableCaption className='sr-only'>Points per card</TableCaption>
         <TableHeader>
@@ -161,14 +139,13 @@ function CardValuesSlide() {
           </TableRow>
         </TableBody>
       </Table>
-    </section>
+    </HowToSlide>
   );
 }
 
 function TakingATurnSlide() {
   return (
-    <section className='flex flex-col gap-1'>
-      <h3 className='text-base/relaxed font-semibold'>Taking a turn</h3>
+    <HowToSlide title='Taking a turn'>
       <ol className='list-decimal list-inside flex flex-col gap-1'>
         <li>
           <span className='font-medium'>
@@ -354,14 +331,13 @@ function TakingATurnSlide() {
           </ul>
         </li>
       </ol>
-    </section>
+    </HowToSlide>
   );
 }
 
 function CallingYanivSlide() {
   return (
-    <section className='flex flex-col gap-1'>
-      <h3 className='text-base/relaxed font-semibold'>Calling Yaniv</h3>
+    <HowToSlide title='Calling Yaniv'>
       <p>
         At the end of your turn, if your hand totals 7 or less, you can call
         &apos;Yaniv&apos; to signal the end of the round. Every other player
@@ -371,14 +347,13 @@ function CallingYanivSlide() {
         Be careful calling &apos;Yaniv&apos; with a high hand total as you will
         get penalised if someone else calls it with a lower total.
       </p>
-    </section>
+    </HowToSlide>
   );
 }
 
 function ScoringSlide() {
   return (
-    <section className='flex flex-col gap-1'>
-      <h3 className='text-base/relaxed font-semibold'>Scoring</h3>
+    <HowToSlide title='Scoring'>
       <ul className='list-disc list-inside flex flex-col gap-1'>
         <li>
           At the end of each round each player scores the total value of cards
@@ -397,113 +372,18 @@ function ScoringSlide() {
           the lowest total score wins.
         </li>
       </ul>
-    </section>
+    </HowToSlide>
   );
-}
-
-const SLIDE_COMPONENTS: Array<() => React.JSX.Element> = [
-  OverviewSlide,
-  TakingATurnSlide,
-  CardValuesSlide,
-  CallingYanivSlide,
-  ScoringSlide,
-];
-
-const SLIDE_COUNT = SLIDE_COMPONENTS.length;
-
-function SlideNav({ lastSlideAction }: { lastSlideAction?: React.ReactNode }) {
-  const { scrollPrev, scrollNext, canScrollPrev, selectedIndex } =
-    useCarousel();
-
-  const isLast = selectedIndex === SLIDE_COUNT - 1;
-
-  return (
-    // Fixed thirds so the counter stays centred as the side buttons come and go.
-    <div className='grid grid-cols-3 items-center w-full'>
-      <div className='justify-self-start'>
-        {canScrollPrev && (
-          <Button variant='secondary' size='sm' onClick={scrollPrev}>
-            <ArrowLeftIcon /> Previous
-          </Button>
-        )}
-      </div>
-      <span
-        aria-live='polite'
-        className='justify-self-center text-sm text-muted-foreground'
-      >
-        {selectedIndex + 1} of {SLIDE_COUNT}
-      </span>
-      <div className='justify-self-end'>
-        {isLast ? (
-          lastSlideAction
-        ) : (
-          <Button variant='secondary' size='sm' onClick={scrollNext}>
-            Next <ArrowRightIcon />
-          </Button>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function SlideDeck({
-  className,
-  lastSlideAction,
-}: {
-  className?: string | undefined;
-  lastSlideAction?: React.ReactNode;
-}) {
-  return (
-    <Carousel
-      aria-label='How to play Yaniv'
-      className={cn('flex flex-col gap-4 w-full min-h-0', className)}
-    >
-      <div className='flex-1 min-h-0 overflow-y-auto'>
-        <CarouselContent>
-          {SLIDE_COMPONENTS.map((SlideContent, index) => (
-            <CarouselItem
-              key={SlideContent.name}
-              aria-label={`${index + 1} of ${SLIDE_COUNT}`}
-            >
-              <SlideContent />
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-      </div>
-      <SlideNav lastSlideAction={lastSlideAction} />
-    </Carousel>
-  );
-}
-
-export function HowTo({ className }: { className?: string }) {
-  return <SlideDeck className={className} />;
 }
 
 export function HowToDialog() {
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button size='sm' variant='secondary'>
-          How to play
-        </Button>
-      </DialogTrigger>
-      <DialogContent
-        className='sm:max-w-4xl max-h-[90dvh] flex flex-col overflow-hidden'
-        aria-describedby={undefined}
-      >
-        <DialogHeader>
-          <DialogTitle>How to play Yaniv</DialogTitle>
-        </DialogHeader>
-
-        <SlideDeck
-          className='flex-1'
-          lastSlideAction={
-            <DialogClose asChild>
-              <Button size='sm'>Close</Button>
-            </DialogClose>
-          }
-        />
-      </DialogContent>
-    </Dialog>
+    <HowToDialogBase gameType={GameType.YANIV}>
+      <OverviewSlide />
+      <TakingATurnSlide />
+      <CardValuesSlide />
+      <CallingYanivSlide />
+      <ScoringSlide />
+    </HowToDialogBase>
   );
 }
