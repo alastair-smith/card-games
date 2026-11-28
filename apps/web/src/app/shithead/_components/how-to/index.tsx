@@ -31,7 +31,8 @@ function SummarySlide() {
       </p>
       <p>
         Take turns playing cards that match or beat the top of the discard pile.
-        Magic cards bend the rules, and a burn clears the pile away.
+        Magic cards bend the rules, and burning removes the discard cards from
+        the game.
       </p>
       <p>
         Once you have no cards left you&apos;re out. The game ends when only one
