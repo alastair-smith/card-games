@@ -48,32 +48,22 @@ function TakingATurnSlide() {
       <ol className='list-decimal list-inside flex flex-col gap-1'>
         <li>
           <span className='font-medium'>
-            Play one card, or several matching cards such as three 8s.
-          </span>
-          <ul className='list-disc list-inside ml-4 mt-0.5 flex flex-col gap-0.5'>
-            <li>
-              They must match or beat the top of the discard pile, unless a
-              magic card says otherwise. Any card can go on an empty pile.
-            </li>
-            <li>
-              From lowest to highest: 2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen,
-              King, Ace.
-            </li>
-            <li>If you can play, you must.</li>
-          </ul>
+            Play one card, or several matching cards
+          </span>{' '}
+          such as three 8s. They must match or beat the top of the pile, where 2
+          is lowest and Ace highest. Any card goes on an empty pile, and if you
+          can play, you must.
         </li>
         <li>
-          <span className='font-medium'>Draw back up to 3 cards.</span>
-          <ul className='list-disc list-inside ml-4 mt-0.5'>
-            <li>
-              Once the deck runs out, nobody draws and hands can drop below 3.
-            </li>
-          </ul>
+          <span className='font-medium'>Draw back up to 3 cards</span> while the
+          deck lasts.
         </li>
       </ol>
+      <p>If you can&apos;t play, pick up the whole pile.</p>
       <p>
-        If you can&apos;t play, choose the discard pile to pick it all up into
-        your hand. The next player then plays onto an empty pile.
+        Play from your hand first, then your face-up cards, then your face-down
+        cards, turned over without looking. On the table, a card that can&apos;t
+        go down is picked up with the pile.
       </p>
     </HowToSlide>
   );
@@ -129,42 +119,12 @@ function MagicCardsSlide() {
   );
 }
 
-function PlayingOutSlide() {
-  return (
-    <HowToSlide title='Playing out your cards'>
-      <p>Play from one place at a time, in this order:</p>
-      <ol className='list-decimal list-inside flex flex-col gap-1'>
-        <li>
-          <span className='font-medium'>Your hand</span>, while you have any
-          cards in it.
-        </li>
-        <li>
-          <span className='font-medium'>Your face-up cards</span>, once your
-          hand is empty. If none of them can be played, still play one, or
-          several matching cards, and pick them up along with the discard pile.
-        </li>
-        <li>
-          <span className='font-medium'>Your face-down cards</span>, once the
-          rest are gone. Turn one over without knowing what it is. If it
-          can&apos;t be played, pick it up along with the discard pile.
-        </li>
-      </ol>
-      <p>
-        So on the table, you pick up by playing a card that can&apos;t go down,
-        rather than by choosing the discard pile. Picking up puts cards back in
-        your hand, so play those before going back to the table.
-      </p>
-    </HowToSlide>
-  );
-}
-
 export function HowToDialog() {
   return (
     <HowToDialogBase gameType={GameType.SHITHEAD}>
       <SummarySlide />
       <TakingATurnSlide />
       <MagicCardsSlide />
-      <PlayingOutSlide />
     </HowToDialogBase>
   );
 }
