@@ -77,8 +77,8 @@ export default function Game({
 
   const [activeTab, setActiveTab] = useState<string>('table');
 
-  // Players pick their own tab, except that making their move moves them to
-  // the table to see what it did
+  // Players pick their own tab, except that their turn passing, or confirming
+  // their swaps, moves them to the table to see what their move did
   const [wasUserActing, setWasUserActing] = useState(isUserActing);
   if (isUserActing !== wasUserActing) {
     setWasUserActing(isUserActing);
