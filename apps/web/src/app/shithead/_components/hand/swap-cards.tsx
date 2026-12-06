@@ -8,7 +8,7 @@ import { isSameCard } from '~/utils/cards';
 import type { PlayerColor } from '~/utils/player-color';
 import { TableCards } from '../table-cards';
 import { HandCards } from './hand-cards';
-import { HandLayout } from './hand-layout';
+import { HandBox, HandLayout } from './hand-layout';
 
 type SwapCardsProps = {
   className?: string | undefined;
@@ -75,20 +75,6 @@ export function SwapCards({
     <HandLayout
       className={className}
       color={color}
-      title={isSwapConfirmed ? 'Your cards' : 'Swap your cards'}
-      hint={
-        isSwapConfirmed
-          ? 'Locked in. The game starts once everyone has confirmed'
-          : 'Choose a hand card and a face-up card to swap them, as often as you like'
-      }
-      isUserActing={!isSwapConfirmed}
-      headerAction={
-        <ToggleVisibilityButton
-          className='hidden lg:flex'
-          isHandHidden={isHandHidden}
-          onClick={onVisibilityToggle}
-        />
-      }
       actions={
         !isSwapConfirmed && (
           <Button onClick={onConfirmSwap}>
@@ -98,19 +84,38 @@ export function SwapCards({
         )
       }
     >
-      <HandCards
-        cards={cards}
-        selectedCards={pendingSwap.handCard ? [pendingSwap.handCard] : []}
-        isHidden={isHandHidden}
-        onCardClick={isSwapConfirmed ? undefined : handleHandCardClick}
-      />
-      <TableCards
-        className='self-center text-base min-[360px]:text-lg sm:text-lg md:text-2xl'
-        slots={tableCards}
-        selectableSlotIndexes={faceUpSlotIndexes}
-        selectedSlotIndexes={selectedSlotIndexes}
-        onSlotClick={isSwapConfirmed ? undefined : handleSlotClick}
-      />
+      <HandBox
+        className='shrink-0'
+        title='Your hand'
+        isUserActing={!isSwapConfirmed}
+        headerAction={
+          <ToggleVisibilityButton
+            className='hidden lg:flex'
+            isHandHidden={isHandHidden}
+            onClick={onVisibilityToggle}
+          />
+        }
+      >
+        <HandCards
+          cards={cards}
+          selectedCards={pendingSwap.handCard ? [pendingSwap.handCard] : []}
+          isHidden={isHandHidden}
+          onCardClick={isSwapConfirmed ? undefined : handleHandCardClick}
+        />
+      </HandBox>
+      <HandBox
+        className='flex-1'
+        title='Your table cards'
+        isUserActing={!isSwapConfirmed}
+      >
+        <TableCards
+          className='m-auto text-base min-[360px]:text-lg sm:text-lg md:text-2xl'
+          slots={tableCards}
+          selectableSlotIndexes={faceUpSlotIndexes}
+          selectedSlotIndexes={selectedSlotIndexes}
+          onSlotClick={isSwapConfirmed ? undefined : handleSlotClick}
+        />
+      </HandBox>
     </HandLayout>
   );
 }

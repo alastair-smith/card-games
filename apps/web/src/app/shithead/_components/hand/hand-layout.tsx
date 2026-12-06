@@ -5,26 +5,18 @@ import { type PlayerColor, playerColorHighlight } from '~/utils/player-color';
 type HandLayoutProps = {
   className?: string | undefined;
   color: PlayerColor;
-  title: string;
-  hint?: string | undefined;
-  isUserActing: boolean;
-  headerAction?: ReactNode;
   actions?: ReactNode;
+  /** One or more `HandBox`es */
   children: ReactNode;
 };
 
-/** The box around the cards, with the buttons for the next move below it. */
+/** The boxes of the player's cards, with the buttons for the next move below them. */
 export function HandLayout({
   className,
   color,
-  title,
-  hint,
-  isUserActing,
-  headerAction,
   actions,
   children,
 }: HandLayoutProps) {
-  const titleId = useId();
   const style: CSSProperties & Record<'--color-highlight', string> = {
     '--color-highlight': playerColorHighlight(color),
   };
@@ -34,37 +26,61 @@ export function HandLayout({
       style={style}
       className={cn('flex min-h-0 flex-1 flex-col gap-3', className)}
     >
-      <section
-        aria-labelledby={titleId}
-        className={cn(
-          'flex min-h-0 flex-1 flex-col gap-2 rounded-lg border-2 border-white/30 bg-black/20 p-2',
-          isUserActing && 'motion-safe:animate-pulse-bg',
-        )}
-      >
-        <div className='flex items-center gap-2'>
-          <h2
-            id={titleId}
-            className='m-0 flex-1 text-center font-semibold text-sm'
-          >
-            {title}
-          </h2>
-          {headerAction}
-        </div>
-        {/* A big hand scrolls here, keeping the buttons in view */}
-        <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-1'>
-          {children}
-        </div>
-        {/* Larger screens show the turn status beside the hand instead */}
-        {hint && (
-          <p className='m-0 text-center text-sm text-balance lg:hidden'>
-            {hint}
-          </p>
-        )}
-      </section>
+      {children}
       {/* Keeps the buttons' height when they're gone, so the cards don't shift */}
       <div className='flex h-10 shrink-0 justify-center gap-2 *:max-w-48 *:flex-1'>
         {actions}
       </div>
     </div>
+  );
+}
+
+type HandBoxProps = {
+  className?: string | undefined;
+  title: string;
+  hint?: string | undefined;
+  isUserActing: boolean;
+  headerAction?: ReactNode;
+  children: ReactNode;
+};
+
+/** A titled box of cards, highlighted when the player's move is in it. */
+export function HandBox({
+  className,
+  title,
+  hint,
+  isUserActing,
+  headerAction,
+  children,
+}: HandBoxProps) {
+  const titleId = useId();
+
+  return (
+    <section
+      aria-labelledby={titleId}
+      className={cn(
+        'flex min-h-0 flex-col gap-2 rounded-lg border-2 border-white/30 bg-black/20 p-2',
+        isUserActing && 'motion-safe:animate-pulse-bg',
+        className,
+      )}
+    >
+      <div className='flex items-center gap-2'>
+        <h2
+          id={titleId}
+          className='m-0 flex-1 text-center font-semibold text-sm'
+        >
+          {title}
+        </h2>
+        {headerAction}
+      </div>
+      {/* A big hand scrolls here, keeping the buttons in view */}
+      <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-1'>
+        {children}
+      </div>
+      {/* Larger screens show the turn status beside the hand instead */}
+      {hint && (
+        <p className='m-0 text-center text-sm text-balance lg:hidden'>{hint}</p>
+      )}
+    </section>
   );
 }
