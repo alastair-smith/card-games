@@ -1,10 +1,11 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
 import {
   PLAYING_CARD_MIN_PROPORTIONS,
   PlayingCard,
 } from '~/components/ui/playing-card';
 import type { PlayingCardValue } from '~/types/cards';
 import { cn } from '~/utils/cn';
+import { type PlayerColor, playerColorHighlight } from '~/utils/player-color';
 
 type PlayingCardDeckProps = {
   className?: string;
@@ -100,6 +101,12 @@ export function PlayingCardStack({ className, children }: PlayingCardStack) {
 
 type PlayingCardDiscardPile = {
   className?: string;
+  /** Marks the pile as the player's next move: it pulses in this colour */
+  actionColor?: PlayerColor | undefined;
+  /** Makes the whole pile a button */
+  onClick?: (() => void) | undefined;
+  /** The button's label, which replaces what the children say */
+  buttonAriaLabel?: string | undefined;
   children?: ReactNode;
 };
 
@@ -108,17 +115,40 @@ type PlayingCardDiscardPile = {
  */
 export function PlayingCardDiscardPile({
   className,
+  actionColor,
+  onClick,
+  buttonAriaLabel,
   children,
 }: PlayingCardDiscardPile) {
+  const style:
+    | (CSSProperties & Record<'--color-highlight', string>)
+    | undefined = actionColor
+    ? { '--color-highlight': playerColorHighlight(actionColor) }
+    : undefined;
+
   return (
     <section
       aria-label='Discard pile'
+      style={style}
       className={cn(
-        'border-[0.056em] rounded-[0.22em] bg-white/20 border-white p-2 w-fit',
+        'border-[0.056em] rounded-[0.22em] bg-white/20 border-white w-fit',
+        !onClick && 'p-2',
+        actionColor && 'motion-safe:animate-pulse-bg',
         className,
       )}
     >
-      <div className={PLAYING_CARD_MIN_PROPORTIONS}>{children}</div>
+      {onClick ? (
+        <button
+          type='button'
+          aria-label={buttonAriaLabel}
+          onClick={onClick}
+          className='block w-full cursor-pointer rounded-[0.22em] p-2 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2'
+        >
+          <div className={PLAYING_CARD_MIN_PROPORTIONS}>{children}</div>
+        </button>
+      ) : (
+        <div className={PLAYING_CARD_MIN_PROPORTIONS}>{children}</div>
+      )}
     </section>
   );
 }

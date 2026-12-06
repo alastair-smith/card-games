@@ -85,6 +85,7 @@ export const buildInProgressState = (
 ): InProgressState => ({
   gameStage: GameStage.IN_PROGRESS,
   turnStep: TurnStep.PLAY,
+  lastEvent: null,
   ...overrides,
 });
 

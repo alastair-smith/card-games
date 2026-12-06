@@ -90,6 +90,7 @@ export const confirmSwap = async (
           players,
           currentPlayerId: await getHostId(code),
           turnStep: TurnStep.PLAY,
+          lastEvent: null,
         }
       : { ...state, players };
 

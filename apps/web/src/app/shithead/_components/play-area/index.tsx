@@ -1,5 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { Button } from '~/components/ui/button';
+import { type CSSProperties, type ReactNode, useState } from 'react';
 import { PlayingCard } from '~/components/ui/playing-card';
 import {
   PlayingCardDeck,
@@ -21,8 +20,12 @@ type PlayAreaProps = {
   visibleDiscardCards: StandardPlayingCard[];
   tableMove: TableMove | null;
   onDeckClick?: (() => void) | undefined;
-  onDiscardPileClick?: (() => void) | undefined;
+  /** Settles once the server has picked up the pile, or rejects if it refuses */
+  onDiscardPileClick?: (() => Promise<unknown>) | undefined;
 };
+
+// Matches the cards' duration-300
+const CARD_LEAVING_MS = 300;
 
 const describeCardCount = (count: number) =>
   `${count} ${count === 1 ? 'card' : 'cards'}`;
@@ -90,12 +93,47 @@ export function PlayArea({
     '--color-highlight': playerColorHighlight(color),
   };
 
+  const [isDrawing, setIsDrawing] = useState(false);
+  // The pile's size when picked up, so its cards stay gone until it changes
+  const [pickedUpDiscardSize, setPickedUpDiscardSize] = useState<number | null>(
+    null,
+  );
+  if (pickedUpDiscardSize !== null && discardSize !== pickedUpDiscardSize) {
+    setPickedUpDiscardSize(null);
+  }
+  const isPickingUp = pickedUpDiscardSize !== null;
+
+  const isMotionAllowed = () =>
+    matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  // The move is sent straight away, while the cards animate away
+  const handleDeckClick = () => {
+    if (isMotionAllowed()) {
+      setIsDrawing(true);
+      setTimeout(() => setIsDrawing(false), CARD_LEAVING_MS);
+    }
+    onDeckClick?.();
+  };
+
+  const handleDiscardPileClick = () => {
+    if (isMotionAllowed()) setPickedUpDiscardSize(discardSize);
+    // Puts the cards back if the server refuses
+    onDiscardPileClick?.().catch(() => setPickedUpDiscardSize(null));
+  };
+
   const discardStack = (
-    <PlayingCardStack>
-      {[...visibleDiscardCards].reverse().map((card) => (
-        <PlayingCard key={`${card.suit}-${card.rank}`} card={card} border />
-      ))}
-    </PlayingCardStack>
+    <div
+      className={cn(
+        'motion-safe:transition-[translate,opacity] motion-safe:duration-300',
+        isPickingUp && 'translate-y-[1em] opacity-0',
+      )}
+    >
+      <PlayingCardStack>
+        {[...visibleDiscardCards].reverse().map((card) => (
+          <PlayingCard key={`${card.suit}-${card.rank}`} card={card} border />
+        ))}
+      </PlayingCardStack>
+    </div>
   );
 
   return (
@@ -116,31 +154,26 @@ export function PlayArea({
                 ? `Draw from the deck, ${deckSize} cards`
                 : `Deck, ${deckSize} cards`
           }
-          onClick={isDeckDrawable ? onDeckClick : undefined}
+          onClick={isDeckDrawable ? handleDeckClick : undefined}
+          // A face-down card that moves down and fades out from the top
+          drawnCardDisplay={isDrawing ? null : undefined}
+          drawnCardClassName='translate-y-[1em] opacity-0 transition-[translate,opacity] duration-300 starting:translate-y-0 starting:opacity-100'
         />
       </MoveHighlight>
-      <MoveHighlight isHighlighted={tableMove === 'pickUp'}>
-        <PlayingCardDiscardPile
-          // Room for 7 cards
-          className='min-w-[calc(3.75em+6*1.6em+0.112em+1rem)]'
-        >
-          {isPileTakeable ? (
-            <Button
-              variant='raw'
-              size='fit'
-              aria-label='Pick up the discard pile'
-              onClick={onDiscardPileClick}
-            >
-              <span aria-hidden='true'>{discardStack}</span>
-            </Button>
-          ) : (
-            <div aria-hidden='true'>{discardStack}</div>
-          )}
-          <span className='sr-only'>
-            {describeDiscardPile(discardSize, visibleDiscardCards)}
-          </span>
-        </PlayingCardDiscardPile>
-      </MoveHighlight>
+      <PlayingCardDiscardPile
+        // Room for 7 cards
+        className='min-w-[calc(3.75em+6*1.6em+0.112em+1rem)]'
+        actionColor={tableMove === 'pickUp' ? color : undefined}
+        onClick={
+          isPileTakeable && !isPickingUp ? handleDiscardPileClick : undefined
+        }
+        buttonAriaLabel={`Pick up the discard pile, ${describeDiscardPile(discardSize, visibleDiscardCards)}`}
+      >
+        <div aria-hidden='true'>{discardStack}</div>
+        <span className='sr-only'>
+          {describeDiscardPile(discardSize, visibleDiscardCards)}
+        </span>
+      </PlayingCardDiscardPile>
       <PileCount count={deckSize} />
       <PileCount count={discardSize} />
     </div>

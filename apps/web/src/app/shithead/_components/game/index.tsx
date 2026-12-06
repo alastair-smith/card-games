@@ -18,6 +18,7 @@ import {
   GameStage,
   type ReactionEmoji,
   reactionEmojis,
+  type TableEvent,
   type TurnStep,
 } from '~/types/games/shithead';
 import type { TableMove } from '~/utils/shithead/table-move';
@@ -26,6 +27,7 @@ import { PlayArea } from '../play-area';
 import { PlayerArea } from '../player-area';
 import { TurnAnnouncement, TurnStatus } from '../turn-status';
 import { useDeckEmptyReaction } from './use-deck-empty-reaction';
+import { useTableEventReaction } from './use-table-event-reaction';
 
 type GameTab = 'table' | 'hand';
 
@@ -37,6 +39,7 @@ const GAME_TABS = [
 type GameProps = {
   gameStage: GameStage.SWAPPING | GameStage.IN_PROGRESS;
   turnStep: TurnStep | null;
+  lastEvent: TableEvent | null;
   players: (ClientPlayer & {
     isPlayersTurn: boolean;
     emojiReaction?: { emoji: ReactionEmoji; id: EmojiReactionId } | undefined;
@@ -50,13 +53,15 @@ type GameProps = {
   hand: ReactNode;
   onEmojiClick: (emoji: ReactionEmoji) => void;
   onDeckClick: () => void;
-  onDiscardPileClick: () => void;
+  /** Settles once the server has picked up the pile, or rejects if it refuses */
+  onDiscardPileClick: () => Promise<unknown>;
 };
 
 /** The table with every player's cards, beside the player's own hand. */
 export default function Game({
   gameStage,
   turnStep,
+  lastEvent,
   players,
   deckSize,
   discardSize,
@@ -69,12 +74,14 @@ export default function Game({
 }: GameProps) {
   const playerReactions = usePageReactions(players);
   const deckEmptyReaction = useDeckEmptyReaction(deckSize);
+  const burnReaction = useTableEventReaction(lastEvent, players);
   const pageReactions = useMemo(
-    () =>
-      deckEmptyReaction
-        ? [...playerReactions, deckEmptyReaction]
-        : playerReactions,
-    [playerReactions, deckEmptyReaction],
+    () => [
+      ...playerReactions,
+      ...(deckEmptyReaction ? [deckEmptyReaction] : []),
+      ...(burnReaction ? [burnReaction] : []),
+    ],
+    [playerReactions, deckEmptyReaction, burnReaction],
   );
 
   const userPlayer = players.find((player) => player.isUser);

@@ -53,10 +53,10 @@ export default function ShitheadGameController({
     return <GameOver players={gameState.players} />;
   }
 
-  const { currentPlayerId, turnStep } =
+  const { currentPlayerId, turnStep, lastEvent } =
     gameState.gameStage === GameStage.IN_PROGRESS
       ? gameState
-      : { currentPlayerId: null, turnStep: null };
+      : { currentPlayerId: null, turnStep: null, lastEvent: null };
 
   const players = gameState.players.map((player) => ({
     ...player,
@@ -96,7 +96,7 @@ export default function ShitheadGameController({
 
   const handleDeckClick = () => drawCardsMutation.mutate({ code });
 
-  const handleDiscardPileClick = () => pickUpPileMutation.mutate({ code });
+  const handleDiscardPileClick = () => pickUpPileMutation.mutateAsync({ code });
 
   const handleEmojiClick = (emoji: ReactionEmoji) =>
     triggerEmojiMutation.mutate({ code, emoji });
@@ -105,6 +105,7 @@ export default function ShitheadGameController({
     <Game
       gameStage={gameState.gameStage}
       turnStep={turnStep}
+      lastEvent={lastEvent}
       players={players}
       deckSize={gameState.deckSize}
       discardSize={gameState.discardSize}

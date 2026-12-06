@@ -6,6 +6,7 @@ import {
   GameStage,
   type Player,
   type TableCardSlot,
+  type TableEvent,
   type TurnStep,
 } from '~/types/games/shithead';
 import { getVisibleDiscardCards } from './get-visible-discard-cards';
@@ -34,6 +35,7 @@ export type ClientGameState = {
       gameStage: GameStage.IN_PROGRESS;
       currentPlayerId: UserId;
       turnStep: TurnStep;
+      lastEvent: TableEvent | null;
       players: ClientPlayer[];
     }
   | { gameStage: GameStage.FINISHED; players: ClientFinishedPlayer[] }
@@ -98,6 +100,7 @@ export const toClientGameState = (
         gameStage: rawState.gameStage,
         currentPlayerId: rawState.currentPlayerId,
         turnStep: rawState.turnStep,
+        lastEvent: rawState.lastEvent,
         players: rawState.players.map((player) =>
           toClientPlayer(player, userId),
         ),

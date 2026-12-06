@@ -112,6 +112,7 @@ const inProgressState: ClientGameState = {
   gameStage: GameStage.IN_PROGRESS,
   currentPlayerId: OPPONENT_ID,
   turnStep: TurnStep.PLAY,
+  lastEvent: null,
   players,
   hand: [HAND_CARD],
   visibleDiscardCards: [],

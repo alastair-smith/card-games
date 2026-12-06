@@ -91,6 +91,7 @@ const meta = {
   args: {
     gameStage: GameStage.IN_PROGRESS,
     turnStep: TurnStep.PLAY,
+    lastEvent: null,
     players: buildPlayers(),
     deckSize: 3,
     discardSize: 4,
@@ -99,7 +100,7 @@ const meta = {
     hand: <Hand {...handProps} />,
     onEmojiClick: fn(),
     onDeckClick: fn(),
-    onDiscardPileClick: fn(),
+    onDiscardPileClick: fn(async () => {}),
   },
 } satisfies Meta<typeof Game>;
 

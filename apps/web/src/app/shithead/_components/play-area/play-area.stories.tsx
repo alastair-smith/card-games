@@ -72,12 +72,12 @@ export const PickingUp: Story = {
     discardSize: 7,
     visibleDiscardCards: longestVisiblePile,
     tableMove: 'pickUp',
-    onDiscardPileClick: fn(),
+    onDiscardPileClick: fn(async () => {}),
   },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {
-        name: 'Pick up the discard pile',
+        name: /^Pick up the discard pile/,
       }),
     );
     await expect(args.onDiscardPileClick).toHaveBeenCalledOnce();

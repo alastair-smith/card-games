@@ -34,6 +34,7 @@ const buildPlayers = ({
 const baseProps: ComponentProps<typeof Game> = {
   gameStage: GameStage.IN_PROGRESS,
   turnStep: TurnStep.PLAY,
+  lastEvent: null,
   players: buildPlayers({ turnIndex: 1 }),
   deckSize: 20,
   discardSize: 0,
@@ -42,7 +43,7 @@ const baseProps: ComponentProps<typeof Game> = {
   hand: <div>Your cards</div>,
   onEmojiClick: noop,
   onDeckClick: noop,
-  onDiscardPileClick: noop,
+  onDiscardPileClick: async () => {},
 };
 
 const pileWithCards = {
@@ -52,7 +53,7 @@ const pileWithCards = {
 
 const queryPickUpButton = () =>
   screen.queryByRole('button', {
-    name: 'Pick up the discard pile',
+    name: /^Pick up the discard pile/,
     hidden: true,
   });
 
@@ -239,7 +240,7 @@ describe('Game', () => {
 
   describe('picking up the discard pile', () => {
     test('picks up the pile when you cannot play', () => {
-      const handleDiscardPileClick = vi.fn();
+      const handleDiscardPileClick = vi.fn().mockResolvedValue(undefined);
       render(
         <Game
           {...baseProps}
@@ -252,7 +253,7 @@ describe('Game', () => {
 
       fireEvent.click(
         screen.getByRole('button', {
-          name: 'Pick up the discard pile',
+          name: /^Pick up the discard pile/,
           hidden: true,
         }),
       );

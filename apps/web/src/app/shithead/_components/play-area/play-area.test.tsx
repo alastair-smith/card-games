@@ -1,8 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { stubBrowserApis } from '~/test-utils/browser';
 import { Rank, Suit } from '~/types/cards';
 import { PlayArea } from '.';
+
+const noop = async () => {};
 
 const renderPlayArea = (props: Partial<ComponentProps<typeof PlayArea>> = {}) =>
   render(
@@ -17,6 +20,9 @@ const renderPlayArea = (props: Partial<ComponentProps<typeof PlayArea>> = {}) =>
   );
 
 describe('PlayArea', () => {
+  beforeEach(() => stubBrowserApis());
+  afterEach(() => vi.unstubAllGlobals());
+
   test('says how many cards are left in the deck', () => {
     renderPlayArea();
     expect(
@@ -62,7 +68,7 @@ describe('PlayArea', () => {
 
   describe('picking up', () => {
     test('picks up the discard pile when it is clicked', () => {
-      const handleDiscardPileClick = vi.fn();
+      const handleDiscardPileClick = vi.fn().mockResolvedValue(undefined);
       renderPlayArea({
         discardSize: 4,
         visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.FIVE }],
@@ -71,14 +77,14 @@ describe('PlayArea', () => {
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: 'Pick up the discard pile' }),
+        screen.getByRole('button', { name: /^Pick up the discard pile/ }),
       );
 
       expect(handleDiscardPileClick).toHaveBeenCalledOnce();
     });
 
     test('has nothing to pick up from an empty pile', () => {
-      renderPlayArea({ tableMove: 'pickUp', onDiscardPileClick: vi.fn() });
+      renderPlayArea({ tableMove: 'pickUp', onDiscardPileClick: noop });
       expect(screen.queryByRole('button')).not.toBeInTheDocument();
     });
 
@@ -86,7 +92,7 @@ describe('PlayArea', () => {
       renderPlayArea({
         discardSize: 4,
         visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.FIVE }],
-        onDiscardPileClick: vi.fn(),
+        onDiscardPileClick: noop,
       });
       expect(screen.queryByRole('button')).not.toBeInTheDocument();
     });
