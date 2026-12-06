@@ -6,6 +6,10 @@ import { playerColorSchema } from '~/utils/player-color';
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 5;
 
+export const HAND_SIZE = 3;
+
+export const TABLE_SLOT_COUNT = 3;
+
 export enum GameStage {
   LOBBY = 'LOBBY',
   SWAPPING = 'SWAPPING',
@@ -32,6 +36,30 @@ export const tableCardSlotSchema = z.object({
 });
 
 export type TableCardSlot = z.infer<typeof tableCardSlotSchema>;
+
+export const cardSwapSchema = z.object({
+  handCard: standardPlayingCardSchema,
+  faceUpCard: standardPlayingCardSchema,
+});
+
+export type CardSwap = z.infer<typeof cardSwapSchema>;
+
+/** A face-up or face-down play that can't go on the pile is picked up with it. */
+export const handPlaySchema = z.discriminatedUnion('source', [
+  z.object({
+    source: z.enum(['hand', 'faceUp']),
+    cards: z.array(standardPlayingCardSchema).min(1),
+  }),
+  z.object({
+    source: z.literal('faceDown'),
+    slotIndex: z
+      .int()
+      .min(0)
+      .max(TABLE_SLOT_COUNT - 1),
+  }),
+]);
+
+export type HandPlay = z.infer<typeof handPlaySchema>;
 
 export const finishingPositionSchema = z.literal([1, 2, 3, 4, 5]);
 

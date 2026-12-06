@@ -37,6 +37,14 @@ export type ClientGameState = {
   | { gameStage: GameStage.FINISHED; players: ClientFinishedPlayer[] }
 );
 
+export const toTableCardSlot = ({
+  faceUpCard,
+  faceDownCard,
+}: Player['tableCards'][number]): TableCardSlot => ({
+  faceUpCard,
+  hasFaceDownCard: faceDownCard !== null,
+});
+
 // Each field is listed rather than spread, so a new hidden field isn't sent by default
 const toClientPlayer = (player: Player, userId: UserId): ClientPlayer => ({
   id: player.id,
@@ -45,10 +53,7 @@ const toClientPlayer = (player: Player, userId: UserId): ClientPlayer => ({
   isSwapConfirmed: player.isSwapConfirmed,
   finishingPosition: player.finishingPosition,
   cardCount: player.hand.length,
-  tableCards: player.tableCards.map(({ faceUpCard, faceDownCard }) => ({
-    faceUpCard,
-    hasFaceDownCard: faceDownCard !== null,
-  })),
+  tableCards: player.tableCards.map(toTableCardSlot),
   isUser: player.id === userId,
 });
 

@@ -3,12 +3,12 @@ import { yanivDiscard } from '~/server/data/discard';
 import { getYanivState, setYanivState } from '~/server/data/yaniv';
 import { publishEmoji } from '~/server/events/emoji';
 import { publishYanivState } from '~/server/events/yaniv';
+import { getPlayerAfter } from '~/server/state/lib/get-player-after';
 import { withLock } from '~/server/state/lib/locks';
 import type { EmojiReactionId, UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
 import { GameStage, GameStep, YANIV_CALL_THRESHOLD } from '~/types/games/yaniv';
 import { sumYanivHand } from '~/utils/yaniv';
-import { getPlayerAfter } from './lib/get-player-after';
 import { scoreYanivRound } from './lib/score-yaniv-round';
 
 export const callYaniv = async (code: GameCode, userId: UserId) =>
