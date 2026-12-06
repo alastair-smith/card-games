@@ -2,12 +2,12 @@ import { z } from 'zod';
 import { shitheadDeck } from '~/server/data/deck';
 import { shitheadDiscard } from '~/server/data/discard';
 import { standardPlayingCardSchema } from '~/types/cards';
-import type { EmojiReactionId, UserId } from '~/types/entities';
+import { emojiReactionIdSchema, userIdSchema } from '~/types/entities';
 import type { GameCode } from '~/types/game';
 import {
   type ActiveGameState,
   gameStateSchema,
-  type ReactionEmoji,
+  reactionEmojiSchema,
 } from '~/types/games/shithead';
 import emitter from './emitter';
 
@@ -42,13 +42,20 @@ export const getShitheadEmojiChannel = (
   code: GameCode,
 ): `shithead-emoji:${GameCode}` => `shithead-emoji:${code}`;
 
+export const shitheadEmojiMessageSchema = z.object({
+  emoji: reactionEmojiSchema,
+  targetPlayerId: userIdSchema,
+  id: emojiReactionIdSchema,
+});
+
+export type ShitheadEmojiMessage = z.infer<typeof shitheadEmojiMessageSchema>;
+
 export const publishShitheadEmoji = (
   code: GameCode,
-  payload: {
-    emoji: ReactionEmoji;
-    targetPlayerId: UserId;
-    id: EmojiReactionId;
-  },
+  message: ShitheadEmojiMessage,
 ) => {
-  emitter.emit(getShitheadEmojiChannel(code), payload);
+  emitter.emit(
+    getShitheadEmojiChannel(code),
+    shitheadEmojiMessageSchema.parse(message),
+  );
 };
