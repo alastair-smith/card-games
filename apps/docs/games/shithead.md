@@ -52,9 +52,10 @@ positions, each marked with a symbol for what it does.
 
 ### Drawing
 
-After playing, a player draws from the deck until they have 3 cards in hand, so
-playing more cards means drawing more. Once the deck is empty, nobody draws and
-hands can drop below 3 cards.
+After playing, a player with fewer than 3 cards in hand chooses the deck to draw
+back up to 3, so playing more cards means drawing more. Their turn ends once
+they've drawn. Once the deck is empty, nobody draws and hands can drop below 3
+cards.
 
 When the deck empties, 🫥 emoji rain down automatically.
 

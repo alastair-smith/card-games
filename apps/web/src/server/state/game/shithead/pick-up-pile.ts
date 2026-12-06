@@ -4,13 +4,17 @@ import { publishShitheadState } from '~/server/events/shithead';
 import { withLock } from '~/server/state/lib/locks';
 import type { UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
+import { TurnStep } from '~/types/games/shithead';
 import { hasValidPlay } from '~/utils/shithead/validation';
 import { rejectMove } from './lib/reject-move';
-import { endTurn, getPlayerPlaySource, getTurn } from './lib/turn';
+import { endTurn, getPlayerPlaySource, getTurn, withPlayer } from './lib/turn';
 
 export const pickUpPile = async (code: GameCode, userId: UserId) =>
   withLock('shithead', code, async () => {
     const { state, player } = getTurn(await getShitheadState({ code }), userId);
+
+    if (state.turnStep !== TurnStep.PLAY)
+      throw rejectMove('Draw from the deck first');
 
     // Table cards that can't be played are picked up through playCards
     if (getPlayerPlaySource(player) !== 'hand')
@@ -23,14 +27,10 @@ export const pickUpPile = async (code: GameCode, userId: UserId) =>
     await shitheadDiscard.drainDiscard(code);
 
     const newState = endTurn(
-      {
-        ...state,
-        players: state.players.map((statePlayer) =>
-          statePlayer.id === userId
-            ? { ...statePlayer, hand: [...statePlayer.hand, ...discardCards] }
-            : statePlayer,
-        ),
-      },
+      withPlayer(state, {
+        ...player,
+        hand: [...player.hand, ...discardCards],
+      }),
       { isPlayingAgain: false },
     );
 

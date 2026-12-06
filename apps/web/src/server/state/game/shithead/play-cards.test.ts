@@ -13,6 +13,7 @@ import {
   type GameState,
   type InProgressState,
   type Player,
+  TurnStep,
 } from '~/types/games/shithead';
 
 vi.mock('~/server/data/shithead', () => ({
@@ -257,9 +258,9 @@ describe('playCards', () => {
       expect(savedPlayer(USER_1).hand).toEqual([]);
     });
 
-    test('draws back up to 3 cards', async () => {
+    test('waits for the player to draw when their hand is below 3 cards', async () => {
       fakeShitheadStores.reset({
-        deck: [buildCard(Rank.ACE), buildCard(Rank.KING), buildCard(Rank.FOUR)],
+        deck: [buildCard(Rank.ACE), buildCard(Rank.KING)],
       });
       givenGame([
         buildPlayer({
@@ -274,20 +275,18 @@ describe('playCards', () => {
         cards: [buildCard(Rank.NINE)],
       });
 
-      expect(savedPlayer(USER_1).hand).toEqual([
-        buildCard(Rank.THREE),
-        buildCard(Rank.ACE),
-        buildCard(Rank.KING),
-      ]);
+      const state = savedInProgressState();
+      expect(state.turnStep).toBe(TurnStep.DRAW);
+      expect(state.currentPlayerId).toBe(USER_1);
+      expect(savedPlayer(USER_1).hand).toEqual([buildCard(Rank.THREE)]);
+      expect(fakeShitheadStores.getDeck()).toHaveLength(2);
     });
 
-    test('draws whatever is left once the deck runs low', async () => {
-      fakeShitheadStores.reset({ deck: [buildCard(Rank.ACE)] });
+    test('passes the turn without a draw once the deck is empty', async () => {
       givenGame([
         buildPlayer({
           id: USER_1,
-          hand: [buildCard(Rank.NINE)],
-          tableCards: FULL_TABLE,
+          hand: [buildCard(Rank.NINE), buildCard(Rank.THREE)],
         }),
         buildPlayer({ id: USER_2, hand: [buildCard(Rank.THREE)] }),
       ]);
@@ -297,7 +296,28 @@ describe('playCards', () => {
         cards: [buildCard(Rank.NINE)],
       });
 
-      expect(savedPlayer(USER_1).hand).toEqual([buildCard(Rank.ACE)]);
+      const state = savedInProgressState();
+      expect(state.turnStep).toBe(TurnStep.PLAY);
+      expect(state.currentPlayerId).toBe(USER_2);
+    });
+
+    test('rejects a play while the player still has to draw', async () => {
+      fakeShitheadStores.reset({ deck: [buildCard(Rank.ACE)] });
+      givenGame(
+        [
+          buildPlayer({ id: USER_1, hand: [buildCard(Rank.NINE)] }),
+          buildPlayer({ id: USER_2, hand: [buildCard(Rank.THREE)] }),
+        ],
+        { turnStep: TurnStep.DRAW },
+      );
+
+      await expect(
+        playCards(CODE, USER_1, {
+          source: 'hand',
+          cards: [buildCard(Rank.NINE)],
+        }),
+      ).rejects.toThrow('Draw from the deck first');
+      expect(setShitheadState).not.toHaveBeenCalled();
     });
 
     test('does not draw while the hand still has 3 cards', async () => {
@@ -465,7 +485,7 @@ describe('playCards', () => {
       expect(savedInProgressState().currentPlayerId).toBe(USER_1);
     });
 
-    test('draws back up before going again', async () => {
+    test('waits for the player to draw before they go again', async () => {
       fakeShitheadStores.reset({
         deck: [buildCard(Rank.ACE), buildCard(Rank.KING)],
       });
@@ -482,11 +502,9 @@ describe('playCards', () => {
         cards: [buildCard(Rank.TEN)],
       });
 
-      expect(savedPlayer(USER_1).hand).toEqual([
-        buildCard(Rank.THREE),
-        buildCard(Rank.ACE),
-        buildCard(Rank.KING),
-      ]);
+      const state = savedInProgressState();
+      expect(state.turnStep).toBe(TurnStep.DRAW);
+      expect(state.currentPlayerId).toBe(USER_1);
     });
 
     test('gives the next player the turn when the player who burnt is out', async () => {

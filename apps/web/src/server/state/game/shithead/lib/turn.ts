@@ -8,6 +8,7 @@ import {
   type InProgressState,
   type Player,
   type PlaySource,
+  TurnStep,
 } from '~/types/games/shithead';
 import { getPlaySource } from '~/utils/shithead/play-source';
 import { rejectMove } from './reject-move';
@@ -33,6 +34,16 @@ export const getTurn = (
 
   return { state, player };
 };
+
+export const withPlayer = (
+  state: InProgressState,
+  player: Player,
+): InProgressState => ({
+  ...state,
+  players: state.players.map((statePlayer) =>
+    statePlayer.id === player.id ? player : statePlayer,
+  ),
+});
 
 const getNextPlayerId = (players: Player[], playerId: UserId): UserId => {
   let nextPlayer = getPlayerAfter(players, playerId);
@@ -85,6 +96,7 @@ export const endTurn = (
   return {
     ...state,
     players,
+    turnStep: TurnStep.PLAY,
     currentPlayerId:
       isPlayingAgain && isCurrentPlayerIn
         ? state.currentPlayerId

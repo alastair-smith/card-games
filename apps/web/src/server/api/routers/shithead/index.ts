@@ -1,5 +1,6 @@
 import { createTRPCRouter } from '~/server/api/trpc';
 import { confirmSwapMutation } from './confirm-swap';
+import { drawCardsMutation } from './draw-cards';
 import { pickUpPileMutation } from './pick-up-pile';
 import { playCardsMutation } from './play-cards';
 import { startGameMutation } from './start-game';
@@ -13,6 +14,7 @@ export const shitheadRouter = createTRPCRouter({
   swapCards: swapCardsMutation,
   confirmSwap: confirmSwapMutation,
   playCards: playCardsMutation,
+  drawCards: drawCardsMutation,
   pickUpPile: pickUpPileMutation,
   triggerEmoji: triggerEmojiMutation,
 });

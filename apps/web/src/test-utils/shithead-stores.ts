@@ -61,5 +61,6 @@ export const fakeShitheadStores = {
       return drainedCards;
     },
     getDiscardCards: async () => [...discardCards],
+    getDiscardSize: async () => discardCards.length,
   },
 };

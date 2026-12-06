@@ -8,6 +8,7 @@ import {
   GameStage,
   type InProgressState,
   type SwappingState,
+  TurnStep,
 } from '~/types/games/shithead';
 import { rejectMove } from './lib/reject-move';
 
@@ -38,6 +39,7 @@ export const confirmSwap = async (code: GameCode, userId: UserId) =>
           gameStage: GameStage.IN_PROGRESS,
           players,
           currentPlayerId: await getHostId(code),
+          turnStep: TurnStep.PLAY,
         }
       : { ...state, players };
 
