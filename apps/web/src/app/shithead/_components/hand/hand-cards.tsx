@@ -37,7 +37,7 @@ export function HandCards({
         <li
           key={`${card.suit}-${card.rank}`}
           className={cn(
-            'flex motion-safe:transition-[translate,opacity] motion-safe:duration-200',
+            'flex motion-safe:transition-[translate,opacity] motion-safe:duration-300 motion-safe:starting:translate-y-[1em] motion-safe:starting:opacity-0',
             isSameCard(leavingCard, card) && 'translate-y-[1em] opacity-0',
           )}
         >

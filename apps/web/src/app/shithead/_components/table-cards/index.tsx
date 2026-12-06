@@ -68,9 +68,11 @@ export function TableCards({
               )}
               {slot.faceUpCard && (
                 <TableCard
+                  // A new card fades in, as in the hand, rather than the old one transitioning back
+                  key={`${slot.faceUpCard.suit}-${slot.faceUpCard.rank}`}
                   card={slot.faceUpCard}
                   className={cn(
-                    'absolute top-[0.75em] left-[0.6em] motion-safe:transition-[translate,opacity] motion-safe:duration-200',
+                    'absolute top-[0.75em] left-[0.6em] motion-safe:transition-[translate,opacity] motion-safe:duration-300 motion-safe:starting:-translate-y-[1em] motion-safe:starting:opacity-0',
                     slotIndex === leavingSlotIndex &&
                       '-translate-y-[1em] opacity-0',
                   )}

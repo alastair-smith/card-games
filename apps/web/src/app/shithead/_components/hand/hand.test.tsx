@@ -137,7 +137,7 @@ describe('Hand', () => {
         yourHand().queryByRole('button', { name: 'King of Spades' }),
       ).not.toBeInTheDocument();
 
-      await act(() => vi.advanceTimersByTimeAsync(200));
+      await act(() => vi.advanceTimersByTimeAsync(300));
       expect(
         yourHand().getByRole('button', { name: 'King of Spades' }),
       ).toBeInTheDocument();

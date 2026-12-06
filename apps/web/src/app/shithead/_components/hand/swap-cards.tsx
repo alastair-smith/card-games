@@ -33,8 +33,8 @@ type PendingSwap = {
 
 const NO_PENDING_SWAP: PendingSwap = { handCard: null, faceUpCard: null };
 
-// Matches the cards' duration-200
-const SWAP_ANIMATION_MS = 200;
+// Matches the cards' duration-300
+const SWAP_ANIMATION_MS = 300;
 
 const applySwap = (
   {
