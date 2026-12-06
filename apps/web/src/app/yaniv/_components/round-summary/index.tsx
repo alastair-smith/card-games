@@ -41,7 +41,7 @@ export function RoundSummary({
         <CardDescription>
           {isShowingRoundResult ? `Round ${roundNumber}` : scoresDescription}
         </CardDescription>
-        <CardTitle className='text-xl'>
+        <CardTitle className='text-xl/7'>
           {isShowingRoundResult ? getRoundMessage(players, userId) : 'Scores'}
         </CardTitle>
       </CardHeader>
