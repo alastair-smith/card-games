@@ -1,7 +1,7 @@
 import type { GameCode } from '~/types/game';
 import { createKeyLock } from './key-lock';
 
-export type LockNamespace = 'lobby' | 'yaniv';
+export type LockNamespace = 'lobby' | 'yaniv' | 'shithead';
 
 const keyLock = createKeyLock();
 
