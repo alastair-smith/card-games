@@ -3,6 +3,7 @@ import { buildCard } from '~/test-utils/cards';
 import { Rank, Suit } from '~/types/cards';
 import {
   canPlayRank,
+  describePlayableCards,
   getRankToBeat,
   hasValidPlay,
   isBurn,
@@ -165,6 +166,33 @@ describe('hasValidPlay', () => {
         [buildCard(Rank.SIX)],
       ),
     ).toBe(false);
+  });
+});
+
+describe('describePlayableCards', () => {
+  test.each([
+    {
+      pile: [Rank.KING],
+      expected: 'Play a King or higher, or a non-7 magic card',
+    },
+    {
+      pile: [Rank.EIGHT],
+      expected: 'Play an 8 or higher, or a non-7 magic card',
+    },
+    {
+      pile: [Rank.ACE],
+      expected: 'Play an Ace or higher, or a non-7 magic card',
+    },
+    { pile: [Rank.SEVEN], expected: 'Play a 7 or lower, or a 10' },
+    {
+      pile: [Rank.FIVE, Rank.NINE],
+      expected: 'Play a 9 or higher, or a non-7 magic card',
+    },
+    { pile: [], expected: 'Play any card' },
+  ])('says "$expected" on $pile', ({ pile, expected }) => {
+    expect(describePlayableCards(pile.map((rank) => buildCard(rank)))).toBe(
+      expected,
+    );
   });
 });
 

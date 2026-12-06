@@ -13,6 +13,7 @@ import {
   type ReactionEmoji,
   TurnStep,
 } from '~/types/games/shithead';
+import { getPlayRejection } from '~/utils/shithead/play-rejection';
 import { getTableMove } from '~/utils/shithead/table-move';
 import Game from './game';
 import GameOver from './game-over';
@@ -78,8 +79,20 @@ export default function ShitheadGameController({
   const handleConfirmSwap = (arrangement: CardArrangement) =>
     confirmSwapMutation.mutateAsync({ code, arrangement });
 
-  const handlePlayCards = (play: HandPlay) =>
+  const handlePlayCards = (play: HandPlay) => {
+    const rejection = getPlayRejection({
+      play,
+      faceUpCards: user.tableCards.flatMap(({ faceUpCard }) =>
+        faceUpCard ? [faceUpCard] : [],
+      ),
+      visibleDiscardCards: gameState.visibleDiscardCards,
+    });
+    if (rejection) {
+      toast.info('Invalid play!', { description: rejection });
+      return;
+    }
     playCardsMutation.mutate({ code, play });
+  };
 
   const handleDeckClick = () => drawCardsMutation.mutate({ code });
 

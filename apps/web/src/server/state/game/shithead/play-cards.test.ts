@@ -356,7 +356,7 @@ describe('playCards', () => {
           source: 'hand',
           cards: [buildCard(Rank.THREE)],
         }),
-      ).rejects.toThrow("That can't go on the pile");
+      ).rejects.toThrow('Play a 6 or higher, or a non-7 magic card');
       expect(setShitheadState).not.toHaveBeenCalled();
       expect(fakeShitheadStores.getDiscard()).toEqual([buildCard(Rank.SIX)]);
     });

@@ -14,7 +14,12 @@ import {
   TurnStep,
 } from '~/types/games/shithead';
 import { isSameCard } from '~/utils/cards';
-import { hasValidPlay, isBurn, isValidPlay } from '~/utils/shithead/validation';
+import {
+  describePlayableCards,
+  hasValidPlay,
+  isBurn,
+  isValidPlay,
+} from '~/utils/shithead/validation';
 import { rejectMove } from './lib/reject-move';
 import { endTurn, getPlayerPlaySource, getTurn, withPlayer } from './lib/turn';
 
@@ -128,7 +133,7 @@ export const playCards = async (
     const isPlayable = isValidPlay(cards, discardCards);
 
     if (!isPlayable && play.source === 'hand')
-      throw rejectMove("That can't go on the pile");
+      throw rejectMove(describePlayableCards(discardCards));
 
     const faceUpCards = player.tableCards.flatMap(({ faceUpCard }) =>
       faceUpCard ? [faceUpCard] : [],
