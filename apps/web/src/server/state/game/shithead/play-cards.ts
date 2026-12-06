@@ -11,11 +11,12 @@ import {
   type HandPlay,
   type InProgressState,
   type Player,
+  TurnStep,
 } from '~/types/games/shithead';
 import { isSameCard } from '~/utils/cards';
 import { hasValidPlay, isBurn, isValidPlay } from '~/utils/shithead/validation';
 import { rejectMove } from './lib/reject-move';
-import { endTurn, getPlayerPlaySource, getTurn } from './lib/turn';
+import { endTurn, getPlayerPlaySource, getTurn, withPlayer } from './lib/turn';
 
 /** Takes the played cards from where the player is playing from. */
 const takeCards = (
@@ -63,16 +64,6 @@ const takeCards = (
   }
 };
 
-const withPlayer = (
-  state: InProgressState,
-  player: Player,
-): InProgressState => ({
-  ...state,
-  players: state.players.map((statePlayer) =>
-    statePlayer.id === player.id ? player : statePlayer,
-  ),
-});
-
 /** Table cards that can't be played go into the hand with the pile. */
 const pickUpWith = async (
   code: GameCode,
@@ -102,17 +93,15 @@ const playOnPile = async (
   const isBurnt = isBurn([...cards, ...discardCards]);
   if (isBurnt) await shitheadDiscard.drainDiscard(code);
 
-  const drawnCards = await shitheadDeck.drawCards(
-    code,
-    HAND_SIZE - player.hand.length,
-    { errorOnNoCards: false },
-  );
+  const isDrawNeeded =
+    player.hand.length < HAND_SIZE &&
+    (await shitheadDeck.getDeckSize(code)) > 0;
+  if (isDrawNeeded) {
+    return { ...withPlayer(state, player), turnStep: TurnStep.DRAW };
+  }
 
   // A player who burns the pile goes again
-  return endTurn(
-    withPlayer(state, { ...player, hand: [...player.hand, ...drawnCards] }),
-    { isPlayingAgain: isBurnt },
-  );
+  return endTurn(withPlayer(state, player), { isPlayingAgain: isBurnt });
 };
 
 export const playCards = async (
@@ -122,6 +111,9 @@ export const playCards = async (
 ) =>
   withLock('shithead', code, async () => {
     const { state, player } = getTurn(await getShitheadState({ code }), userId);
+
+    if (state.turnStep !== TurnStep.PLAY)
+      throw rejectMove('Draw from the deck first');
 
     if (play.source !== getPlayerPlaySource(player))
       throw rejectMove(

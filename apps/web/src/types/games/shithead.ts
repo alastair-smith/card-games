@@ -19,6 +19,13 @@ export enum GameStage {
 
 export const gameStageSchema = z.enum(GameStage);
 
+export enum TurnStep {
+  PLAY = 'PLAY',
+  DRAW = 'DRAW',
+}
+
+export const turnStepSchema = z.enum(TurnStep);
+
 export const reactionEmojis = ['🐍', '🤡', '🪄', '👀', '⏰', '💀'] as const;
 
 export const reactionEmojiSchema = z.enum(reactionEmojis);
@@ -97,6 +104,7 @@ export const gameStateSchema = z.discriminatedUnion('gameStage', [
     gameStage: z.literal(GameStage.IN_PROGRESS),
     players: z.array(playerSchema),
     currentPlayerId: userIdSchema,
+    turnStep: turnStepSchema,
   }),
   z.object({
     gameStage: z.literal(GameStage.FINISHED),

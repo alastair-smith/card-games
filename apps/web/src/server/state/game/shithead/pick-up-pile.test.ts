@@ -7,7 +7,7 @@ import { fakeShitheadStores } from '~/test-utils/shithead-stores';
 import { Rank, Suit } from '~/types/cards';
 import type { UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
-import { GameStage } from '~/types/games/shithead';
+import { GameStage, TurnStep } from '~/types/games/shithead';
 
 vi.mock('~/server/data/shithead', () => ({
   getShitheadState: vi.fn(),
@@ -60,6 +60,24 @@ describe('pickUpPile', () => {
       }),
     );
     expect(publishShitheadState).toHaveBeenCalledWith(CODE, state);
+  });
+
+  test('rejects picking up while the player still has to draw', async () => {
+    vi.mocked(getShitheadState).mockResolvedValue(
+      buildInProgressState({
+        currentPlayerId: USER_1,
+        turnStep: TurnStep.DRAW,
+        players: [
+          buildPlayer({ id: USER_1, hand: [buildCard(Rank.THREE)] }),
+          buildPlayer({ id: USER_2, hand: [buildCard(Rank.FOUR)] }),
+        ],
+      }),
+    );
+
+    await expect(pickUpPile(CODE, USER_1)).rejects.toThrow(
+      'Draw from the deck first',
+    );
+    expect(setShitheadState).not.toHaveBeenCalled();
   });
 
   test('rejects picking up when the player has a card that can go on the pile', async () => {
