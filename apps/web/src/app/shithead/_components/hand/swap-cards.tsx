@@ -17,7 +17,8 @@ type SwapCardsProps = {
   tableCards: TableCardSlot[];
   isSwapConfirmed: boolean;
   isHandHidden: boolean;
-  onSwapCards: (swap: CardSwap) => void;
+  /** Settles once the server has the swap, or rejects if it refuses it */
+  onSwapCards: (swap: CardSwap) => Promise<unknown>;
   onConfirmSwap: () => void;
   onVisibilityToggle: () => void;
 };
@@ -28,6 +29,9 @@ type PendingSwap = {
 };
 
 const NO_PENDING_SWAP: PendingSwap = { handCard: null, faceUpCard: null };
+
+// Matches the cards' duration-200
+const SWAP_ANIMATION_MS = 200;
 
 /** Choosing a hand card and a face-up card swaps them, until confirmed. */
 export function SwapCards({
@@ -42,12 +46,32 @@ export function SwapCards({
   onVisibilityToggle,
 }: SwapCardsProps) {
   const [pendingSwap, setPendingSwap] = useState(NO_PENDING_SWAP);
+  const [leavingSwap, setLeavingSwap] = useState<CardSwap | null>(null);
 
+  // The swapped cards stay faded out until the server's new hand replaces them
+  if (
+    leavingSwap &&
+    !cards.some((card) => isSameCard(card, leavingSwap.handCard))
+  ) {
+    setLeavingSwap(null);
+  }
+
+  const swap = async (cardSwap: CardSwap) => {
+    setPendingSwap(NO_PENDING_SWAP);
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      setLeavingSwap(cardSwap);
+      await new Promise((resolve) => setTimeout(resolve, SWAP_ANIMATION_MS));
+    }
+    // The server's reason shows as a toast, and the cards come back
+    await onSwapCards(cardSwap).catch(() => setLeavingSwap(null));
+  };
+
+  // Cards stay buttons while leaving, so they animate rather than remount
   const choose = (choice: Partial<PendingSwap>) => {
+    if (leavingSwap) return;
     const { handCard, faceUpCard } = { ...pendingSwap, ...choice };
     if (handCard && faceUpCard) {
-      onSwapCards({ handCard, faceUpCard });
-      setPendingSwap(NO_PENDING_SWAP);
+      void swap({ handCard, faceUpCard });
       return;
     }
     setPendingSwap({ handCard, faceUpCard });
@@ -88,6 +112,7 @@ export function SwapCards({
         className='shrink-0'
         title='Your hand'
         isUserActing={!isSwapConfirmed}
+        isScrollable={false}
         headerAction={
           <ToggleVisibilityButton
             className='hidden lg:flex'
@@ -99,6 +124,9 @@ export function SwapCards({
         <HandCards
           cards={cards}
           selectedCards={pendingSwap.handCard ? [pendingSwap.handCard] : []}
+          leavingCard={leavingSwap?.handCard}
+          // Keeps a swapped card where the card it replaced was
+          isSorted={isSwapConfirmed}
           isHidden={isHandHidden}
           onCardClick={isSwapConfirmed ? undefined : handleHandCardClick}
         />
@@ -107,12 +135,20 @@ export function SwapCards({
         className='flex-1'
         title='Your table cards'
         isUserActing={!isSwapConfirmed}
+        isScrollable={false}
       >
         <TableCards
           className='self-center text-base min-[360px]:text-lg sm:text-lg md:text-2xl'
           slots={tableCards}
           selectableSlotIndexes={faceUpSlotIndexes}
           selectedSlotIndexes={selectedSlotIndexes}
+          leavingSlotIndex={
+            leavingSwap
+              ? tableCards.findIndex((slot) =>
+                  isSameCard(slot.faceUpCard, leavingSwap.faceUpCard),
+                )
+              : null
+          }
           onSlotClick={isSwapConfirmed ? undefined : handleSlotClick}
         />
       </HandBox>

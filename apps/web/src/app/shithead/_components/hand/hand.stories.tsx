@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useState } from 'react';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { buildTableCards } from '~/test-utils/shithead';
 import {
   Rank,
@@ -110,7 +110,7 @@ export const Swapping: Story = {
         {...args}
         cards={cards}
         tableCards={tableCards}
-        onSwapCards={(swap) => {
+        onSwapCards={async (swap) => {
           setCards((previous) =>
             previous.map((card) =>
               isSameCard(card, swap.handCard) ? swap.faceUpCard : card,
@@ -136,7 +136,8 @@ export const Swapping: Story = {
     await userEvent.click(
       canvas.getByRole('button', { name: 'Ten of Diamonds, magic card' }),
     );
-    await expect(args.onSwapCards).toHaveBeenCalledOnce();
+    // The cards animate out before the swap is sent
+    await waitFor(() => expect(args.onSwapCards).toHaveBeenCalledOnce());
     await expect(
       canvas.getByRole('button', { name: 'Four of Clubs' }),
     ).toBeInTheDocument();

@@ -21,7 +21,8 @@ type HandProps = {
   tableCards: TableCardSlot[];
   isSwapConfirmed: boolean;
   isPlayersTurn: boolean;
-  onSwapCards: (swap: CardSwap) => void;
+  /** Settles once the server has the swap, or rejects if it refuses it */
+  onSwapCards: (swap: CardSwap) => Promise<unknown>;
   onConfirmSwap: () => void;
   onPlayCards: (play: HandPlay) => void;
 };

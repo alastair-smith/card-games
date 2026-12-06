@@ -33,6 +33,8 @@ vi.mock('@tanstack/react-query', () => ({
     mutationOptions.set(procedurePath(options), options);
     return {
       mutate: (input: unknown) => mutate(procedurePath(options), input),
+      mutateAsync: async (input: unknown) =>
+        mutate(procedurePath(options), input),
     };
   },
 }));

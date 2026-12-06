@@ -10,6 +10,8 @@ type TableCardsProps = {
   slots: TableCardSlot[];
   selectableSlotIndexes?: number[] | undefined;
   selectedSlotIndexes?: number[] | undefined;
+  /** Its face-up card moves up and fades out, as it goes to the hand */
+  leavingSlotIndex?: number | null | undefined;
   /** Makes the top card of each selectable slot a button */
   onSlotClick?: ((slotIndex: number) => void) | undefined;
 };
@@ -35,6 +37,7 @@ export function TableCards({
   slots,
   selectableSlotIndexes = [],
   selectedSlotIndexes = [],
+  leavingSlotIndex = null,
   onSlotClick,
 }: TableCardsProps) {
   const description = describeTableCards(slots);
@@ -66,7 +69,11 @@ export function TableCards({
               {slot.faceUpCard && (
                 <TableCard
                   card={slot.faceUpCard}
-                  className='absolute top-[0.5em] left-0'
+                  className={cn(
+                    'absolute top-[0.5em] left-0 motion-safe:transition-[translate,opacity] motion-safe:duration-200',
+                    slotIndex === leavingSlotIndex &&
+                      '-translate-y-[1em] opacity-0',
+                  )}
                   {...topCard}
                 />
               )}

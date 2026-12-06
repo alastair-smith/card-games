@@ -79,7 +79,7 @@ export default function ShitheadGameController({
   });
 
   const handleSwapCards = (swap: CardSwap) =>
-    swapCardsMutation.mutate({ code, swap });
+    swapCardsMutation.mutateAsync({ code, swap });
 
   const handleConfirmSwap = () => confirmSwapMutation.mutate({ code });
 

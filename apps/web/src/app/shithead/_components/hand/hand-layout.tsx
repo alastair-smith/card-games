@@ -40,6 +40,8 @@ type HandBoxProps = {
   title: string;
   hint?: string | undefined;
   isUserActing: boolean;
+  /** Off for cards that always fit, so they can animate past the box's edge */
+  isScrollable?: boolean | undefined;
   headerAction?: ReactNode;
   children: ReactNode;
 };
@@ -50,6 +52,7 @@ export function HandBox({
   title,
   hint,
   isUserActing,
+  isScrollable = true,
   headerAction,
   children,
 }: HandBoxProps) {
@@ -75,7 +78,12 @@ export function HandBox({
         <div className='flex justify-end'>{headerAction}</div>
       </div>
       {/* A big hand scrolls here, keeping the buttons in view */}
-      <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-1'>
+      <div
+        className={cn(
+          'flex min-h-0 flex-1 flex-col gap-3 p-1',
+          isScrollable && 'overflow-y-auto',
+        )}
+      >
         {children}
       </div>
       {/* Larger screens show the turn status beside the hand instead */}

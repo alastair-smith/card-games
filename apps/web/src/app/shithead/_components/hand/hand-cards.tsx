@@ -8,6 +8,9 @@ type HandCardsProps = {
   className?: string | undefined;
   cards: StandardPlayingCard[];
   selectedCards?: StandardPlayingCard[] | undefined;
+  /** Moves down and fades out, as it goes to the table */
+  leavingCard?: StandardPlayingCard | null | undefined;
+  isSorted?: boolean | undefined;
   isHidden?: boolean | undefined;
   /** Without it, the cards are only shown */
   onCardClick?: ((card: StandardPlayingCard) => void) | undefined;
@@ -17,6 +20,8 @@ export function HandCards({
   className,
   cards,
   selectedCards = [],
+  leavingCard = null,
+  isSorted = true,
   isHidden = false,
   onCardClick,
 }: HandCardsProps) {
@@ -28,8 +33,14 @@ export function HandCards({
         className,
       )}
     >
-      {sortShitheadHand(cards).map((card) => (
-        <li key={`${card.suit}-${card.rank}`} className='flex'>
+      {(isSorted ? sortShitheadHand(cards) : cards).map((card) => (
+        <li
+          key={`${card.suit}-${card.rank}`}
+          className={cn(
+            'flex motion-safe:transition-[translate,opacity] motion-safe:duration-200',
+            isSameCard(leavingCard, card) && 'translate-y-[1em] opacity-0',
+          )}
+        >
           <ShitheadPlayingCard
             card={isHidden ? null : card}
             border
