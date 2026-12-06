@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import {
+  rankSchema,
   type StandardPlayingCard,
   SUITS,
   standardPlayingCardSchema,
@@ -97,6 +98,33 @@ const playerSchema = z.object({
   finishingPosition: finishingPositionSchema.nullable(),
 });
 
+const tableEventBaseSchema = z.object({
+  number: z.int().min(1),
+  playerId: userIdSchema,
+});
+
+const burnSchema = tableEventBaseSchema.extend({
+  type: z.literal('burn'),
+  rank: rankSchema,
+  cardCount: z.int().min(1).max(SUITS.length),
+});
+
+export type Burn = z.infer<typeof burnSchema>;
+
+// The card goes into the player's hand unseen, so everyone is told what it was
+const faceDownPickUpSchema = tableEventBaseSchema.extend({
+  type: z.literal('faceDownPickUp'),
+  card: standardPlayingCardSchema,
+});
+
+/** The most recent event everyone is told about, numbered so each is announced once. */
+export const tableEventSchema = z.discriminatedUnion('type', [
+  burnSchema,
+  faceDownPickUpSchema,
+]);
+
+export type TableEvent = z.infer<typeof tableEventSchema>;
+
 // Once the game is over, everyone has a place, including the last player out
 const finishedPlayerSchema = playerSchema.extend({
   finishingPosition: finishingPositionSchema,
@@ -115,6 +143,7 @@ export const gameStateSchema = z.discriminatedUnion('gameStage', [
     players: z.array(playerSchema),
     currentPlayerId: userIdSchema,
     turnStep: turnStepSchema,
+    lastEvent: tableEventSchema.nullable(),
   }),
   z.object({
     gameStage: z.literal(GameStage.FINISHED),

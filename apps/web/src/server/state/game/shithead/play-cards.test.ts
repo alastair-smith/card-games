@@ -356,7 +356,7 @@ describe('playCards', () => {
           source: 'hand',
           cards: [buildCard(Rank.THREE)],
         }),
-      ).rejects.toThrow("That can't go on the pile");
+      ).rejects.toThrow('Play a 6 or higher, or a non-7 magic card');
       expect(setShitheadState).not.toHaveBeenCalled();
       expect(fakeShitheadStores.getDiscard()).toEqual([buildCard(Rank.SIX)]);
     });
@@ -453,6 +453,34 @@ describe('playCards', () => {
       expect(savedInProgressState().currentPlayerId).toBe(USER_1);
     });
 
+    test('records each burn, so players can be told who burnt the pile', async () => {
+      fakeShitheadStores.reset({ discard: [buildCard(Rank.ACE)] });
+      givenGame([
+        buildPlayer({
+          id: USER_1,
+          hand: [
+            buildCard(Rank.TEN),
+            buildCard(Rank.TEN, Suit.SPADES),
+            buildCard(Rank.THREE),
+          ],
+        }),
+        buildPlayer({ id: USER_2, hand: [buildCard(Rank.THREE)] }),
+      ]);
+
+      await playCards(CODE, USER_1, {
+        source: 'hand',
+        cards: [buildCard(Rank.TEN), buildCard(Rank.TEN, Suit.SPADES)],
+      });
+
+      expect(savedInProgressState().lastEvent).toEqual({
+        type: 'burn',
+        number: 1,
+        playerId: USER_1,
+        rank: Rank.TEN,
+        cardCount: 2,
+      });
+    });
+
     test('burns on four of the same rank in a row across plays', async () => {
       fakeShitheadStores.reset({
         discard: [
@@ -483,6 +511,11 @@ describe('playCards', () => {
 
       expect(fakeShitheadStores.getDiscard()).toEqual([]);
       expect(savedInProgressState().currentPlayerId).toBe(USER_1);
+      expect(savedInProgressState().lastEvent).toMatchObject({
+        type: 'burn',
+        rank: Rank.QUEEN,
+        cardCount: 4,
+      });
     });
 
     test('waits for the player to draw before they go again', async () => {
@@ -698,6 +731,13 @@ describe('playCards', () => {
         buildCard(Rank.SIX, Suit.CLUBS),
       ]);
       expect(savedInProgressState().currentPlayerId).toBe(USER_2);
+      // Everyone is told the card, as it goes into the hand unseen
+      expect(savedInProgressState().lastEvent).toEqual({
+        type: 'faceDownPickUp',
+        number: 1,
+        playerId: USER_1,
+        card: buildCard(Rank.SIX, Suit.CLUBS),
+      });
     });
 
     test('burns the pile with a face-down 10 and gives the player another go', async () => {

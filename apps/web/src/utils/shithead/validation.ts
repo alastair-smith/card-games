@@ -1,8 +1,13 @@
-import { Rank, type StandardPlayingCard } from '~/types/cards';
+import {
+  RANK_DISPLAY,
+  RANK_FULL_NAME,
+  Rank,
+  type StandardPlayingCard,
+} from '~/types/cards';
 
 const RANKS_PLAYABLE_ON_ANY_CARD: Rank[] = [Rank.TWO, Rank.FIVE, Rank.TEN];
 
-const BURN_RUN_LENGTH = 4;
+export const BURN_RUN_LENGTH = 4;
 
 /** Takes the pile top-first. 5s are invisible, so it's the first card under them, or `null` when there's nothing to beat. */
 export function getRankToBeat(
@@ -22,6 +27,22 @@ export function canPlayRank(
   if (rankToBeat === null) return true;
   if (rankToBeat === Rank.SEVEN) return rank <= Rank.SEVEN;
   return rank >= rankToBeat;
+}
+
+const describeRank = (rank: Rank) => {
+  const name = rank > Rank.TEN ? RANK_FULL_NAME[rank] : RANK_DISPLAY[rank];
+  return `${rank === Rank.EIGHT || rank === Rank.ACE ? 'an' : 'a'} ${name}`;
+};
+
+/** Takes the pile top-first. Says which cards can go on it, such as "Play a King or higher, or a non-7 magic card". */
+export function describePlayableCards(
+  discardCards: StandardPlayingCard[],
+): string {
+  const rankToBeat = getRankToBeat(discardCards);
+  if (rankToBeat === null) return 'Play any card';
+  if (rankToBeat === Rank.SEVEN)
+    return `Play ${describeRank(Rank.SEVEN)} or lower, or any magic card`;
+  return `Play ${describeRank(rankToBeat)} or higher, or a non-7 magic card`;
 }
 
 /** Takes the pile top-first. A play is one or more cards of the same rank. */

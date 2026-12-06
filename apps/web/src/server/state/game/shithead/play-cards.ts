@@ -3,7 +3,7 @@ import { shitheadDiscard } from '~/server/data/discard';
 import { getShitheadState, setShitheadState } from '~/server/data/shithead';
 import { publishShitheadState } from '~/server/events/shithead';
 import { withLock } from '~/server/state/lib/locks';
-import type { StandardPlayingCard } from '~/types/cards';
+import { Rank, type StandardPlayingCard } from '~/types/cards';
 import type { UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
 import {
@@ -14,7 +14,13 @@ import {
   TurnStep,
 } from '~/types/games/shithead';
 import { isSameCard } from '~/utils/cards';
-import { hasValidPlay, isBurn, isValidPlay } from '~/utils/shithead/validation';
+import {
+  BURN_RUN_LENGTH,
+  describePlayableCards,
+  hasValidPlay,
+  isBurn,
+  isValidPlay,
+} from '~/utils/shithead/validation';
 import { rejectMove } from './lib/reject-move';
 import { endTurn, getPlayerPlaySource, getTurn, withPlayer } from './lib/turn';
 
@@ -70,13 +76,26 @@ const pickUpWith = async (
   state: InProgressState,
   player: Player,
   cards: StandardPlayingCard[],
+  source: HandPlay['source'],
 ) => {
   const discardCards = await shitheadDiscard.drainDiscard(code);
+  const [faceDownCard] = cards;
   return endTurn(
-    withPlayer(state, {
-      ...player,
-      hand: [...player.hand, ...discardCards, ...cards],
-    }),
+    {
+      ...withPlayer(state, {
+        ...player,
+        hand: [...player.hand, ...discardCards, ...cards],
+      }),
+      lastEvent:
+        source === 'faceDown' && faceDownCard
+          ? {
+              type: 'faceDownPickUp',
+              number: (state.lastEvent?.number ?? 0) + 1,
+              playerId: player.id,
+              card: faceDownCard,
+            }
+          : state.lastEvent,
+    },
     { isPlayingAgain: false },
   );
 };
@@ -93,15 +112,32 @@ const playOnPile = async (
   const isBurnt = isBurn([...cards, ...discardCards]);
   if (isBurnt) await shitheadDiscard.drainDiscard(code);
 
+  const [playedCard] = cards;
+  const stateAfterPlay: InProgressState = {
+    ...withPlayer(state, player),
+    lastEvent:
+      isBurnt && playedCard
+        ? {
+            type: 'burn',
+            number: (state.lastEvent?.number ?? 0) + 1,
+            playerId: player.id,
+            rank: playedCard.rank,
+            // A 10 burns however many are played, any other rank by four in a row
+            cardCount:
+              playedCard.rank === Rank.TEN ? cards.length : BURN_RUN_LENGTH,
+          }
+        : state.lastEvent,
+  };
+
   const isDrawNeeded =
     player.hand.length < HAND_SIZE &&
     (await shitheadDeck.getDeckSize(code)) > 0;
   if (isDrawNeeded) {
-    return { ...withPlayer(state, player), turnStep: TurnStep.DRAW };
+    return { ...stateAfterPlay, turnStep: TurnStep.DRAW };
   }
 
   // A player who burns the pile goes again
-  return endTurn(withPlayer(state, player), { isPlayingAgain: isBurnt });
+  return endTurn(stateAfterPlay, { isPlayingAgain: isBurnt });
 };
 
 export const playCards = async (
@@ -128,7 +164,7 @@ export const playCards = async (
     const isPlayable = isValidPlay(cards, discardCards);
 
     if (!isPlayable && play.source === 'hand')
-      throw rejectMove("That can't go on the pile");
+      throw rejectMove(describePlayableCards(discardCards));
 
     const faceUpCards = player.tableCards.flatMap(({ faceUpCard }) =>
       faceUpCard ? [faceUpCard] : [],
@@ -142,7 +178,7 @@ export const playCards = async (
 
     const newState = isPlayable
       ? await playOnPile(code, state, playerAfterPlay, cards, discardCards)
-      : await pickUpWith(code, state, playerAfterPlay, cards);
+      : await pickUpWith(code, state, playerAfterPlay, cards, play.source);
     await setShitheadState({ code }, newState);
     await publishShitheadState(code, newState);
   });
