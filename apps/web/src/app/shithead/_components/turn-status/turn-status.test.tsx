@@ -117,9 +117,7 @@ describe('TurnStatus', () => {
         />,
       );
       expect(
-        screen.getByText(
-          "Your turn: you can't play, so pick up the discard pile",
-        ),
+        screen.getByText("You can't play: pick up the discard pile"),
       ).toBeInTheDocument();
     });
   });

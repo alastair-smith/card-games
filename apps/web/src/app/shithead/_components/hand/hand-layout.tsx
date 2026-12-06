@@ -38,7 +38,6 @@ export function HandLayout({
 type HandBoxProps = {
   className?: string | undefined;
   title: string;
-  hint?: string | undefined;
   isUserActing: boolean;
   /** Off for cards that always fit, so they can animate past the box's edge */
   isScrollable?: boolean | undefined;
@@ -50,7 +49,6 @@ type HandBoxProps = {
 export function HandBox({
   className,
   title,
-  hint,
   isUserActing,
   isScrollable = true,
   headerAction,
@@ -87,10 +85,6 @@ export function HandBox({
       >
         {children}
       </div>
-      {/* Larger screens show the turn status beside the hand instead */}
-      {hint && (
-        <p className='m-0 text-center text-sm text-balance lg:hidden'>{hint}</p>
-      )}
     </section>
   );
 }

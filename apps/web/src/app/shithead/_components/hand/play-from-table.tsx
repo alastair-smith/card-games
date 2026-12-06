@@ -117,11 +117,6 @@ export function PlayFromTable({
             ? 'Your face-up cards'
             : 'Your face-down cards'
         }
-        hint={
-          isPlayersTurn && playSource === 'faceDown'
-            ? 'Choose one to turn over'
-            : undefined
-        }
         isUserActing={isPlayersTurn}
       >
         <TableCards

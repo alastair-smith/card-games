@@ -183,7 +183,7 @@ describe('describePlayableCards', () => {
       pile: [Rank.ACE],
       expected: 'Play an Ace or higher, or a non-7 magic card',
     },
-    { pile: [Rank.SEVEN], expected: 'Play a 7 or lower, or a 10' },
+    { pile: [Rank.SEVEN], expected: 'Play a 7 or lower, or any magic card' },
     {
       pile: [Rank.FIVE, Rank.NINE],
       expected: 'Play a 9 or higher, or a non-7 magic card',

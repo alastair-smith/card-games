@@ -7,7 +7,7 @@ import {
 
 const RANKS_PLAYABLE_ON_ANY_CARD: Rank[] = [Rank.TWO, Rank.FIVE, Rank.TEN];
 
-const BURN_RUN_LENGTH = 4;
+export const BURN_RUN_LENGTH = 4;
 
 /** Takes the pile top-first. 5s are invisible, so it's the first card under them, or `null` when there's nothing to beat. */
 export function getRankToBeat(
@@ -41,7 +41,7 @@ export function describePlayableCards(
   const rankToBeat = getRankToBeat(discardCards);
   if (rankToBeat === null) return 'Play any card';
   if (rankToBeat === Rank.SEVEN)
-    return `Play ${describeRank(Rank.SEVEN)} or lower, or a 10`;
+    return `Play ${describeRank(Rank.SEVEN)} or lower, or any magic card`;
   return `Play ${describeRank(rankToBeat)} or higher, or a non-7 magic card`;
 }
 

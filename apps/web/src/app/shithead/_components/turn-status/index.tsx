@@ -18,7 +18,7 @@ const USER_TURN_TEXT = {
 
 const USER_TABLE_MOVE_TEXT = {
   draw: 'Your turn: draw from the deck',
-  pickUp: "Your turn: you can't play, so pick up the discard pile",
+  pickUp: "You can't play: pick up the discard pile",
 } as const satisfies Record<TableMove, string>;
 
 const OTHER_PLAYER_TURN_TEXT = {
