@@ -124,6 +124,18 @@ export const FaceDownCards: Story = {
   args: { cards: [], tableCards: FACE_DOWN_ONLY },
 };
 
+/** A chosen face-down card's pattern turns the highlight colour. */
+export const FaceDownCardChosen: Story = {
+  args: { cards: [], tableCards: FACE_DOWN_ONLY },
+  play: async ({ canvasElement }) => {
+    const card = within(canvasElement).getByRole('button', {
+      name: 'Face-down card 2',
+    });
+    await userEvent.click(card);
+    await expect(card).toHaveAttribute('aria-pressed', 'true');
+  },
+};
+
 export const OutOfCards: Story = {
   args: {
     cards: [],
