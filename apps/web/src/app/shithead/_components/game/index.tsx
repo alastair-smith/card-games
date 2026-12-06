@@ -192,7 +192,9 @@ export default function Game({
 
             <TabsContent
               value='hand'
-              className='flex flex-col px-3 sm:px-5 lg:h-auto lg:min-h-0 lg:px-0'
+              // Unlike the table, stays inside the game's gutter, so the
+              // boxes' borders aren't cut off at the screen's edge
+              className='flex flex-col px-5 lg:h-auto lg:min-h-0 lg:px-0'
             >
               <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
                 {hand}
