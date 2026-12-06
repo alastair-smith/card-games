@@ -13,6 +13,7 @@ import {
   type Player,
   type SwappingState,
   type TableCardSlot,
+  TurnStep,
 } from '~/types/games/shithead';
 
 export function buildTableCards(): TableCardSlot[] {
@@ -83,6 +84,8 @@ export const buildInProgressState = (
     Pick<InProgressState, 'players' | 'currentPlayerId'>,
 ): InProgressState => ({
   gameStage: GameStage.IN_PROGRESS,
+  turnStep: TurnStep.PLAY,
+  lastEvent: null,
   ...overrides,
 });
 

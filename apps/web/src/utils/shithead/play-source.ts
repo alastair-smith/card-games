@@ -1,6 +1,4 @@
-import type { TableCardSlot } from '~/types/games/shithead';
-
-export type PlaySource = 'hand' | 'faceUp' | 'faceDown';
+import type { PlaySource, TableCardSlot } from '~/types/games/shithead';
 
 /** Where a player plays from next, or `null` once they have no cards left. */
 export function getPlaySource({

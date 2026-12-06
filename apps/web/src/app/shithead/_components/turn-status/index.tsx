@@ -1,8 +1,12 @@
 import { BrainIcon } from 'lucide-react';
 import type { PlayerName, UserId } from '~/types/entities';
-import { GameStage, type TableCardSlot } from '~/types/games/shithead';
+import {
+  GameStage,
+  type PlaySource,
+  type TableCardSlot,
+} from '~/types/games/shithead';
 import { cn } from '~/utils/cn';
-import { getPlaySource, type PlaySource } from '~/utils/shithead/play-source';
+import { getPlaySource } from '~/utils/shithead/play-source';
 
 const USER_TURN_TEXT = {
   hand: 'Your turn: play from your hand',
