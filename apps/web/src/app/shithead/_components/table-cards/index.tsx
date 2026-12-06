@@ -56,7 +56,7 @@ export function TableCards({
 
           return (
             // biome-ignore lint/suspicious/noArrayIndexKey: slots keep their position on the table
-            <div key={slotIndex} className='relative pb-[0.5em]'>
+            <div key={slotIndex} className='relative pr-[0.6em] pb-[0.75em]'>
               {slot.hasFaceDownCard ? (
                 <TableCard
                   card={null}
@@ -70,7 +70,7 @@ export function TableCards({
                 <TableCard
                   card={slot.faceUpCard}
                   className={cn(
-                    'absolute top-[0.5em] left-0 motion-safe:transition-[translate,opacity] motion-safe:duration-200',
+                    'absolute top-[0.75em] left-[0.6em] motion-safe:transition-[translate,opacity] motion-safe:duration-200',
                     slotIndex === leavingSlotIndex &&
                       '-translate-y-[1em] opacity-0',
                   )}
