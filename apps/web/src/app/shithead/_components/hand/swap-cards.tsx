@@ -109,7 +109,7 @@ export function SwapCards({
         isUserActing={!isSwapConfirmed}
       >
         <TableCards
-          className='m-auto text-base min-[360px]:text-lg sm:text-lg md:text-2xl'
+          className='self-center text-base min-[360px]:text-lg sm:text-lg md:text-2xl'
           slots={tableCards}
           selectableSlotIndexes={faceUpSlotIndexes}
           selectedSlotIndexes={selectedSlotIndexes}

@@ -64,14 +64,15 @@ export function HandBox({
         className,
       )}
     >
-      <div className='flex items-center gap-2'>
+      {/* Equal side columns keep the title centred beside a header action */}
+      <div className='grid grid-cols-[1fr_auto_1fr] items-center gap-2'>
         <h2
           id={titleId}
-          className='m-0 flex-1 text-center font-semibold text-sm'
+          className='col-start-2 m-0 text-center font-semibold text-sm'
         >
           {title}
         </h2>
-        {headerAction}
+        <div className='flex justify-end'>{headerAction}</div>
       </div>
       {/* A big hand scrolls here, keeping the buttons in view */}
       <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-1'>
