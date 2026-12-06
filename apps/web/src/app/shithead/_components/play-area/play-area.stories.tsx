@@ -86,7 +86,7 @@ export const PickingUp: Story = {
 
 /** After playing, clicking the deck draws back up to 3 cards. */
 export const Drawing: Story = {
-  args: { tableMove: 'draw', onDeckClick: fn() },
+  args: { tableMove: 'draw', onDeckClick: fn(async () => {}) },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {

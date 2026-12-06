@@ -52,7 +52,7 @@ type GameProps = {
   tableMove: TableMove | null;
   hand: ReactNode;
   onEmojiClick: (emoji: ReactionEmoji) => void;
-  onDeckClick: () => void;
+  onDeckClick: () => Promise<unknown>;
   /** Settles once the server has picked up the pile, or rejects if it refuses */
   onDiscardPileClick: () => Promise<unknown>;
 };

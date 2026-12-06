@@ -94,7 +94,7 @@ export default function ShitheadGameController({
     playCardsMutation.mutate({ code, play });
   };
 
-  const handleDeckClick = () => drawCardsMutation.mutate({ code });
+  const handleDeckClick = () => drawCardsMutation.mutateAsync({ code });
 
   const handleDiscardPileClick = () => pickUpPileMutation.mutateAsync({ code });
 

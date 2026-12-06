@@ -42,7 +42,7 @@ const baseProps: ComponentProps<typeof Game> = {
   tableMove: null,
   hand: <div>Your cards</div>,
   onEmojiClick: noop,
-  onDeckClick: noop,
+  onDeckClick: async () => {},
   onDiscardPileClick: async () => {},
 };
 
@@ -216,7 +216,7 @@ describe('Game', () => {
     });
 
     test('draws from the deck when you have to draw', () => {
-      const handleDeckClick = vi.fn();
+      const handleDeckClick = vi.fn().mockResolvedValue(undefined);
       render(
         <Game
           {...baseProps}

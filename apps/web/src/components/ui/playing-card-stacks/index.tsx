@@ -7,8 +7,17 @@ import type { PlayingCardValue } from '~/types/cards';
 import { cn } from '~/utils/cn';
 import { type PlayerColor, playerColorHighlight } from '~/utils/player-color';
 
+const highlightStyle = (
+  actionColor: PlayerColor | undefined,
+): (CSSProperties & Record<'--color-highlight', string>) | undefined =>
+  actionColor
+    ? { '--color-highlight': playerColorHighlight(actionColor) }
+    : undefined;
+
 type PlayingCardDeckProps = {
   className?: string;
+  /** Marks the deck as the player's next move: it pulses in this colour */
+  actionColor?: PlayerColor | undefined;
   onClick?: (() => void) | undefined;
   drawnCardDisplay?: PlayingCardValue | null | undefined;
   onDrawnCardClick?: () => void;
@@ -20,6 +29,7 @@ type PlayingCardDeckProps = {
 
 export function PlayingCardDeck({
   className,
+  actionColor,
   onClick,
   drawnCardDisplay,
   onDrawnCardClick,
@@ -44,7 +54,14 @@ export function PlayingCardDeck({
   }
 
   return (
-    <div className={cn('relative w-fit pt-[0.56em] pr-[0.44em]', className)}>
+    <div
+      style={highlightStyle(actionColor)}
+      className={cn('relative w-fit pt-[0.56em] pr-[0.44em]', className)}
+    >
+      {actionColor && (
+        // Behind the cards and outside the layout, so the deck doesn't move when it's highlighted
+        <div className='absolute -inset-1.5 rounded-lg border-2 border-(--color-highlight) bg-black/20 motion-safe:animate-pulse-bg' />
+      )}
       <div className='w-fit relative'>
         <div className='w-[3.75em] h-[5.25em] absolute inset-0 translate-x-[0.32em] -translate-y-[0.44em] rounded-[0.22em] border-[0.056em] border-border/50 bg-white' />
         <div className='w-[3.75em] h-[5.25em] absolute inset-0 translate-x-[0.24em] -translate-y-[0.33em] rounded-[0.22em] border-[0.056em] border-border/50 bg-white' />
@@ -120,16 +137,10 @@ export function PlayingCardDiscardPile({
   buttonAriaLabel,
   children,
 }: PlayingCardDiscardPile) {
-  const style:
-    | (CSSProperties & Record<'--color-highlight', string>)
-    | undefined = actionColor
-    ? { '--color-highlight': playerColorHighlight(actionColor) }
-    : undefined;
-
   return (
     <section
       aria-label='Discard pile'
-      style={style}
+      style={highlightStyle(actionColor)}
       className={cn(
         'border-[0.056em] rounded-[0.22em] bg-white/20 border-white w-fit',
         !onClick && 'p-2',

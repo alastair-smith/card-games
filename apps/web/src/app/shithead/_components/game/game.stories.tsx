@@ -104,7 +104,7 @@ const meta = {
     tableMove: null,
     hand: <Hand {...handProps} />,
     onEmojiClick: fn(),
-    onDeckClick: fn(),
+    onDeckClick: fn(async () => {}),
     onDiscardPileClick: fn(async () => {}),
   },
 } satisfies Meta<typeof Game>;

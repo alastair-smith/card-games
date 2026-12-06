@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { stubBrowserApis } from '~/test-utils/browser';
+import { describe, expect, test, vi } from 'vitest';
 import { Rank, Suit } from '~/types/cards';
 import { PlayArea } from '.';
 
@@ -19,10 +18,19 @@ const renderPlayArea = (props: Partial<ComponentProps<typeof PlayArea>> = {}) =>
     />,
   );
 
-describe('PlayArea', () => {
-  beforeEach(() => stubBrowserApis());
-  afterEach(() => vi.unstubAllGlobals());
+const pileToPickUp: Partial<ComponentProps<typeof PlayArea>> = {
+  discardSize: 4,
+  visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.FIVE }],
+  tableMove: 'pickUp',
+};
 
+const pickUpButton = () =>
+  screen.getByRole('button', { name: /^Pick up the discard pile/ });
+
+const drawButton = () =>
+  screen.getByRole('button', { name: 'Draw from the deck, 12 cards' });
+
+describe('PlayArea', () => {
   test('says how many cards are left in the deck', () => {
     renderPlayArea();
     expect(
@@ -83,6 +91,32 @@ describe('PlayArea', () => {
       expect(handleDiscardPileClick).toHaveBeenCalledOnce();
     });
 
+    test('waits for the pile to change before it can be picked up again', () => {
+      renderPlayArea({
+        ...pileToPickUp,
+        onDiscardPileClick: vi.fn().mockResolvedValue(undefined),
+      });
+
+      fireEvent.click(pickUpButton());
+
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    });
+
+    test('can be picked up again when the server refuses', async () => {
+      renderPlayArea({
+        ...pileToPickUp,
+        onDiscardPileClick: vi.fn().mockRejectedValue(new Error('Refused')),
+      });
+
+      fireEvent.click(pickUpButton());
+
+      expect(
+        await screen.findByRole('button', {
+          name: /^Pick up the discard pile/,
+        }),
+      ).toBeInTheDocument();
+    });
+
     test('has nothing to pick up from an empty pile', () => {
       renderPlayArea({ tableMove: 'pickUp', onDiscardPileClick: noop });
       expect(screen.queryByRole('button')).not.toBeInTheDocument();
@@ -100,18 +134,57 @@ describe('PlayArea', () => {
 
   describe('drawing', () => {
     test('draws from the deck when it is clicked', () => {
-      const handleDeckClick = vi.fn();
+      const handleDeckClick = vi.fn().mockResolvedValue(undefined);
       renderPlayArea({ tableMove: 'draw', onDeckClick: handleDeckClick });
 
-      fireEvent.click(
-        screen.getByRole('button', { name: 'Draw from the deck, 12 cards' }),
-      );
+      fireEvent.click(drawButton());
 
       expect(handleDeckClick).toHaveBeenCalledOnce();
     });
 
+    test('waits for the deck to change before it can be drawn from again', () => {
+      const { rerender } = renderPlayArea({
+        tableMove: 'draw',
+        onDeckClick: vi.fn().mockResolvedValue(undefined),
+      });
+
+      fireEvent.click(drawButton());
+      expect(
+        screen.queryByRole('button', { name: /^Draw from the deck/ }),
+      ).not.toBeInTheDocument();
+
+      rerender(
+        <PlayArea
+          color='plum'
+          deckSize={11}
+          discardSize={0}
+          visibleDiscardCards={[]}
+          tableMove='draw'
+          onDeckClick={noop}
+        />,
+      );
+      expect(
+        screen.getByRole('button', { name: 'Draw from the deck, 11 cards' }),
+      ).toBeInTheDocument();
+    });
+
+    test('can be drawn from again when the server refuses', async () => {
+      renderPlayArea({
+        tableMove: 'draw',
+        onDeckClick: vi.fn().mockRejectedValue(new Error('Refused')),
+      });
+
+      fireEvent.click(drawButton());
+
+      expect(
+        await screen.findByRole('button', {
+          name: 'Draw from the deck, 12 cards',
+        }),
+      ).toBeInTheDocument();
+    });
+
     test('only shows the deck when drawing is not the move', () => {
-      renderPlayArea({ onDeckClick: vi.fn() });
+      renderPlayArea({ onDeckClick: noop });
       expect(screen.queryByRole('button')).not.toBeInTheDocument();
     });
   });
