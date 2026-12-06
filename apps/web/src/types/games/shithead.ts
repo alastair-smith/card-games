@@ -1,5 +1,9 @@
 import { z } from 'zod';
-import { SUITS, standardPlayingCardSchema } from '~/types/cards';
+import {
+  type StandardPlayingCard,
+  SUITS,
+  standardPlayingCardSchema,
+} from '~/types/cards';
 import { playerNameSchema, userIdSchema } from '~/types/entities';
 import { playerColorSchema } from '~/utils/player-color';
 
@@ -44,12 +48,18 @@ export const tableCardSlotSchema = z.object({
 
 export type TableCardSlot = z.infer<typeof tableCardSlotSchema>;
 
-export const cardSwapSchema = z.object({
-  handCard: standardPlayingCardSchema,
-  faceUpCard: standardPlayingCardSchema,
+export type CardSwap = {
+  handCard: StandardPlayingCard;
+  faceUpCard: StandardPlayingCard;
+};
+
+/** Where a player's swaps leave their hand and face-up cards, in slot order. */
+export const cardArrangementSchema = z.object({
+  hand: z.array(standardPlayingCardSchema).length(HAND_SIZE),
+  faceUpCards: z.array(standardPlayingCardSchema).length(TABLE_SLOT_COUNT),
 });
 
-export type CardSwap = z.infer<typeof cardSwapSchema>;
+export type CardArrangement = z.infer<typeof cardArrangementSchema>;
 
 export const playSourceSchema = z.enum(['hand', 'faceUp', 'faceDown']);
 
