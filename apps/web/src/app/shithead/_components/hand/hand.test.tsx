@@ -1,4 +1,11 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { stubBrowserApis } from '~/test-utils/browser';
@@ -38,8 +45,7 @@ const baseProps: ComponentProps<typeof Hand> = {
   tableCards: buildTableCards(),
   isSwapConfirmed: true,
   isPlayersTurn: true,
-  onSwapCards: async () => {},
-  onConfirmSwap: noop,
+  onConfirmSwap: async () => {},
   onPlayCards: noop,
 };
 
@@ -49,7 +55,7 @@ const renderHand = (props: Partial<ComponentProps<typeof Hand>> = {}) =>
 const cardButton = (name: string) => screen.getByRole('button', { name });
 
 describe('Hand', () => {
-  // No motion preference, so swaps are sent without animating first
+  // No motion preference, so swaps happen without animating first
   beforeEach(() => stubBrowserApis());
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -57,35 +63,94 @@ describe('Hand', () => {
   });
 
   describe('swapping', () => {
-    test('swaps a hand card with a face-up card', () => {
-      const handleSwapCards = vi.fn().mockResolvedValue(undefined);
+    const renderSwapping = (props: Partial<ComponentProps<typeof Hand>> = {}) =>
       renderHand({
         gameStage: GameStage.SWAPPING,
         isSwapConfirmed: false,
-        onSwapCards: handleSwapCards,
+        ...props,
       });
+
+    const yourHand = () =>
+      within(screen.getByRole('list', { name: 'Your hand' }));
+
+    const confirmButton = () =>
+      screen.getByRole('button', { name: 'Confirm Cards' });
+
+    test('swaps a hand card with a face-up card', () => {
+      renderSwapping();
 
       fireEvent.click(cardButton('Four of Clubs'));
       fireEvent.click(cardButton('King of Spades'));
 
-      expect(handleSwapCards).toHaveBeenCalledExactlyOnceWith({
-        handCard: FOUR_OF_CLUBS,
-        faceUpCard: { suit: Suit.SPADES, rank: Rank.KING },
-      });
+      expect(
+        yourHand().getByRole('button', { name: 'King of Spades' }),
+      ).toBeInTheDocument();
+      expect(
+        yourHand().queryByRole('button', { name: 'Four of Clubs' }),
+      ).not.toBeInTheDocument();
     });
 
     test('swaps when the face-up card is chosen first', () => {
-      const handleSwapCards = vi.fn().mockResolvedValue(undefined);
-      renderHand({
-        gameStage: GameStage.SWAPPING,
-        isSwapConfirmed: false,
-        onSwapCards: handleSwapCards,
-      });
+      renderSwapping();
 
       fireEvent.click(cardButton('King of Spades'));
       fireEvent.click(cardButton('Four of Clubs'));
 
-      expect(handleSwapCards).toHaveBeenCalledOnce();
+      expect(
+        yourHand().getByRole('button', { name: 'King of Spades' }),
+      ).toBeInTheDocument();
+    });
+
+    test('sends where the swaps left the cards when they are confirmed', () => {
+      const handleConfirmSwap = vi.fn().mockResolvedValue(undefined);
+      renderSwapping({ onConfirmSwap: handleConfirmSwap });
+
+      fireEvent.click(cardButton('Four of Clubs'));
+      fireEvent.click(cardButton('King of Spades'));
+      fireEvent.click(confirmButton());
+
+      expect(handleConfirmSwap).toHaveBeenCalledExactlyOnceWith({
+        hand: [
+          QUEEN_OF_DIAMONDS,
+          NINE_OF_SPADES,
+          { suit: Suit.SPADES, rank: Rank.KING },
+          NINE_OF_HEARTS,
+        ],
+        faceUpCards: [
+          { suit: Suit.HEARTS, rank: Rank.SEVEN },
+          FOUR_OF_CLUBS,
+          { suit: Suit.DIAMONDS, rank: Rank.TEN },
+        ],
+      });
+    });
+
+    test('swaps once the cards have animated away', async () => {
+      stubBrowserApis({
+        matchingQueries: ['(prefers-reduced-motion: no-preference)'],
+      });
+      vi.useFakeTimers();
+      renderSwapping();
+
+      fireEvent.click(cardButton('Four of Clubs'));
+      fireEvent.click(cardButton('King of Spades'));
+      expect(
+        yourHand().queryByRole('button', { name: 'King of Spades' }),
+      ).not.toBeInTheDocument();
+
+      await act(() => vi.advanceTimersByTimeAsync(200));
+      expect(
+        yourHand().getByRole('button', { name: 'King of Spades' }),
+      ).toBeInTheDocument();
+    });
+
+    test('lets you keep swapping when the server refuses the cards', async () => {
+      renderSwapping({
+        onConfirmSwap: () => Promise.reject(new Error('Refused')),
+      });
+
+      fireEvent.click(confirmButton());
+
+      await waitFor(() => expect(confirmButton()).toBeEnabled());
     });
 
     test('keeps the hand in the order it was dealt', () => {
@@ -102,38 +167,12 @@ describe('Hand', () => {
       ]);
     });
 
-    test('sends the swap once the cards have animated away', async () => {
-      stubBrowserApis({
-        matchingQueries: ['(prefers-reduced-motion: no-preference)'],
-      });
-      vi.useFakeTimers();
-      const handleSwapCards = vi.fn().mockResolvedValue(undefined);
-      renderHand({
-        gameStage: GameStage.SWAPPING,
-        isSwapConfirmed: false,
-        onSwapCards: handleSwapCards,
-      });
-
-      fireEvent.click(cardButton('Four of Clubs'));
-      fireEvent.click(cardButton('King of Spades'));
-      expect(handleSwapCards).not.toHaveBeenCalled();
-
-      await vi.advanceTimersByTimeAsync(200);
-      expect(handleSwapCards).toHaveBeenCalledOnce();
-    });
-
     test('changes the chosen hand card rather than swapping two hand cards', () => {
-      const handleSwapCards = vi.fn().mockResolvedValue(undefined);
-      renderHand({
-        gameStage: GameStage.SWAPPING,
-        isSwapConfirmed: false,
-        onSwapCards: handleSwapCards,
-      });
+      renderSwapping();
 
       fireEvent.click(cardButton('Four of Clubs'));
       fireEvent.click(cardButton('Queen of Diamonds'));
 
-      expect(handleSwapCards).not.toHaveBeenCalled();
       expect(cardButton('Queen of Diamonds')).toHaveAttribute(
         'aria-pressed',
         'true',
@@ -142,19 +181,6 @@ describe('Hand', () => {
         'aria-pressed',
         'false',
       );
-    });
-
-    test('confirms the swaps', () => {
-      const handleConfirmSwap = vi.fn();
-      renderHand({
-        gameStage: GameStage.SWAPPING,
-        isSwapConfirmed: false,
-        onConfirmSwap: handleConfirmSwap,
-      });
-
-      fireEvent.click(screen.getByRole('button', { name: 'Confirm Cards' }));
-
-      expect(handleConfirmSwap).toHaveBeenCalledOnce();
     });
 
     test('locks the cards once confirmed', () => {

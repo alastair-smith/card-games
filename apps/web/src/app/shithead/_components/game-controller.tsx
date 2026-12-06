@@ -7,7 +7,7 @@ import { useTRPC } from '~/trpc/react';
 import type { EmojiReactionId, UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
 import {
-  type CardSwap,
+  type CardArrangement,
   GameStage,
   type HandPlay,
   type ReactionEmoji,
@@ -32,9 +32,6 @@ export default function ShitheadGameController({
   reactions,
 }: Props) {
   const trpc = useTRPC();
-  const swapCardsMutation = useMutation(
-    trpc.shithead.swapCards.mutationOptions({ onError: showError }),
-  );
   const confirmSwapMutation = useMutation(
     trpc.shithead.confirmSwap.mutationOptions({ onError: showError }),
   );
@@ -78,10 +75,8 @@ export default function ShitheadGameController({
     visibleDiscardCards: gameState.visibleDiscardCards,
   });
 
-  const handleSwapCards = (swap: CardSwap) =>
-    swapCardsMutation.mutateAsync({ code, swap });
-
-  const handleConfirmSwap = () => confirmSwapMutation.mutate({ code });
+  const handleConfirmSwap = (arrangement: CardArrangement) =>
+    confirmSwapMutation.mutateAsync({ code, arrangement });
 
   const handlePlayCards = (play: HandPlay) =>
     playCardsMutation.mutate({ code, play });
@@ -113,7 +108,6 @@ export default function ShitheadGameController({
           isPlayersTurn={
             user.isPlayersTurn && turnStep === TurnStep.PLAY && !tableMove
           }
-          onSwapCards={handleSwapCards}
           onConfirmSwap={handleConfirmSwap}
           onPlayCards={handlePlayCards}
         />

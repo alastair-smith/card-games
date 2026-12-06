@@ -66,15 +66,7 @@ vi.mock('./hand', () => ({
     capturedHandProps = props;
     return (
       <div>
-        <button
-          type='button'
-          onClick={() =>
-            props.onSwapCards({ handCard: HAND_CARD, faceUpCard: FACE_UP_CARD })
-          }
-        >
-          Swap
-        </button>
-        <button type='button' onClick={props.onConfirmSwap}>
+        <button type='button' onClick={() => props.onConfirmSwap(ARRANGEMENT)}>
           Confirm
         </button>
         <button
@@ -98,7 +90,10 @@ const CODE = 'ABCDEF' as GameCode;
 const USER_ID = 'user-1' as UserId;
 const OPPONENT_ID = 'user-2' as UserId;
 const HAND_CARD = buildCard(Rank.THREE);
-const FACE_UP_CARD = buildCard(Rank.ACE, Suit.SPADES);
+const ARRANGEMENT = {
+  hand: [buildCard(Rank.ACE, Suit.SPADES)],
+  faceUpCards: [HAND_CARD],
+};
 
 const players = [
   buildClientPlayer({ id: USER_ID, isUser: true }),
@@ -239,20 +234,12 @@ describe('ShitheadGameController', () => {
       });
     });
 
-    test('swaps cards', () => {
-      renderController();
-      fireEvent.click(screen.getByRole('button', { name: 'Swap' }));
-      expect(mutate).toHaveBeenCalledExactlyOnceWith('shithead.swapCards', {
-        code: CODE,
-        swap: { handCard: HAND_CARD, faceUpCard: FACE_UP_CARD },
-      });
-    });
-
-    test('confirms the swaps', () => {
+    test('confirms where the swaps left the cards', () => {
       renderController();
       fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
       expect(mutate).toHaveBeenCalledExactlyOnceWith('shithead.confirmSwap', {
         code: CODE,
+        arrangement: ARRANGEMENT,
       });
     });
 
@@ -284,7 +271,6 @@ describe('ShitheadGameController', () => {
   });
 
   describe.each([
-    { move: 'a swap', path: 'shithead.swapCards' },
     { move: 'confirming', path: 'shithead.confirmSwap' },
     { move: 'a play', path: 'shithead.playCards' },
     { move: 'a draw', path: 'shithead.drawCards' },

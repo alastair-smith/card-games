@@ -80,8 +80,7 @@ const handProps = {
   tableCards: buildTableCards(),
   isSwapConfirmed: true,
   isPlayersTurn: true,
-  onSwapCards: fn(async () => {}),
-  onConfirmSwap: fn(),
+  onConfirmSwap: fn(async () => {}),
   onPlayCards: fn(),
 } satisfies ComponentProps<typeof Hand>;
 

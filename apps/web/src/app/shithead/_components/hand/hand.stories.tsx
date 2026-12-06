@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { buildTableCards } from '~/test-utils/shithead';
 import {
@@ -9,7 +8,6 @@ import {
   standardDeck,
 } from '~/types/cards';
 import { GameStage, type TableCardSlot } from '~/types/games/shithead';
-import { isSameCard } from '~/utils/cards';
 import { PLAYER_COLOR_OPTIONS } from '~/utils/player-color';
 import { Hand } from '.';
 
@@ -46,8 +44,7 @@ const meta = {
     tableCards: buildTableCards(),
     isSwapConfirmed: true,
     isPlayersTurn: true,
-    onSwapCards: fn(),
-    onConfirmSwap: fn(),
+    onConfirmSwap: fn(async () => {}),
     onPlayCards: fn(),
   },
   argTypes: {
@@ -95,39 +92,6 @@ export const BiggestHand: Story = { args: { cards: BIGGEST_HAND } };
 
 export const Swapping: Story = {
   args: { gameStage: GameStage.SWAPPING, isSwapConfirmed: false },
-  // Swaps locally, as the server would
-  render: function Render({
-    cards: initialCards,
-    tableCards: initialTableCards,
-    onSwapCards,
-    ...args
-  }) {
-    const [cards, setCards] = useState(initialCards);
-    const [tableCards, setTableCards] = useState(initialTableCards);
-
-    return (
-      <Hand
-        {...args}
-        cards={cards}
-        tableCards={tableCards}
-        onSwapCards={async (swap) => {
-          setCards((previous) =>
-            previous.map((card) =>
-              isSameCard(card, swap.handCard) ? swap.faceUpCard : card,
-            ),
-          );
-          setTableCards((previous) =>
-            previous.map((slot) =>
-              isSameCard(slot.faceUpCard, swap.faceUpCard)
-                ? { ...slot, faceUpCard: swap.handCard }
-                : slot,
-            ),
-          );
-          onSwapCards(swap);
-        }}
-      />
-    );
-  },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
@@ -136,11 +100,17 @@ export const Swapping: Story = {
     await userEvent.click(
       canvas.getByRole('button', { name: 'Ten of Diamonds, magic card' }),
     );
-    // The cards animate out before the swap is sent
-    await waitFor(() => expect(args.onSwapCards).toHaveBeenCalledOnce());
-    await expect(
-      canvas.getByRole('button', { name: 'Four of Clubs' }),
-    ).toBeInTheDocument();
+    // The cards animate out before they swap
+    const yourHand = within(canvas.getByRole('list', { name: 'Your hand' }));
+    await waitFor(() =>
+      expect(
+        yourHand.getByRole('button', { name: 'Ten of Diamonds, magic card' }),
+      ).toBeInTheDocument(),
+    );
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Confirm Cards' }),
+    );
+    await expect(args.onConfirmSwap).toHaveBeenCalledOnce();
   },
 };
 

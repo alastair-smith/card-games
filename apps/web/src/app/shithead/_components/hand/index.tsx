@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { StandardPlayingCard } from '~/types/cards';
 import {
-  type CardSwap,
+  type CardArrangement,
   GameStage,
   type HandPlay,
   type TableCardSlot,
@@ -21,9 +21,8 @@ type HandProps = {
   tableCards: TableCardSlot[];
   isSwapConfirmed: boolean;
   isPlayersTurn: boolean;
-  /** Settles once the server has the swap, or rejects if it refuses it */
-  onSwapCards: (swap: CardSwap) => Promise<unknown>;
-  onConfirmSwap: () => void;
+  /** Settles once the server has the cards, or rejects if it refuses them */
+  onConfirmSwap: (arrangement: CardArrangement) => Promise<unknown>;
   onPlayCards: (play: HandPlay) => void;
 };
 
@@ -40,7 +39,6 @@ export function Hand({
   tableCards,
   isSwapConfirmed,
   isPlayersTurn,
-  onSwapCards,
   onConfirmSwap,
   onPlayCards,
 }: HandProps) {
@@ -56,7 +54,6 @@ export function Hand({
         tableCards={tableCards}
         isSwapConfirmed={isSwapConfirmed}
         isHandHidden={isHandHidden}
-        onSwapCards={onSwapCards}
         onConfirmSwap={onConfirmSwap}
         onVisibilityToggle={handleVisibilityToggle}
       />
