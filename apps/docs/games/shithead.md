@@ -110,9 +110,6 @@ The player who burnt the pile draws back up to 3 cards if the deck has any left,
 then plays again and can play any card, drawing again afterwards. If that player
 is now out of the game, the next player can play any card instead.
 
-Everyone is told who burnt the pile and with what, such as "Al burns the
-discard pile with four 3s", and 🔥 rains down the screen.
-
 ## Showing the discard pile
 
 The discard pile shows enough cards for players to see what to play on it.
@@ -151,7 +148,7 @@ same rank, and those cards go into their hand along with the discard pile.
 
 The player chooses one face-down card and turns it over without knowing what it
 is. Only one can be turned over per play. If it can't be played, it goes into
-their hand along with the discard pile, and everyone is told which card it was.
+their hand along with the discard pile.
 
 ## Finishing
 
