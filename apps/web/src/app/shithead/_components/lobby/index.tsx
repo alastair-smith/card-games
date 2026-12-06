@@ -1,6 +1,8 @@
 'use client';
 
+import { useMutation } from '@tanstack/react-query';
 import { useLobbyPlayer } from '~/components/lobby/use-lobby-player';
+import { useTRPC } from '~/trpc/react';
 import type { GameCode, Player } from '~/types/game';
 import ShitheadLobbyView from './lobby.view';
 
@@ -21,8 +23,14 @@ export default function Lobby({
     handleMakeHost,
   } = useLobbyPlayer({ code, players });
 
-  // Starting the game is connected once the server can deal (#437, #438)
-  const handleStartGame = () => {};
+  const trpc = useTRPC();
+  const startGameMutation = useMutation(
+    trpc.shithead.startGame.mutationOptions(),
+  );
+
+  const handleStartGame = () => {
+    startGameMutation.mutate({ code });
+  };
 
   return (
     <ShitheadLobbyView

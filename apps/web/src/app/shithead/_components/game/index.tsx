@@ -68,17 +68,26 @@ export default function Game({
     [playerReactions, deckEmptyReaction],
   );
 
-  const [activeTab, setActiveTab] = useState<string>('table');
-
   const userPlayer = players.find((player) => player.isUser);
-  if (!userPlayer) {
-    throw new Error('Current user not found in players');
-  }
 
   const isUserActing =
     gameStage === GameStage.SWAPPING
-      ? !userPlayer.isSwapConfirmed
-      : userPlayer.isPlayersTurn;
+      ? userPlayer?.isSwapConfirmed === false
+      : userPlayer?.isPlayersTurn === true;
+
+  const [activeTab, setActiveTab] = useState<string>('table');
+
+  // Players pick their own tab, except that making their move moves them to
+  // the table to see what it did
+  const [wasUserActing, setWasUserActing] = useState(isUserActing);
+  if (isUserActing !== wasUserActing) {
+    setWasUserActing(isUserActing);
+    if (!isUserActing) setActiveTab('table');
+  }
+
+  if (!userPlayer) {
+    throw new Error('Current user not found in players');
+  }
 
   return (
     <GameLayout

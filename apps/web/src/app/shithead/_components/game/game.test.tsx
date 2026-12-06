@@ -55,6 +55,8 @@ const queryPickUpButton = () =>
 
 const getHandTab = () => screen.getByRole('tab', { name: /Hand/ });
 
+const getTableTab = () => screen.getByRole('tab', { name: /Table/ });
+
 describe('Game', () => {
   beforeEach(() => stubBrowserApis());
   afterEach(() => vi.unstubAllGlobals());
@@ -120,6 +122,59 @@ describe('Game', () => {
       render(<Game {...baseProps} players={buildPlayers({ turnIndex: 0 })} />);
       fireEvent.mouseDown(getHandTab());
       expect(getHandTab()).not.toHaveTextContent('your move');
+    });
+
+    test('moves you to the table once you have played', () => {
+      const { rerender } = render(
+        <Game {...baseProps} players={buildPlayers({ turnIndex: 0 })} />,
+      );
+      fireEvent.mouseDown(getHandTab());
+
+      rerender(
+        <Game {...baseProps} players={buildPlayers({ turnIndex: 1 })} />,
+      );
+
+      expect(getTableTab()).toHaveAttribute('aria-selected', 'true');
+    });
+
+    test('keeps you on the hand while it is still your turn', () => {
+      const { rerender } = render(
+        <Game {...baseProps} players={buildPlayers({ turnIndex: 0 })} />,
+      );
+      fireEvent.mouseDown(getHandTab());
+
+      rerender(
+        <Game
+          {...baseProps}
+          {...pileWithCards}
+          players={buildPlayers({ turnIndex: 0 })}
+        />,
+      );
+
+      expect(getHandTab()).toHaveAttribute('aria-selected', 'true');
+    });
+
+    test('moves you to the table once you have confirmed your swaps', () => {
+      const swappingProps = {
+        ...baseProps,
+        gameStage: GameStage.SWAPPING as const,
+      };
+      const { rerender } = render(
+        <Game
+          {...swappingProps}
+          players={buildPlayers({ isUserSwapConfirmed: false })}
+        />,
+      );
+      fireEvent.mouseDown(getHandTab());
+
+      rerender(
+        <Game
+          {...swappingProps}
+          players={buildPlayers({ isUserSwapConfirmed: true })}
+        />,
+      );
+
+      expect(getTableTab()).toHaveAttribute('aria-selected', 'true');
     });
   });
 
