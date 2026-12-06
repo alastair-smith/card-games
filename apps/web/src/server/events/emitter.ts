@@ -8,6 +8,7 @@ import type { EmojiReactionId, UserId } from '~/types/entities';
 import type { ReactionEmoji, SystemEmoji } from '~/types/game';
 import type { GameState as YanivGameState } from '~/types/games/yaniv';
 import { logger } from '~/utils/logger';
+import type { shitheadStateMessageSchema } from './shithead';
 
 const tracer = trace.getTracer('card-games-events');
 
@@ -15,6 +16,7 @@ type Events = {
   [key: `lobby:${string}`]: [z.infer<typeof lobbySchema>];
   [key: `high-card:${string}`]: [HighCardGameState];
   [key: `yaniv:${string}`]: [YanivGameState];
+  [key: `shithead:${string}`]: [z.infer<typeof shitheadStateMessageSchema>];
   [key: `emoji:${string}`]: [
     {
       emoji: ReactionEmoji | SystemEmoji;
