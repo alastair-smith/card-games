@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from '~/components/ui/toast';
-import type { EmojiReactionId } from '~/types/entities';
+import type { EmojiReactionId, PlayerName, UserId } from '~/types/entities';
 import type { TableEvent } from '~/types/games/shithead';
 import { describeTableEvent } from '~/utils/shithead/table-event';
 
@@ -10,7 +10,7 @@ import { describeTableEvent } from '~/utils/shithead/table-event';
  */
 export function useTableEventReaction(
   lastEvent: TableEvent | null,
-  players: { id: string; name: string; isUser: boolean }[],
+  players: { id: UserId; name: PlayerName; isUser: boolean }[],
 ) {
   const [firstEventNumber] = useState(lastEvent?.number ?? 0);
   const newEvent =

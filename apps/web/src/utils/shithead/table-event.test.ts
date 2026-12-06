@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import { Rank, Suit } from '~/types/cards';
-import type { UserId } from '~/types/entities';
+import type { PlayerName, UserId } from '~/types/entities';
 import { describeTableEvent } from './table-event';
 
 const PLAYER_ID = 'user-1' as UserId;
-const al = { name: 'Al', isUser: false };
-const you = { name: 'Al', isUser: true };
+const al = { name: 'Al' as PlayerName, isUser: false };
+const you = { name: 'Al' as PlayerName, isUser: true };
 
 const burn = (rank: Rank, cardCount: number) => ({
   type: 'burn' as const,

@@ -1,4 +1,5 @@
 import { RANK_DISPLAY, RANK_FULL_NAME, Rank } from '~/types/cards';
+import type { PlayerName } from '~/types/entities';
 import type { Burn, TableEvent } from '~/types/games/shithead';
 import { cardAriaLabel } from '~/utils/cards';
 
@@ -17,7 +18,7 @@ const describeBurnedCards = ({ rank, cardCount }: Burn) => {
  */
 export function describeTableEvent(
   event: TableEvent,
-  player: { name: string; isUser: boolean },
+  player: { name: PlayerName; isUser: boolean },
 ): string {
   switch (event.type) {
     case 'burn':

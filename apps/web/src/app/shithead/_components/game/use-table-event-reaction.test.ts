@@ -2,14 +2,14 @@ import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { toast } from '~/components/ui/toast';
 import { Rank, Suit } from '~/types/cards';
-import type { UserId } from '~/types/entities';
+import type { PlayerName, UserId } from '~/types/entities';
 import type { TableEvent } from '~/types/games/shithead';
 import { useTableEventReaction } from './use-table-event-reaction';
 
 vi.mock('~/components/ui/toast', () => ({ toast: { info: vi.fn() } }));
 
 const AL_ID = 'user-1' as UserId;
-const players = [{ id: AL_ID, name: 'Al', isUser: false }];
+const players = [{ id: AL_ID, name: 'Al' as PlayerName, isUser: false }];
 
 const burn = (number: number): TableEvent => ({
   type: 'burn',
@@ -19,9 +19,11 @@ const burn = (number: number): TableEvent => ({
   cardCount: 1,
 });
 
+const noEventYet: { lastEvent: TableEvent | null } = { lastEvent: null };
+
 const renderWithEvents = () =>
   renderHook(({ lastEvent }) => useTableEventReaction(lastEvent, players), {
-    initialProps: { lastEvent: null as TableEvent | null },
+    initialProps: noEventYet,
   });
 
 describe('useTableEventReaction', () => {
