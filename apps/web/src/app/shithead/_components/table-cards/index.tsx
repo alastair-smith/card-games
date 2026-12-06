@@ -103,24 +103,24 @@ function TableCard({
   isSelected?: boolean;
   onClick?: () => void;
 }) {
-  if (isSelectable) {
-    return (
-      <ShitheadPlayingCard
-        card={card}
-        border
-        // A button sits on the text baseline, leaving a gap below
-        className={cn('block', className)}
-        ariaLabel={ariaLabel}
-        isPressed={isSelected}
-        onClick={onClick}
-      />
-    );
-  }
-
-  // The description above reads out the cards that can't be chosen
+  // The same wrapper either way, so a card becoming choosable or not doesn't
+  // remount it and replay its entrance. The description above reads out the
+  // cards that can't be chosen
   return (
-    <div aria-hidden='true' className={className}>
-      <ShitheadPlayingCard card={card} border />
+    <div aria-hidden={isSelectable ? undefined : 'true'} className={className}>
+      {isSelectable ? (
+        <ShitheadPlayingCard
+          card={card}
+          border
+          // A button sits on the text baseline, leaving a gap below
+          className='block'
+          ariaLabel={ariaLabel}
+          isPressed={isSelected}
+          onClick={onClick}
+        />
+      ) : (
+        <ShitheadPlayingCard card={card} border />
+      )}
     </div>
   );
 }
