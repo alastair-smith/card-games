@@ -44,9 +44,10 @@ export function PageRoot({
           className={cn(
             'w-7xl max-w-full flex flex-col gap-3',
             // Scrolls the header with the content. Positioned, so sr-only text
-            // scrolls with it rather than stretching the page
+            // scrolls with it rather than stretching the page. The padding
+            // leaves room for focus rings at its edges
             isScreenHeight
-              ? 'relative min-h-0 flex-1 overflow-y-auto'
+              ? 'relative -mx-1.5 box-content min-h-0 flex-1 overflow-y-auto px-1.5'
               : 'min-h-dvh',
           )}
         >

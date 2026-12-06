@@ -99,7 +99,7 @@ showing those states and a CSS selector for the elements to compare:
 ./.claude/skills/take-screenshots/scripts/measure-stories.ts \
   --story shithead-player-area--five-players-longest-names \
   --story shithead-player-area--five-players-all-finished \
-  --selector '.rounded.border-2, [class*="pb-[0.5em]"]'
+  --selector '.rounded.border-2, [class*="pb-[0.75em]"]'
 ```
 
 At each size it prints where the selector's matches sit in the first story, then a `DIFFERS` line for each element that sits elsewhere or is
