@@ -12,7 +12,7 @@ import {
   SpadeIcon,
   SwordsIcon,
 } from 'lucide-react';
-import { createElement } from 'react';
+import { createElement, useState } from 'react';
 import {
   FlippableBack,
   FlippableFront,
@@ -82,13 +82,19 @@ export function PlayingCard({
   const highlightedClass =
     isHighlighted || isPressed ? 'bg-highlighted-playing-card-background' : '';
 
+  // A card turning face down keeps its face until it has flipped away
+  const [lastFace, setLastFace] = useState({ card, cornerIcon });
+  if (card && (card !== lastFace.card || cornerIcon !== lastFace.cornerIcon))
+    setLastFace({ card, cornerIcon });
+  const face = card ? { card, cornerIcon } : lastFace;
+
   const cardContent = (
     <FlippableRoot showFront={!!card}>
       <FlippableFront>
         <PlayingCardFace
-          card={card}
+          card={face.card}
           design={design}
-          cornerIcon={cornerIcon}
+          cornerIcon={face.cornerIcon}
           className={cn(highlightedClass, border ? BORDER : '', cardClassName)}
         />
       </FlippableFront>
