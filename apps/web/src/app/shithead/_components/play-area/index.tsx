@@ -120,7 +120,8 @@ export function PlayArea({
   return (
     <div
       className={cn(
-        'grid w-fit grid-cols-[auto_auto] items-center gap-x-1 gap-y-1 p-1',
+        // Room for the deck's highlight, which sits outside the deck
+        'grid w-fit grid-cols-[auto_auto] items-center gap-x-4 gap-y-2.5 p-2.5',
         className,
       )}
     >
