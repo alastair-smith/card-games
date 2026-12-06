@@ -57,6 +57,11 @@ export const DiscardPileThreeCards: Story = { args: { cardCount: 3 } };
 
 export const DiscardPileLotsOfCards: Story = { args: { cardCount: 4 } };
 
+/** Picking up is the player's next move. */
+export const ActionDiscardPile: Story = {
+  args: { cardCount: 2, actionColor: 'cyan' },
+};
+
 const initialCardsForAnimation: PlayingCardValue[] = [
   { suit: Suit.CLUBS, rank: Rank.NINE },
   { suit: Suit.HEARTS, rank: Rank.SIX },

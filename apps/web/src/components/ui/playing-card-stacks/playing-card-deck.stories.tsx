@@ -46,6 +46,9 @@ export const DefaultDeck: Story = {};
 
 export const EmptyDeck: Story = { args: { isEmpty: true } };
 
+/** Drawing is the player's next move. */
+export const ActionDeck: Story = { args: { actionColor: 'cyan' } };
+
 export const Overview: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
