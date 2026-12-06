@@ -37,6 +37,8 @@ const CODE = 'ABCDEF' as GameCode;
 const USER_1 = 'user-1' as UserId;
 const USER_2 = 'user-2' as UserId;
 const USER_3 = 'user-3' as UserId;
+const USER_4 = 'user-4' as UserId;
+const USER_5 = 'user-5' as UserId;
 
 const slot = (
   faceUpCard: StandardPlayingCard | null,
@@ -103,7 +105,10 @@ describe('playCards', () => {
           source: 'hand',
           cards: [buildCard(Rank.NINE)],
         }),
-      ).rejects.toThrow('Game is not in progress');
+      ).rejects.toMatchObject({
+        code: 'BAD_REQUEST',
+        message: "The game isn't in progress",
+      });
     });
 
     test("rejects a play when it's not the player's turn", async () => {
@@ -181,6 +186,30 @@ describe('playCards', () => {
       });
 
       expect(savedInProgressState().currentPlayerId).toBe(USER_3);
+    });
+
+    test('skips several players who are out, past the end of the list', async () => {
+      givenGame(
+        [
+          buildPlayer({ id: USER_1, finishingPosition: 1 }),
+          buildPlayer({ id: USER_2, hand: [buildCard(Rank.THREE)] }),
+          buildPlayer({ id: USER_3, finishingPosition: 2 }),
+          buildPlayer({
+            id: USER_4,
+            hand: [buildCard(Rank.NINE)],
+            tableCards: FULL_TABLE,
+          }),
+          buildPlayer({ id: USER_5, finishingPosition: 3 }),
+        ],
+        { currentPlayerId: USER_4 },
+      );
+
+      await playCards(CODE, USER_4, {
+        source: 'hand',
+        cards: [buildCard(Rank.NINE)],
+      });
+
+      expect(savedInProgressState().currentPlayerId).toBe(USER_2);
     });
 
     test('publishes the saved state', async () => {
@@ -344,7 +373,7 @@ describe('playCards', () => {
           source: 'hand',
           cards: [buildCard(Rank.ACE)],
         }),
-      ).rejects.toThrow('Card not in hand');
+      ).rejects.toThrow("That card isn't in your hand");
     });
 
     test('rejects playing the same card twice', async () => {
@@ -362,7 +391,7 @@ describe('playCards', () => {
           source: 'hand',
           cards: [buildCard(Rank.NINE), buildCard(Rank.NINE)],
         }),
-      ).rejects.toThrow('Card not in hand');
+      ).rejects.toThrow("That card isn't in your hand");
     });
 
     test('rejects playing from the table while the hand has cards', async () => {
@@ -540,6 +569,64 @@ describe('playCards', () => {
       expect(setShitheadState).not.toHaveBeenCalled();
     });
 
+    const PAIR_FACE_UP_TABLE = [
+      slot(buildCard(Rank.EIGHT, Suit.CLUBS), buildCard(Rank.SIX, Suit.CLUBS)),
+      slot(
+        buildCard(Rank.EIGHT, Suit.DIAMONDS),
+        buildCard(Rank.NINE, Suit.CLUBS),
+      ),
+      slot(buildCard(Rank.THREE, Suit.SPADES), null),
+    ];
+
+    test('plays several face-up cards of the same rank', async () => {
+      fakeShitheadStores.reset({ discard: [buildCard(Rank.SIX)] });
+      givenGame([
+        buildPlayer({ id: USER_1, tableCards: PAIR_FACE_UP_TABLE }),
+        buildPlayer({ id: USER_2, hand: [buildCard(Rank.THREE)] }),
+      ]);
+
+      await playCards(CODE, USER_1, {
+        source: 'faceUp',
+        cards: [
+          buildCard(Rank.EIGHT, Suit.CLUBS),
+          buildCard(Rank.EIGHT, Suit.DIAMONDS),
+        ],
+      });
+
+      expect(fakeShitheadStores.getDiscard()).toEqual([
+        buildCard(Rank.EIGHT, Suit.DIAMONDS),
+        buildCard(Rank.EIGHT, Suit.CLUBS),
+        buildCard(Rank.SIX),
+      ]);
+      expect(
+        savedPlayer(USER_1).tableCards.map(({ faceUpCard }) => faceUpCard),
+      ).toEqual([null, null, buildCard(Rank.THREE, Suit.SPADES)]);
+    });
+
+    test("picks up the pile with several face-up cards that can't be played", async () => {
+      fakeShitheadStores.reset({ discard: [buildCard(Rank.ACE)] });
+      givenGame([
+        buildPlayer({ id: USER_1, tableCards: PAIR_FACE_UP_TABLE }),
+        buildPlayer({ id: USER_2, hand: [buildCard(Rank.THREE)] }),
+      ]);
+
+      await playCards(CODE, USER_1, {
+        source: 'faceUp',
+        cards: [
+          buildCard(Rank.EIGHT, Suit.CLUBS),
+          buildCard(Rank.EIGHT, Suit.DIAMONDS),
+        ],
+      });
+
+      expect(fakeShitheadStores.getDiscard()).toEqual([]);
+      expect(savedPlayer(USER_1).hand).toEqual([
+        buildCard(Rank.ACE),
+        buildCard(Rank.EIGHT, Suit.CLUBS),
+        buildCard(Rank.EIGHT, Suit.DIAMONDS),
+      ]);
+      expect(savedInProgressState().currentPlayerId).toBe(USER_2);
+    });
+
     test('rejects a card that is not face up', async () => {
       givenGame([
         buildPlayer({ id: USER_1, tableCards: FULL_TABLE }),
@@ -551,7 +638,7 @@ describe('playCards', () => {
           source: 'faceUp',
           cards: [buildCard(Rank.SIX, Suit.CLUBS)],
         }),
-      ).rejects.toThrow('Card not face up');
+      ).rejects.toThrow("That card isn't face up");
     });
   });
 
@@ -595,6 +682,25 @@ describe('playCards', () => {
       expect(savedInProgressState().currentPlayerId).toBe(USER_2);
     });
 
+    test('burns the pile with a face-down 10 and gives the player another go', async () => {
+      fakeShitheadStores.reset({ discard: [buildCard(Rank.KING)] });
+      givenGame([
+        buildPlayer({
+          id: USER_1,
+          tableCards: [
+            slot(null, buildCard(Rank.TEN, Suit.CLUBS)),
+            slot(null, buildCard(Rank.NINE, Suit.CLUBS)),
+          ],
+        }),
+        buildPlayer({ id: USER_2, hand: [buildCard(Rank.THREE)] }),
+      ]);
+
+      await playCards(CODE, USER_1, { source: 'faceDown', slotIndex: 0 });
+
+      expect(fakeShitheadStores.getDiscard()).toEqual([]);
+      expect(savedInProgressState().currentPlayerId).toBe(USER_1);
+    });
+
     test('rejects a slot with no face-down card', async () => {
       givenGame([
         buildPlayer({ id: USER_1, tableCards: FACE_DOWN_TABLE }),
@@ -603,7 +709,7 @@ describe('playCards', () => {
 
       await expect(
         playCards(CODE, USER_1, { source: 'faceDown', slotIndex: 2 }),
-      ).rejects.toThrow('No face-down card in that slot');
+      ).rejects.toThrow("There's no face-down card there");
     });
 
     test('rejects a face-down card while face-up cards are left', async () => {
@@ -626,7 +732,7 @@ describe('playCards', () => {
           buildPlayer({ id: USER_2, hand: [buildCard(Rank.NINE)] }),
           buildPlayer({ id: USER_3, hand: [buildCard(Rank.THREE)] }),
           buildPlayer({
-            id: 'user-4' as UserId,
+            id: USER_4,
             hand: [buildCard(Rank.THREE, Suit.CLUBS)],
           }),
         ],
@@ -640,6 +746,29 @@ describe('playCards', () => {
 
       expect(savedPlayer(USER_2).finishingPosition).toBe(2);
       expect(savedInProgressState().currentPlayerId).toBe(USER_3);
+    });
+
+    test('gives the next place after everyone already out', async () => {
+      givenGame(
+        [
+          buildPlayer({ id: USER_1, finishingPosition: 2 }),
+          buildPlayer({ id: USER_2, hand: [buildCard(Rank.NINE)] }),
+          buildPlayer({ id: USER_3, finishingPosition: 1 }),
+          buildPlayer({ id: USER_4, hand: [buildCard(Rank.THREE)] }),
+          buildPlayer({
+            id: USER_5,
+            hand: [buildCard(Rank.THREE, Suit.CLUBS)],
+          }),
+        ],
+        { currentPlayerId: USER_2 },
+      );
+
+      await playCards(CODE, USER_2, {
+        source: 'hand',
+        cards: [buildCard(Rank.NINE)],
+      });
+
+      expect(savedPlayer(USER_2).finishingPosition).toBe(3);
     });
 
     test('ends the game when only one player has cards left', async () => {

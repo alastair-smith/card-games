@@ -3,6 +3,7 @@ import { getLobby } from '~/server/data/lobby';
 import { getShitheadState, setShitheadState } from '~/server/data/shithead';
 import { publishShitheadState } from '~/server/events/shithead';
 import {
+  buildInProgressState,
   buildPlayer,
   buildShitheadLobby,
   buildSwappingState,
@@ -82,6 +83,20 @@ describe('confirmSwap', () => {
         currentPlayerId: USER_2,
       }),
     );
+  });
+
+  test('rejects confirming after the first turn has started', async () => {
+    vi.mocked(getShitheadState).mockResolvedValue(
+      buildInProgressState({
+        currentPlayerId: USER_1,
+        players: [buildPlayer({ id: USER_1, isSwapConfirmed: true })],
+      }),
+    );
+
+    await expect(confirmSwap(CODE, USER_1)).rejects.toThrow(
+      'Cards can only be swapped before the first turn',
+    );
+    expect(setShitheadState).not.toHaveBeenCalled();
   });
 
   test('rejects a player who is not in the game', async () => {

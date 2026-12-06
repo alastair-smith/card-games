@@ -5,7 +5,8 @@ import { withLock } from '~/server/state/lib/locks';
 import type { UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
 import { hasValidPlay } from '~/utils/shithead/validation';
-import { endTurn, getPlayerPlaySource, getTurn, rejectMove } from './lib/turn';
+import { rejectMove } from './lib/reject-move';
+import { endTurn, getPlayerPlaySource, getTurn } from './lib/turn';
 
 export const pickUpPile = async (code: GameCode, userId: UserId) =>
   withLock('shithead', code, async () => {

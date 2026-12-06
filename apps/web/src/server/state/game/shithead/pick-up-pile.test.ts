@@ -127,7 +127,7 @@ describe('pickUpPile', () => {
     });
 
     await expect(pickUpPile(CODE, USER_1)).rejects.toThrow(
-      'Game is not in progress',
+      "The game isn't in progress",
     );
   });
 });

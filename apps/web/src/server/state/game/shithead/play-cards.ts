@@ -14,7 +14,8 @@ import {
 } from '~/types/games/shithead';
 import { isSameCard } from '~/utils/cards';
 import { hasValidPlay, isBurn, isValidPlay } from '~/utils/shithead/validation';
-import { endTurn, getPlayerPlaySource, getTurn, rejectMove } from './lib/turn';
+import { rejectMove } from './lib/reject-move';
+import { endTurn, getPlayerPlaySource, getTurn } from './lib/turn';
 
 /** Takes the played cards from where the player is playing from. */
 const takeCards = (
@@ -28,7 +29,7 @@ const takeCards = (
         const handIndex = hand.findIndex((handCard) =>
           isSameCard(handCard, card),
         );
-        if (handIndex === -1) throw new Error('Card not in hand');
+        if (handIndex === -1) throw rejectMove("That card isn't in your hand");
         hand.splice(handIndex, 1);
       }
       return { cards: play.cards, player: { ...player, hand } };
@@ -39,7 +40,7 @@ const takeCards = (
         const slotIndex = tableCards.findIndex((slot) =>
           isSameCard(slot.faceUpCard, card),
         );
-        if (slotIndex === -1) throw new Error('Card not face up');
+        if (slotIndex === -1) throw rejectMove("That card isn't face up");
         tableCards = tableCards.map((slot, index) =>
           index === slotIndex ? { ...slot, faceUpCard: null } : slot,
         );
@@ -48,7 +49,7 @@ const takeCards = (
     }
     case 'faceDown': {
       const faceDownCard = player.tableCards[play.slotIndex]?.faceDownCard;
-      if (!faceDownCard) throw new Error('No face-down card in that slot');
+      if (!faceDownCard) throw rejectMove("There's no face-down card there");
       return {
         cards: [faceDownCard],
         player: {

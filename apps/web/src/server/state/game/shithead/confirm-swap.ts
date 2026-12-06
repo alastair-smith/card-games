@@ -9,6 +9,7 @@ import {
   type InProgressState,
   type SwappingState,
 } from '~/types/games/shithead';
+import { rejectMove } from './lib/reject-move';
 
 const getHostId = async (code: GameCode): Promise<UserId> => {
   const lobby = await getLobby({ code });
@@ -21,7 +22,7 @@ export const confirmSwap = async (code: GameCode, userId: UserId) =>
     const state = await getShitheadState({ code });
     if (!state) throw new Error('Game not found');
     if (state.gameStage !== GameStage.SWAPPING)
-      throw new Error('Cards can only be swapped before the first turn');
+      throw rejectMove('Cards can only be swapped before the first turn');
     if (!state.players.some(({ id }) => id === userId))
       throw new Error('Player not found');
 

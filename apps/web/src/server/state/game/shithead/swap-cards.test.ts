@@ -108,12 +108,12 @@ describe('swapCards', () => {
   test('rejects a card that is not in the hand', async () => {
     await expect(
       swapCards(CODE, USER_1, { ...SWAP, handCard: buildCard(Rank.KING) }),
-    ).rejects.toThrow('Card not in hand');
+    ).rejects.toThrow("That card isn't in your hand");
   });
 
   test('rejects a card that is not face up', async () => {
     await expect(
       swapCards(CODE, USER_1, { ...SWAP, faceUpCard: FACE_DOWN_CARD }),
-    ).rejects.toThrow('Card not face up');
+    ).rejects.toThrow("That card isn't face up");
   });
 });

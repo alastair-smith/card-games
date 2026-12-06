@@ -9,6 +9,7 @@ import {
   type SwappingState,
 } from '~/types/games/shithead';
 import { isSameCard } from '~/utils/cards';
+import { rejectMove } from './lib/reject-move';
 
 export const swapCards = async (
   code: GameCode,
@@ -19,12 +20,12 @@ export const swapCards = async (
     const state = await getShitheadState({ code });
     if (!state) throw new Error('Game not found');
     if (state.gameStage !== GameStage.SWAPPING)
-      throw new Error('Cards can only be swapped before the first turn');
+      throw rejectMove('Cards can only be swapped before the first turn');
 
     const player = state.players.find(({ id }) => id === userId);
     if (!player) throw new Error('Player not found');
     if (player.isSwapConfirmed)
-      throw new Error('Your cards are already locked in');
+      throw rejectMove('Your cards are already locked in');
 
     const handIndex = player.hand.findIndex((card) =>
       isSameCard(card, handCard),
@@ -32,8 +33,8 @@ export const swapCards = async (
     const slotIndex = player.tableCards.findIndex((slot) =>
       isSameCard(slot.faceUpCard, faceUpCard),
     );
-    if (handIndex === -1) throw new Error('Card not in hand');
-    if (slotIndex === -1) throw new Error('Card not face up');
+    if (handIndex === -1) throw rejectMove("That card isn't in your hand");
+    if (slotIndex === -1) throw rejectMove("That card isn't face up");
 
     const newState: SwappingState = {
       ...state,

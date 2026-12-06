@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { standardPlayingCardSchema } from '~/types/cards';
+import { SUITS, standardPlayingCardSchema } from '~/types/cards';
 import { playerNameSchema, userIdSchema } from '~/types/entities';
 import { playerColorSchema } from '~/utils/player-color';
 
@@ -44,14 +44,19 @@ export const cardSwapSchema = z.object({
 
 export type CardSwap = z.infer<typeof cardSwapSchema>;
 
+export const playSourceSchema = z.enum(['hand', 'faceUp', 'faceDown']);
+
+export type PlaySource = z.infer<typeof playSourceSchema>;
+
 /** A face-up or face-down play that can't go on the pile is picked up with it. */
 export const handPlaySchema = z.discriminatedUnion('source', [
   z.object({
-    source: z.enum(['hand', 'faceUp']),
-    cards: z.array(standardPlayingCardSchema).min(1),
+    source: playSourceSchema.extract(['hand', 'faceUp']),
+    // One deck has one card of each rank per suit
+    cards: z.array(standardPlayingCardSchema).min(1).max(SUITS.length),
   }),
   z.object({
-    source: z.literal('faceDown'),
+    source: z.literal(playSourceSchema.enum.faceDown),
     slotIndex: z
       .int()
       .min(0)

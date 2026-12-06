@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { getLobby } from '~/server/data/lobby';
 import { publishShitheadEmoji } from '~/server/events/shithead';
 import { buildShitheadLobby } from '~/test-utils/shithead';
-import { buildLobbyPlayer } from '~/test-utils/yaniv';
+import { buildLobbyPlayer, buildYanivLobby } from '~/test-utils/yaniv';
 import type { UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
 
@@ -33,6 +33,17 @@ describe('triggerEmoji', () => {
       CODE,
       expect.objectContaining({ emoji: '🪄', targetPlayerId: USER_1 }),
     );
+  });
+
+  test('rejects a reaction in a game of something else', async () => {
+    vi.mocked(getLobby).mockResolvedValue(
+      buildYanivLobby({ players: [buildLobbyPlayer({ id: USER_1 })] }),
+    );
+
+    await expect(triggerEmoji(CODE, '🪄', USER_1)).rejects.toThrow(
+      'You are not in this game.',
+    );
+    expect(publishShitheadEmoji).not.toHaveBeenCalled();
   });
 
   test('rejects a reaction from someone not in the game', async () => {
