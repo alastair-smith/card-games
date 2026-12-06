@@ -18,9 +18,11 @@ const meta = {
   title: 'Shithead / Play Area',
   component: PlayArea,
   args: {
+    color: 'plum',
     deckSize: 30,
     discardSize: 4,
     visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.EIGHT }],
+    tableMove: null,
   },
 } satisfies Meta<typeof PlayArea>;
 
@@ -64,19 +66,33 @@ export const LongestPile: Story = {
 
 export const EmptyDeck: Story = { args: { deckSize: 0 } };
 
-/** On the player's turn, clicking the pile picks it up. */
+/** With nothing in hand to play, clicking the pile picks it up. */
 export const PickingUp: Story = {
   args: {
     discardSize: 7,
     visibleDiscardCards: longestVisiblePile,
-    onDiscardPileClick: fn(),
+    tableMove: 'pickUp',
+    onDiscardPileClick: fn(async () => {}),
   },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {
-        name: 'Pick up the discard pile',
+        name: /^Pick up the discard pile/,
       }),
     );
     await expect(args.onDiscardPileClick).toHaveBeenCalledOnce();
+  },
+};
+
+/** After playing, clicking the deck draws back up to 3 cards. */
+export const Drawing: Story = {
+  args: { tableMove: 'draw', onDeckClick: fn(async () => {}) },
+  play: async ({ args, canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', {
+        name: 'Draw from the deck, 30 cards',
+      }),
+    );
+    await expect(args.onDeckClick).toHaveBeenCalledOnce();
   },
 };

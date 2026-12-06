@@ -1,6 +1,14 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { stubBrowserApis } from '~/test-utils/browser';
 import { buildTableCards } from '~/test-utils/shithead';
 import { Rank, type StandardPlayingCard, Suit } from '~/types/cards';
 import { GameStage, type TableCardSlot } from '~/types/games/shithead';
@@ -37,8 +45,7 @@ const baseProps: ComponentProps<typeof Hand> = {
   tableCards: buildTableCards(),
   isSwapConfirmed: true,
   isPlayersTurn: true,
-  onSwapCards: noop,
-  onConfirmSwap: noop,
+  onConfirmSwap: async () => {},
   onPlayCards: noop,
 };
 
@@ -48,50 +55,124 @@ const renderHand = (props: Partial<ComponentProps<typeof Hand>> = {}) =>
 const cardButton = (name: string) => screen.getByRole('button', { name });
 
 describe('Hand', () => {
+  // No motion preference, so swaps happen without animating first
+  beforeEach(() => stubBrowserApis());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
   describe('swapping', () => {
-    test('swaps a hand card with a face-up card', () => {
-      const handleSwapCards = vi.fn();
+    const renderSwapping = (props: Partial<ComponentProps<typeof Hand>> = {}) =>
       renderHand({
         gameStage: GameStage.SWAPPING,
         isSwapConfirmed: false,
-        onSwapCards: handleSwapCards,
+        ...props,
       });
+
+    const yourHand = () =>
+      within(screen.getByRole('list', { name: 'Your hand' }));
+
+    const confirmButton = () =>
+      screen.getByRole('button', { name: 'Confirm Cards' });
+
+    test('swaps a hand card with a face-up card', () => {
+      renderSwapping();
 
       fireEvent.click(cardButton('Four of Clubs'));
       fireEvent.click(cardButton('King of Spades'));
 
-      expect(handleSwapCards).toHaveBeenCalledExactlyOnceWith({
-        handCard: FOUR_OF_CLUBS,
-        faceUpCard: { suit: Suit.SPADES, rank: Rank.KING },
-      });
+      expect(
+        yourHand().getByRole('button', { name: 'King of Spades' }),
+      ).toBeInTheDocument();
+      expect(
+        yourHand().queryByRole('button', { name: 'Four of Clubs' }),
+      ).not.toBeInTheDocument();
     });
 
     test('swaps when the face-up card is chosen first', () => {
-      const handleSwapCards = vi.fn();
-      renderHand({
-        gameStage: GameStage.SWAPPING,
-        isSwapConfirmed: false,
-        onSwapCards: handleSwapCards,
-      });
+      renderSwapping();
 
       fireEvent.click(cardButton('King of Spades'));
       fireEvent.click(cardButton('Four of Clubs'));
 
-      expect(handleSwapCards).toHaveBeenCalledOnce();
+      expect(
+        yourHand().getByRole('button', { name: 'King of Spades' }),
+      ).toBeInTheDocument();
+    });
+
+    test('sends where the swaps left the cards when they are confirmed', () => {
+      const handleConfirmSwap = vi.fn().mockResolvedValue(undefined);
+      renderSwapping({ onConfirmSwap: handleConfirmSwap });
+
+      fireEvent.click(cardButton('Four of Clubs'));
+      fireEvent.click(cardButton('King of Spades'));
+      fireEvent.click(confirmButton());
+
+      expect(handleConfirmSwap).toHaveBeenCalledExactlyOnceWith({
+        hand: [
+          QUEEN_OF_DIAMONDS,
+          NINE_OF_SPADES,
+          { suit: Suit.SPADES, rank: Rank.KING },
+          NINE_OF_HEARTS,
+        ],
+        faceUpCards: [
+          { suit: Suit.HEARTS, rank: Rank.SEVEN },
+          FOUR_OF_CLUBS,
+          { suit: Suit.DIAMONDS, rank: Rank.TEN },
+        ],
+      });
+    });
+
+    test('swaps once the cards have animated away', async () => {
+      stubBrowserApis({
+        matchingQueries: ['(prefers-reduced-motion: no-preference)'],
+      });
+      vi.useFakeTimers();
+      renderSwapping();
+
+      fireEvent.click(cardButton('Four of Clubs'));
+      fireEvent.click(cardButton('King of Spades'));
+      expect(
+        yourHand().queryByRole('button', { name: 'King of Spades' }),
+      ).not.toBeInTheDocument();
+
+      await act(() => vi.advanceTimersByTimeAsync(300));
+      expect(
+        yourHand().getByRole('button', { name: 'King of Spades' }),
+      ).toBeInTheDocument();
+    });
+
+    test('lets you keep swapping when the server refuses the cards', async () => {
+      renderSwapping({
+        onConfirmSwap: () => Promise.reject(new Error('Refused')),
+      });
+
+      fireEvent.click(confirmButton());
+
+      await waitFor(() => expect(confirmButton()).toBeEnabled());
+    });
+
+    test('keeps the hand in the order it was dealt', () => {
+      renderHand({ gameStage: GameStage.SWAPPING, isSwapConfirmed: false });
+      const cardNames = within(screen.getByRole('list', { name: 'Your hand' }))
+        .getAllByRole('button')
+        .map((card) => card.getAttribute('aria-label'));
+
+      expect(cardNames).toEqual([
+        'Queen of Diamonds',
+        'Nine of Spades',
+        'Four of Clubs',
+        'Nine of Hearts',
+      ]);
     });
 
     test('changes the chosen hand card rather than swapping two hand cards', () => {
-      const handleSwapCards = vi.fn();
-      renderHand({
-        gameStage: GameStage.SWAPPING,
-        isSwapConfirmed: false,
-        onSwapCards: handleSwapCards,
-      });
+      renderSwapping();
 
       fireEvent.click(cardButton('Four of Clubs'));
       fireEvent.click(cardButton('Queen of Diamonds'));
 
-      expect(handleSwapCards).not.toHaveBeenCalled();
       expect(cardButton('Queen of Diamonds')).toHaveAttribute(
         'aria-pressed',
         'true',
@@ -102,22 +183,64 @@ describe('Hand', () => {
       );
     });
 
-    test('confirms the swaps', () => {
-      const handleConfirmSwap = vi.fn();
-      renderHand({
-        gameStage: GameStage.SWAPPING,
-        isSwapConfirmed: false,
-        onConfirmSwap: handleConfirmSwap,
-      });
-
-      fireEvent.click(screen.getByRole('button', { name: 'Confirm Cards' }));
-
-      expect(handleConfirmSwap).toHaveBeenCalledOnce();
-    });
-
     test('locks the cards once confirmed', () => {
       renderHand({ gameStage: GameStage.SWAPPING, isSwapConfirmed: true });
-      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: /of/ }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: 'Confirm Cards' }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe('hiding the hand', () => {
+    const toggleButton = () =>
+      screen.getByRole('button', { name: /Toggle visibility/ });
+
+    test('turns your cards face down', () => {
+      renderHand();
+      fireEvent.click(toggleButton());
+
+      expect(
+        screen.queryByRole('button', { name: 'Four of Clubs' }),
+      ).not.toBeInTheDocument();
+      expect(toggleButton()).toHaveTextContent('your cards are face down');
+    });
+
+    test('turns your cards face up again', () => {
+      renderHand();
+      fireEvent.click(toggleButton());
+      fireEvent.click(toggleButton());
+
+      expect(cardButton('Four of Clubs')).toBeInTheDocument();
+    });
+
+    test('keeps your cards face down while swapping', () => {
+      renderHand({ gameStage: GameStage.SWAPPING, isSwapConfirmed: false });
+      fireEvent.click(toggleButton());
+
+      expect(
+        screen.queryByRole('button', { name: 'Four of Clubs' }),
+      ).not.toBeInTheDocument();
+    });
+
+    test('lets go of a chosen hand card, so a face-up card doesn’t swap with it unseen', () => {
+      renderHand({ gameStage: GameStage.SWAPPING, isSwapConfirmed: false });
+
+      fireEvent.click(cardButton('Four of Clubs'));
+      fireEvent.click(toggleButton());
+      fireEvent.click(cardButton('King of Spades'));
+      fireEvent.click(toggleButton());
+
+      expect(cardButton('Four of Clubs')).toHaveAttribute(
+        'aria-pressed',
+        'false',
+      );
+      expect(cardButton('King of Spades')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
     });
   });
 
@@ -178,9 +301,14 @@ describe('Hand', () => {
       expect(screen.getByRole('button', { name: 'Play Cards' })).toBeDisabled();
     });
 
-    test('has no buttons on another player’s turn', () => {
+    test('can’t choose or play cards on another player’s turn', () => {
       renderHand({ isPlayersTurn: false });
-      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: /of/ }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: 'Play Cards' }),
+      ).not.toBeInTheDocument();
     });
 
     test('marks out magic cards', () => {

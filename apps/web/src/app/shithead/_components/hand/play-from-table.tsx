@@ -7,7 +7,7 @@ import type { TableCardSlot } from '~/types/games/shithead';
 import { isSameCard } from '~/utils/cards';
 import type { PlayerColor } from '~/utils/player-color';
 import { TableCards } from '../table-cards';
-import { HandLayout } from './hand-layout';
+import { HandBox, HandLayout } from './hand-layout';
 
 type PlayFromTableProps = {
   className?: string | undefined;
@@ -85,15 +85,6 @@ export function PlayFromTable({
     <HandLayout
       className={className}
       color={color}
-      title={
-        playSource === 'faceUp' ? 'Your face-up cards' : 'Your face-down cards'
-      }
-      hint={
-        isPlayersTurn && playSource === 'faceDown'
-          ? 'Choose one to turn over'
-          : undefined
-      }
-      isUserActing={isPlayersTurn}
       actions={
         isPlayersTurn &&
         (playSource === 'faceUp' ? (
@@ -119,12 +110,22 @@ export function PlayFromTable({
         ))
       }
     >
-      <TableCards
-        className='self-center text-base min-[360px]:text-lg sm:text-lg md:text-2xl'
-        slots={tableCards}
-        {...selection}
-        onSlotClick={isPlayersTurn ? selection.onSlotClick : undefined}
-      />
+      <HandBox
+        className='flex-1'
+        title={
+          playSource === 'faceUp'
+            ? 'Your face-up cards'
+            : 'Your face-down cards'
+        }
+        isUserActing={isPlayersTurn}
+      >
+        <TableCards
+          className='self-center text-base min-[360px]:text-lg sm:text-lg md:text-2xl'
+          slots={tableCards}
+          {...selection}
+          onSlotClick={isPlayersTurn ? selection.onSlotClick : undefined}
+        />
+      </HandBox>
     </HandLayout>
   );
 }

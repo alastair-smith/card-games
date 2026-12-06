@@ -18,7 +18,9 @@ import {
   GameStage,
   type ReactionEmoji,
   reactionEmojis,
+  type TurnStep,
 } from '~/types/games/shithead';
+import type { TableMove } from '~/utils/shithead/table-move';
 import { HowToDialog } from '../how-to';
 import { PlayArea } from '../play-area';
 import { PlayerArea } from '../player-area';
@@ -34,6 +36,7 @@ const GAME_TABS = [
 
 type GameProps = {
   gameStage: GameStage.SWAPPING | GameStage.IN_PROGRESS;
+  turnStep: TurnStep | null;
   players: (ClientPlayer & {
     isPlayersTurn: boolean;
     emojiReaction?: { emoji: ReactionEmoji; id: EmojiReactionId } | undefined;
@@ -42,43 +45,64 @@ type GameProps = {
   discardSize: number;
   /** Top-first */
   visibleDiscardCards: StandardPlayingCard[];
+  /** The user's move when it's on the deck or pile rather than their hand */
+  tableMove: TableMove | null;
   hand: ReactNode;
   onEmojiClick: (emoji: ReactionEmoji) => void;
-  onDiscardPileClick: () => void;
+  onDeckClick: () => Promise<unknown>;
+  /** Settles once the server has picked up the pile, or rejects if it refuses */
+  onDiscardPileClick: () => Promise<unknown>;
 };
 
 /** The table with every player's cards, beside the player's own hand. */
 export default function Game({
   gameStage,
+  turnStep,
   players,
   deckSize,
   discardSize,
   visibleDiscardCards,
+  tableMove,
   hand,
   onEmojiClick,
+  onDeckClick,
   onDiscardPileClick,
 }: GameProps) {
   const playerReactions = usePageReactions(players);
   const deckEmptyReaction = useDeckEmptyReaction(deckSize);
   const pageReactions = useMemo(
-    () =>
-      deckEmptyReaction
-        ? [...playerReactions, deckEmptyReaction]
-        : playerReactions,
+    () => [
+      ...playerReactions,
+      ...(deckEmptyReaction ? [deckEmptyReaction] : []),
+    ],
     [playerReactions, deckEmptyReaction],
   );
 
+  const userPlayer = players.find((player) => player.isUser);
+
+  const isUserActingInHand =
+    gameStage === GameStage.SWAPPING
+      ? userPlayer?.isSwapConfirmed === false
+      : userPlayer?.isPlayersTurn === true && tableMove === null;
+  const userMoveTab: GameTab | null = isUserActingInHand
+    ? 'hand'
+    : tableMove
+      ? 'table'
+      : null;
+
   const [activeTab, setActiveTab] = useState<string>('table');
 
-  const userPlayer = players.find((player) => player.isUser);
+  // Players pick their own tab, except that a move on the table, their turn
+  // passing, or confirming their swaps moves them to the table
+  const [previousUserMoveTab, setPreviousUserMoveTab] = useState(userMoveTab);
+  if (userMoveTab !== previousUserMoveTab) {
+    setPreviousUserMoveTab(userMoveTab);
+    if (userMoveTab !== 'hand') setActiveTab('table');
+  }
+
   if (!userPlayer) {
     throw new Error('Current user not found in players');
   }
-
-  const isUserActing =
-    gameStage === GameStage.SWAPPING
-      ? !userPlayer.isSwapConfirmed
-      : userPlayer.isPlayersTurn;
 
   return (
     <GameLayout
@@ -86,7 +110,12 @@ export default function Game({
       actions={<HowToDialog />}
       className='not-prose w-full overflow-hidden px-2 pb-2'
     >
-      <TurnAnnouncement gameStage={gameStage} players={players} />
+      <TurnAnnouncement
+        gameStage={gameStage}
+        turnStep={turnStep}
+        tableMove={tableMove}
+        players={players}
+      />
 
       <PageEmojiRain
         reactions={pageReactions}
@@ -112,7 +141,12 @@ export default function Game({
               className='flex flex-col px-3 sm:px-5 lg:h-auto lg:min-h-0 lg:px-0'
             >
               <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto'>
-                <TurnStatus gameStage={gameStage} players={players} />
+                <TurnStatus
+                  gameStage={gameStage}
+                  turnStep={turnStep}
+                  tableMove={tableMove}
+                  players={players}
+                />
                 <ol
                   aria-label='Players'
                   // Lines players up by their cards, as a long name's tag
@@ -140,15 +174,13 @@ export default function Game({
                 <div className='grid flex-1 place-items-center'>
                   <PlayArea
                     className='sm:text-lg'
+                    color={userPlayer.color}
                     deckSize={deckSize}
                     discardSize={discardSize}
                     visibleDiscardCards={visibleDiscardCards}
-                    onDiscardPileClick={
-                      gameStage === GameStage.IN_PROGRESS &&
-                      userPlayer.isPlayersTurn
-                        ? onDiscardPileClick
-                        : undefined
-                    }
+                    tableMove={tableMove}
+                    onDeckClick={onDeckClick}
+                    onDiscardPileClick={onDiscardPileClick}
                   />
                 </div>
               </div>
@@ -161,9 +193,12 @@ export default function Game({
 
             <TabsContent
               value='hand'
-              className='flex flex-col px-3 sm:px-5 lg:h-auto lg:min-h-0 lg:px-0'
+              // Unlike the table, stays inside the game's gutter, so the
+              // boxes' borders aren't cut off at the screen's edge
+              className='flex flex-col px-5 lg:h-auto lg:min-h-0 lg:px-0'
             >
-              <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+              {/* The padding leaves room for the buttons' focus rings */}
+              <div className='-mb-1.5 flex min-h-0 flex-1 flex-col overflow-y-auto pb-1.5'>
                 {hand}
               </div>
             </TabsContent>
@@ -176,7 +211,7 @@ export default function Game({
                 value={tab.value}
                 // Marks where your next move is when you're on another tab
                 actionColor={
-                  isUserActing && tab.value === 'hand' && activeTab !== 'hand'
+                  tab.value === userMoveTab && activeTab !== tab.value
                     ? userPlayer.color
                     : undefined
                 }
