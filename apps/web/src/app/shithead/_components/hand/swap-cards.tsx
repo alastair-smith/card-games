@@ -70,6 +70,11 @@ export function SwapCards({
   const [leavingSwap, setLeavingSwap] = useState<CardSwap | null>(null);
   const [isConfirming, setIsConfirming] = useState(false);
 
+  // A chosen card can't be seen once the hand is hidden, so it's let go
+  if (isHandHidden && pendingSwap.handCard) {
+    setPendingSwap({ ...pendingSwap, handCard: null });
+  }
+
   // Once locked in, the server's cards are the ones that count
   const shown = isSwapConfirmed ? { cards, tableCards } : swappedCards;
   const isLocked = isSwapConfirmed || isConfirming;

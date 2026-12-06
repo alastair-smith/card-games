@@ -224,6 +224,24 @@ describe('Hand', () => {
         screen.queryByRole('button', { name: 'Four of Clubs' }),
       ).not.toBeInTheDocument();
     });
+
+    test('lets go of a chosen hand card, so a face-up card doesn’t swap with it unseen', () => {
+      renderHand({ gameStage: GameStage.SWAPPING, isSwapConfirmed: false });
+
+      fireEvent.click(cardButton('Four of Clubs'));
+      fireEvent.click(toggleButton());
+      fireEvent.click(cardButton('King of Spades'));
+      fireEvent.click(toggleButton());
+
+      expect(cardButton('Four of Clubs')).toHaveAttribute(
+        'aria-pressed',
+        'false',
+      );
+      expect(cardButton('King of Spades')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+    });
   });
 
   describe('playing from the hand', () => {
