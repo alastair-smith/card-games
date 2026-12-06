@@ -26,13 +26,11 @@ function SummarySlide() {
       </p>
       <p>
         Before the first turn, everyone can swap any of their hand cards with
-        their face-up cards, as often as they like. Confirm when you&apos;re
-        done, and the game starts once everyone has.
+        their face-up cards. Confirm when you&apos;re ready.
       </p>
       <p>
-        Take turns playing cards that match or beat the top of the discard pile.
-        Magic cards bend the rules, and burning removes the discard cards from
-        the game.
+        Take turns playing cards that match or beat the top of the discard pile,
+        and use magic cards to gain the advantage.
       </p>
       <p>
         Once you have no cards left you&apos;re out. The game ends when only one
@@ -51,9 +49,9 @@ function TakingATurnSlide() {
           <span className='font-medium'>
             Play one card, or several matching cards
           </span>{' '}
-          such as three 8s. They must match or beat the top of the pile, where 2
-          is lowest and Ace highest. Any card goes on an empty pile, and if you
-          can play, you must.
+          such as three 8s. They must match or be higher than the top of the
+          pile, where 2 is lowest and Ace highest. If the pile is empty, any
+          card can be played. If you can play, you must.
         </li>
         <li>
           <span className='font-medium'>Draw back up to 3 cards</span> while the
