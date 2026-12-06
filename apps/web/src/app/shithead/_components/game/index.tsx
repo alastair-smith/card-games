@@ -196,7 +196,8 @@ export default function Game({
               // boxes' borders aren't cut off at the screen's edge
               className='flex flex-col px-5 lg:h-auto lg:min-h-0 lg:px-0'
             >
-              <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+              {/* The padding leaves room for the buttons' focus rings */}
+              <div className='-mb-1.5 flex min-h-0 flex-1 flex-col overflow-y-auto pb-1.5'>
                 {hand}
               </div>
             </TabsContent>

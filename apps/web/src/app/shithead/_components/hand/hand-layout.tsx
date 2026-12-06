@@ -77,10 +77,11 @@ export function HandBox({
         </h2>
         <div className='flex justify-end'>{headerAction}</div>
       </div>
-      {/* A big hand scrolls here, keeping the buttons in view */}
+      {/* A big hand scrolls here, keeping the buttons in view. The padding
+          leaves room for the cards' focus rings */}
       <div
         className={cn(
-          'flex min-h-0 flex-1 flex-col gap-3 p-1',
+          '-m-0.5 flex min-h-0 flex-1 flex-col gap-3 p-1.5',
           isScrollable && 'overflow-y-auto',
         )}
       >
