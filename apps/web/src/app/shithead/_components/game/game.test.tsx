@@ -5,7 +5,7 @@ import { stubBrowserApis } from '~/test-utils/browser';
 import { buildClientPlayer } from '~/test-utils/shithead';
 import { Rank, Suit } from '~/types/cards';
 import type { PlayerName, UserId } from '~/types/entities';
-import { GameStage } from '~/types/games/shithead';
+import { GameStage, TurnStep } from '~/types/games/shithead';
 import Game from '.';
 
 vi.mock('~/components/layout/game-layout', () => ({
@@ -33,12 +33,15 @@ const buildPlayers = ({
 
 const baseProps: ComponentProps<typeof Game> = {
   gameStage: GameStage.IN_PROGRESS,
+  turnStep: TurnStep.PLAY,
   players: buildPlayers({ turnIndex: 1 }),
   deckSize: 20,
   discardSize: 0,
   visibleDiscardCards: [],
+  tableMove: null,
   hand: <div>Your cards</div>,
   onEmojiClick: noop,
+  onDeckClick: noop,
   onDiscardPileClick: noop,
 };
 
@@ -178,13 +181,70 @@ describe('Game', () => {
     });
   });
 
+  describe('a move on the table', () => {
+    test('marks the Table tab, not the Hand tab, when you have to draw', () => {
+      render(
+        <Game
+          {...baseProps}
+          turnStep={TurnStep.DRAW}
+          tableMove='draw'
+          players={buildPlayers({ turnIndex: 0 })}
+        />,
+      );
+      fireEvent.mouseDown(getHandTab());
+      expect(getHandTab()).not.toHaveTextContent('your move');
+      expect(getTableTab()).toHaveTextContent('your move');
+    });
+
+    test('moves you to the table once you have played and have to draw', () => {
+      const { rerender } = render(
+        <Game {...baseProps} players={buildPlayers({ turnIndex: 0 })} />,
+      );
+      fireEvent.mouseDown(getHandTab());
+
+      rerender(
+        <Game
+          {...baseProps}
+          turnStep={TurnStep.DRAW}
+          tableMove='draw'
+          players={buildPlayers({ turnIndex: 0 })}
+        />,
+      );
+
+      expect(getTableTab()).toHaveAttribute('aria-selected', 'true');
+    });
+
+    test('draws from the deck when you have to draw', () => {
+      const handleDeckClick = vi.fn();
+      render(
+        <Game
+          {...baseProps}
+          turnStep={TurnStep.DRAW}
+          tableMove='draw'
+          players={buildPlayers({ turnIndex: 0 })}
+          onDeckClick={handleDeckClick}
+        />,
+      );
+
+      fireEvent.click(
+        screen.getByRole('button', {
+          name: 'Draw from the deck, 20 cards',
+          hidden: true,
+        }),
+      );
+
+      expect(handleDeckClick).toHaveBeenCalledOnce();
+    });
+  });
+
   describe('picking up the discard pile', () => {
-    test('picks up the pile on your turn', () => {
+    test('picks up the pile when you cannot play', () => {
       const handleDiscardPileClick = vi.fn();
       render(
         <Game
           {...baseProps}
           {...pileWithCards}
+          tableMove='pickUp'
           players={buildPlayers({ turnIndex: 0 })}
           onDiscardPileClick={handleDiscardPileClick}
         />,
@@ -198,6 +258,17 @@ describe('Game', () => {
       );
 
       expect(handleDiscardPileClick).toHaveBeenCalledOnce();
+    });
+
+    test('can’t pick up while you can play from your hand', () => {
+      render(
+        <Game
+          {...baseProps}
+          {...pileWithCards}
+          players={buildPlayers({ turnIndex: 0 })}
+        />,
+      );
+      expect(queryPickUpButton()).not.toBeInTheDocument();
     });
 
     test('can’t pick up on another player’s turn', () => {

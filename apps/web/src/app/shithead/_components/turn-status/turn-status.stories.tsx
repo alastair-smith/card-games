@@ -5,7 +5,7 @@ import {
   type PlayerName,
   type UserId,
 } from '~/types/entities';
-import { GameStage } from '~/types/games/shithead';
+import { GameStage, TurnStep } from '~/types/games/shithead';
 import { TurnStatus } from '.';
 
 const LONGEST_NAME = Array.from({ length: MAX_NAME_LENGTH }, () => 'W').join(
@@ -48,6 +48,18 @@ export const YourTurn: Story = {};
 
 export const YourTurnFaceUpCards: Story = {
   args: { players: buildPlayers({ turnIndex: 0, cardCount: 0 }) },
+};
+
+export const YourTurnDrawing: Story = {
+  args: {
+    turnStep: TurnStep.DRAW,
+    tableMove: 'draw',
+    players: buildPlayers({ turnIndex: 0, cardCount: 2 }),
+  },
+};
+
+export const YourTurnPickingUp: Story = {
+  args: { turnStep: TurnStep.PLAY, tableMove: 'pickUp' },
 };
 
 export const OtherPlayersTurn: Story = {
@@ -102,10 +114,27 @@ const ALL_STATUSES = [
     gameStage: GameStage.IN_PROGRESS,
     players: withFaceDownOnly(buildPlayers({ turnIndex: 0, cardCount: 0 })),
   },
+  {
+    gameStage: GameStage.IN_PROGRESS,
+    turnStep: TurnStep.DRAW,
+    tableMove: 'draw',
+    players: buildPlayers({ turnIndex: 0, cardCount: 2 }),
+  },
+  {
+    gameStage: GameStage.IN_PROGRESS,
+    turnStep: TurnStep.PLAY,
+    tableMove: 'pickUp',
+    players: buildPlayers({ turnIndex: 0 }),
+  },
   { gameStage: GameStage.IN_PROGRESS, players: buildPlayers({ turnIndex: 1 }) },
   {
     gameStage: GameStage.IN_PROGRESS,
     players: buildPlayers({ turnIndex: 1, cardCount: 0 }),
+  },
+  {
+    gameStage: GameStage.IN_PROGRESS,
+    turnStep: TurnStep.DRAW,
+    players: buildPlayers({ turnIndex: 1, cardCount: 2 }),
   },
   {
     gameStage: GameStage.IN_PROGRESS,

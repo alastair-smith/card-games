@@ -1,5 +1,6 @@
 import { LockIcon } from 'lucide-react';
 import { useState } from 'react';
+import { ToggleVisibilityButton } from '~/components/toggle-visibility-button';
 import { Button } from '~/components/ui/button';
 import type { StandardPlayingCard } from '~/types/cards';
 import type { CardSwap, TableCardSlot } from '~/types/games/shithead';
@@ -15,8 +16,10 @@ type SwapCardsProps = {
   cards: StandardPlayingCard[];
   tableCards: TableCardSlot[];
   isSwapConfirmed: boolean;
+  isHandHidden: boolean;
   onSwapCards: (swap: CardSwap) => void;
   onConfirmSwap: () => void;
+  onVisibilityToggle: () => void;
 };
 
 type PendingSwap = {
@@ -33,8 +36,10 @@ export function SwapCards({
   cards,
   tableCards,
   isSwapConfirmed,
+  isHandHidden,
   onSwapCards,
   onConfirmSwap,
+  onVisibilityToggle,
 }: SwapCardsProps) {
   const [pendingSwap, setPendingSwap] = useState(NO_PENDING_SWAP);
 
@@ -77,6 +82,13 @@ export function SwapCards({
           : 'Choose a hand card and a face-up card to swap them, as often as you like'
       }
       isUserActing={!isSwapConfirmed}
+      headerAction={
+        <ToggleVisibilityButton
+          className='hidden lg:flex'
+          isHandHidden={isHandHidden}
+          onClick={onVisibilityToggle}
+        />
+      }
       actions={
         !isSwapConfirmed && (
           <Button onClick={onConfirmSwap}>
@@ -89,6 +101,7 @@ export function SwapCards({
       <HandCards
         cards={cards}
         selectedCards={pendingSwap.handCard ? [pendingSwap.handCard] : []}
+        isHidden={isHandHidden}
         onCardClick={isSwapConfirmed ? undefined : handleHandCardClick}
       />
       <TableCards

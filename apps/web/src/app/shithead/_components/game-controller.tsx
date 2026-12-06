@@ -11,7 +11,9 @@ import {
   GameStage,
   type HandPlay,
   type ReactionEmoji,
+  TurnStep,
 } from '~/types/games/shithead';
+import { getTableMove } from '~/utils/shithead/table-move';
 import Game from './game';
 import GameOver from './game-over';
 import { Hand } from './hand';
@@ -39,6 +41,9 @@ export default function ShitheadGameController({
   const playCardsMutation = useMutation(
     trpc.shithead.playCards.mutationOptions({ onError: showError }),
   );
+  const drawCardsMutation = useMutation(
+    trpc.shithead.drawCards.mutationOptions({ onError: showError }),
+  );
   const pickUpPileMutation = useMutation(
     trpc.shithead.pickUpPile.mutationOptions({ onError: showError }),
   );
@@ -50,10 +55,10 @@ export default function ShitheadGameController({
     return <GameOver players={gameState.players} />;
   }
 
-  const currentPlayerId =
+  const { currentPlayerId, turnStep } =
     gameState.gameStage === GameStage.IN_PROGRESS
-      ? gameState.currentPlayerId
-      : null;
+      ? gameState
+      : { currentPlayerId: null, turnStep: null };
 
   const players = gameState.players.map((player) => ({
     ...player,
@@ -64,6 +69,15 @@ export default function ShitheadGameController({
   const user = players.find((player) => player.isUser);
   if (!user) return null;
 
+  const tableMove = getTableMove({
+    isPlayersTurn: user.isPlayersTurn,
+    turnStep,
+    hand: gameState.hand,
+    tableCards: user.tableCards,
+    discardSize: gameState.discardSize,
+    visibleDiscardCards: gameState.visibleDiscardCards,
+  });
+
   const handleSwapCards = (swap: CardSwap) =>
     swapCardsMutation.mutate({ code, swap });
 
@@ -71,6 +85,8 @@ export default function ShitheadGameController({
 
   const handlePlayCards = (play: HandPlay) =>
     playCardsMutation.mutate({ code, play });
+
+  const handleDeckClick = () => drawCardsMutation.mutate({ code });
 
   const handleDiscardPileClick = () => pickUpPileMutation.mutate({ code });
 
@@ -80,10 +96,12 @@ export default function ShitheadGameController({
   return (
     <Game
       gameStage={gameState.gameStage}
+      turnStep={turnStep}
       players={players}
       deckSize={gameState.deckSize}
       discardSize={gameState.discardSize}
       visibleDiscardCards={gameState.visibleDiscardCards}
+      tableMove={tableMove}
       hand={
         <Hand
           color={user.color}
@@ -91,13 +109,17 @@ export default function ShitheadGameController({
           cards={gameState.hand}
           tableCards={user.tableCards}
           isSwapConfirmed={user.isSwapConfirmed}
-          isPlayersTurn={user.isPlayersTurn}
+          // A move on the deck or pile leaves nothing to play from the hand
+          isPlayersTurn={
+            user.isPlayersTurn && turnStep === TurnStep.PLAY && !tableMove
+          }
           onSwapCards={handleSwapCards}
           onConfirmSwap={handleConfirmSwap}
           onPlayCards={handlePlayCards}
         />
       }
       onEmojiClick={handleEmojiClick}
+      onDeckClick={handleDeckClick}
       onDiscardPileClick={handleDiscardPileClick}
     />
   );

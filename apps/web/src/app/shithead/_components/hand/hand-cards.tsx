@@ -8,6 +8,7 @@ type HandCardsProps = {
   className?: string | undefined;
   cards: StandardPlayingCard[];
   selectedCards?: StandardPlayingCard[] | undefined;
+  isHidden?: boolean | undefined;
   /** Without it, the cards are only shown */
   onCardClick?: ((card: StandardPlayingCard) => void) | undefined;
 };
@@ -16,6 +17,7 @@ export function HandCards({
   className,
   cards,
   selectedCards = [],
+  isHidden = false,
   onCardClick,
 }: HandCardsProps) {
   return (
@@ -29,12 +31,15 @@ export function HandCards({
       {sortShitheadHand(cards).map((card) => (
         <li key={`${card.suit}-${card.rank}`} className='flex'>
           <ShitheadPlayingCard
-            card={card}
+            card={isHidden ? null : card}
             border
-            isPressed={selectedCards.some((selected) =>
-              isSameCard(selected, card),
-            )}
-            onClick={onCardClick ? () => onCardClick(card) : undefined}
+            isPressed={
+              !isHidden &&
+              selectedCards.some((selected) => isSameCard(selected, card))
+            }
+            onClick={
+              onCardClick && !isHidden ? () => onCardClick(card) : undefined
+            }
           />
         </li>
       ))}

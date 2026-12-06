@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { StandardPlayingCard } from '~/types/cards';
 import {
   type CardSwap,
@@ -42,6 +43,9 @@ export function Hand({
   onConfirmSwap,
   onPlayCards,
 }: HandProps) {
+  const [isHandHidden, setIsHandHidden] = useState(false);
+  const handleVisibilityToggle = () => setIsHandHidden((isHidden) => !isHidden);
+
   if (gameStage === GameStage.SWAPPING) {
     return (
       <SwapCards
@@ -50,8 +54,10 @@ export function Hand({
         cards={cards}
         tableCards={tableCards}
         isSwapConfirmed={isSwapConfirmed}
+        isHandHidden={isHandHidden}
         onSwapCards={onSwapCards}
         onConfirmSwap={onConfirmSwap}
+        onVisibilityToggle={handleVisibilityToggle}
       />
     );
   }
@@ -65,9 +71,11 @@ export function Hand({
         color={color}
         cards={cards}
         isPlayersTurn={isPlayersTurn}
+        isHandHidden={isHandHidden}
         onPlayCards={(playedCards) =>
           onPlayCards({ source: 'hand', cards: playedCards })
         }
+        onVisibilityToggle={handleVisibilityToggle}
       />
     );
   }

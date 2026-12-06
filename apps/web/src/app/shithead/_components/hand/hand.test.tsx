@@ -117,7 +117,44 @@ describe('Hand', () => {
 
     test('locks the cards once confirmed', () => {
       renderHand({ gameStage: GameStage.SWAPPING, isSwapConfirmed: true });
-      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: /of/ }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: 'Confirm Cards' }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe('hiding the hand', () => {
+    const toggleButton = () =>
+      screen.getByRole('button', { name: /Toggle visibility/ });
+
+    test('turns your cards face down', () => {
+      renderHand();
+      fireEvent.click(toggleButton());
+
+      expect(
+        screen.queryByRole('button', { name: 'Four of Clubs' }),
+      ).not.toBeInTheDocument();
+      expect(toggleButton()).toHaveTextContent('your cards are face down');
+    });
+
+    test('turns your cards face up again', () => {
+      renderHand();
+      fireEvent.click(toggleButton());
+      fireEvent.click(toggleButton());
+
+      expect(cardButton('Four of Clubs')).toBeInTheDocument();
+    });
+
+    test('keeps your cards face down while swapping', () => {
+      renderHand({ gameStage: GameStage.SWAPPING, isSwapConfirmed: false });
+      fireEvent.click(toggleButton());
+
+      expect(
+        screen.queryByRole('button', { name: 'Four of Clubs' }),
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -178,9 +215,14 @@ describe('Hand', () => {
       expect(screen.getByRole('button', { name: 'Play Cards' })).toBeDisabled();
     });
 
-    test('has no buttons on another player’s turn', () => {
+    test('can’t choose or play cards on another player’s turn', () => {
       renderHand({ isPlayersTurn: false });
-      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: /of/ }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: 'Play Cards' }),
+      ).not.toBeInTheDocument();
     });
 
     test('marks out magic cards', () => {

@@ -1,4 +1,5 @@
 import { CircleCheckIcon } from 'lucide-react';
+import { ToggleVisibilityButton } from '~/components/toggle-visibility-button';
 import { Button } from '~/components/ui/button';
 import { useCardSelection } from '~/hooks/use-card-selection';
 import type { StandardPlayingCard } from '~/types/cards';
@@ -11,7 +12,9 @@ type PlayFromHandProps = {
   color: PlayerColor;
   cards: StandardPlayingCard[];
   isPlayersTurn: boolean;
+  isHandHidden: boolean;
   onPlayCards: (cards: StandardPlayingCard[]) => void;
+  onVisibilityToggle: () => void;
 };
 
 /** Plays one or more cards of a rank. */
@@ -20,7 +23,9 @@ export function PlayFromHand({
   color,
   cards,
   isPlayersTurn,
+  isHandHidden,
   onPlayCards,
+  onVisibilityToggle,
 }: PlayFromHandProps) {
   const { selectedCards, toggleCard, clearSelectedCards } =
     useCardSelection(cards);
@@ -39,6 +44,13 @@ export function PlayFromHand({
       color={color}
       title='Your hand'
       isUserActing={isPlayersTurn}
+      headerAction={
+        <ToggleVisibilityButton
+          className='hidden lg:flex'
+          isHandHidden={isHandHidden}
+          onClick={onVisibilityToggle}
+        />
+      }
       actions={
         isPlayersTurn && (
           <Button
@@ -54,6 +66,7 @@ export function PlayFromHand({
       <HandCards
         cards={cards}
         selectedCards={selectedCards}
+        isHidden={isHandHidden}
         onCardClick={isPlayersTurn ? handleCardClick : undefined}
       />
     </HandLayout>

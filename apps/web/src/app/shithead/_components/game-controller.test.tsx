@@ -12,7 +12,7 @@ import { procedurePath, type StubMutationOptions } from '~/test-utils/trpc';
 import { Rank, Suit } from '~/types/cards';
 import type { EmojiReactionId, UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
-import { GameStage } from '~/types/games/shithead';
+import { GameStage, TurnStep } from '~/types/games/shithead';
 import type Game from './game';
 import ShitheadGameController from './game-controller';
 import type { Hand } from './hand';
@@ -47,6 +47,9 @@ vi.mock('./game', () => ({
         <button type='button' onClick={props.onDiscardPileClick}>
           Discard pile
         </button>
+        <button type='button' onClick={props.onDeckClick}>
+          Deck
+        </button>
         <button type='button' onClick={() => props.onEmojiClick('🪄')}>
           🪄
         </button>
@@ -55,28 +58,34 @@ vi.mock('./game', () => ({
   },
 }));
 
+let capturedHandProps: ComponentProps<typeof Hand> | null = null;
 vi.mock('./hand', () => ({
-  Hand: (props: ComponentProps<typeof Hand>) => (
-    <div>
-      <button
-        type='button'
-        onClick={() =>
-          props.onSwapCards({ handCard: HAND_CARD, faceUpCard: FACE_UP_CARD })
-        }
-      >
-        Swap
-      </button>
-      <button type='button' onClick={props.onConfirmSwap}>
-        Confirm
-      </button>
-      <button
-        type='button'
-        onClick={() => props.onPlayCards({ source: 'faceDown', slotIndex: 1 })}
-      >
-        Play
-      </button>
-    </div>
-  ),
+  Hand: (props: ComponentProps<typeof Hand>) => {
+    capturedHandProps = props;
+    return (
+      <div>
+        <button
+          type='button'
+          onClick={() =>
+            props.onSwapCards({ handCard: HAND_CARD, faceUpCard: FACE_UP_CARD })
+          }
+        >
+          Swap
+        </button>
+        <button type='button' onClick={props.onConfirmSwap}>
+          Confirm
+        </button>
+        <button
+          type='button'
+          onClick={() =>
+            props.onPlayCards({ source: 'faceDown', slotIndex: 1 })
+          }
+        >
+          Play
+        </button>
+      </div>
+    );
+  },
 }));
 
 vi.mock('./game-over', () => ({
@@ -97,6 +106,7 @@ const players = [
 const inProgressState: ClientGameState = {
   gameStage: GameStage.IN_PROGRESS,
   currentPlayerId: OPPONENT_ID,
+  turnStep: TurnStep.PLAY,
   players,
   hand: [HAND_CARD],
   visibleDiscardCards: [],
@@ -121,6 +131,7 @@ describe('ShitheadGameController', () => {
     vi.clearAllMocks();
     mutationOptions.clear();
     capturedGameProps = null;
+    capturedHandProps = null;
   });
 
   test('shows the game over screen once the game has finished', () => {
@@ -176,7 +187,56 @@ describe('ShitheadGameController', () => {
     ).toBe(true);
   });
 
+  describe('your move', () => {
+    const yourTurn = (overrides: Partial<typeof inProgressState> = {}) => ({
+      ...inProgressState,
+      currentPlayerId: USER_ID,
+      ...overrides,
+    });
+
+    test('plays from your hand when a card can go on the pile', () => {
+      renderController(
+        yourTurn({
+          discardSize: 1,
+          visibleDiscardCards: [buildCard(Rank.TWO)],
+        }),
+      );
+      expect(capturedGameProps?.tableMove).toBeNull();
+      expect(capturedHandProps?.isPlayersTurn).toBe(true);
+    });
+
+    test('picks up the pile when nothing in your hand can go on it', () => {
+      renderController(
+        yourTurn({
+          discardSize: 1,
+          visibleDiscardCards: [buildCard(Rank.KING)],
+        }),
+      );
+      expect(capturedGameProps?.tableMove).toBe('pickUp');
+      expect(capturedHandProps?.isPlayersTurn).toBe(false);
+    });
+
+    test('draws from the deck once you have played', () => {
+      renderController(yourTurn({ turnStep: TurnStep.DRAW }));
+      expect(capturedGameProps?.tableMove).toBe('draw');
+      expect(capturedHandProps?.isPlayersTurn).toBe(false);
+    });
+
+    test("has no move on another player's turn", () => {
+      renderController(inProgressState);
+      expect(capturedGameProps?.tableMove).toBeNull();
+    });
+  });
+
   describe('actions', () => {
+    test('draws from the deck when the deck is chosen', () => {
+      renderController();
+      fireEvent.click(screen.getByRole('button', { name: 'Deck' }));
+      expect(mutate).toHaveBeenCalledExactlyOnceWith('shithead.drawCards', {
+        code: CODE,
+      });
+    });
+
     test('swaps cards', () => {
       renderController();
       fireEvent.click(screen.getByRole('button', { name: 'Swap' }));
@@ -225,6 +285,7 @@ describe('ShitheadGameController', () => {
     { move: 'a swap', path: 'shithead.swapCards' },
     { move: 'confirming', path: 'shithead.confirmSwap' },
     { move: 'a play', path: 'shithead.playCards' },
+    { move: 'a draw', path: 'shithead.drawCards' },
     { move: 'a pick-up', path: 'shithead.pickUpPile' },
   ])('when the server rejects $move', ({ path }) => {
     test('shows the server’s reason', () => {

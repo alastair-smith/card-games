@@ -4,15 +4,22 @@ import {
   GameStage,
   type PlaySource,
   type TableCardSlot,
+  TurnStep,
 } from '~/types/games/shithead';
 import { cn } from '~/utils/cn';
 import { getPlaySource } from '~/utils/shithead/play-source';
+import type { TableMove } from '~/utils/shithead/table-move';
 
 const USER_TURN_TEXT = {
   hand: 'Your turn: play from your hand',
   faceUp: 'Your turn: play a face-up card',
   faceDown: 'Your turn: turn over a face-down card',
 } as const satisfies Record<PlaySource, string>;
+
+const USER_TABLE_MOVE_TEXT = {
+  draw: 'Your turn: draw from the deck',
+  pickUp: "Your turn: you can't play, so pick up the discard pile",
+} as const satisfies Record<TableMove, string>;
 
 const OTHER_PLAYER_TURN_TEXT = {
   hand: (name: PlayerName) => `${name} is playing from their hand`,
@@ -23,6 +30,8 @@ const OTHER_PLAYER_TURN_TEXT = {
 type TurnStatusProps = {
   className?: string;
   gameStage: GameStage.SWAPPING | GameStage.IN_PROGRESS;
+  turnStep?: TurnStep | null | undefined;
+  tableMove?: TableMove | null | undefined;
   players: {
     id: UserId;
     name: PlayerName;
@@ -54,12 +63,25 @@ function getSwappingStatus(players: TurnStatusProps['players']) {
 
 function getTurnStatus({
   gameStage,
+  turnStep,
+  tableMove,
   players,
 }: Omit<TurnStatusProps, 'className'>) {
   if (gameStage === GameStage.SWAPPING) return getSwappingStatus(players);
 
   const playerTakingTurn = players.find((player) => player.isPlayersTurn);
   if (!playerTakingTurn) return null;
+
+  if (playerTakingTurn.isUser && tableMove) {
+    return { turnText: USER_TABLE_MOVE_TEXT[tableMove], isUserActing: true };
+  }
+  if (!playerTakingTurn.isUser && turnStep === TurnStep.DRAW) {
+    return {
+      turnText: `${playerTakingTurn.name} is drawing from the deck`,
+      isUserActing: false,
+    };
+  }
+
   const playSource = getPlaySource(playerTakingTurn);
   if (!playSource) return null;
 

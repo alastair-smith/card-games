@@ -15,7 +15,7 @@ import {
   type PlayerName,
   type UserId,
 } from '~/types/entities';
-import { GameStage, MAX_PLAYERS } from '~/types/games/shithead';
+import { GameStage, MAX_PLAYERS, TurnStep } from '~/types/games/shithead';
 import type { PlayerColor } from '~/utils/player-color';
 import { Hand } from '../hand';
 import Game from '.';
@@ -91,12 +91,15 @@ const meta = {
   parameters: { isFullScreen: true },
   args: {
     gameStage: GameStage.IN_PROGRESS,
+    turnStep: TurnStep.PLAY,
     players: buildPlayers(),
     deckSize: 3,
     discardSize: 4,
     visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.EIGHT }],
+    tableMove: null,
     hand: <Hand {...handProps} />,
     onEmojiClick: fn(),
+    onDeckClick: fn(),
     onDiscardPileClick: fn(),
   },
 } satisfies Meta<typeof Game>;
@@ -110,6 +113,30 @@ export const YourTurn: Story = {};
 export const OtherPlayersTurn: Story = {
   args: {
     players: buildPlayers({ turnIndex: 2 }),
+    hand: <Hand {...handProps} isPlayersTurn={false} />,
+  },
+};
+
+/** After playing, the deck is highlighted to draw back up to 3 cards. */
+export const Drawing: Story = {
+  args: {
+    turnStep: TurnStep.DRAW,
+    tableMove: 'draw',
+    hand: (
+      <Hand
+        {...handProps}
+        cards={handProps.cards.slice(1)}
+        isPlayersTurn={false}
+      />
+    ),
+  },
+};
+
+/** With nothing in hand to play, the pile is highlighted to pick up. */
+export const PickingUp: Story = {
+  args: {
+    visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.ACE }],
+    tableMove: 'pickUp',
     hand: <Hand {...handProps} isPlayersTurn={false} />,
   },
 };
@@ -133,6 +160,7 @@ export const ThreePlayers: Story = {
 export const Swapping: Story = {
   args: {
     gameStage: GameStage.SWAPPING,
+    turnStep: null,
     players: buildPlayers({ turnIndex: null }).map((player) => ({
       ...player,
       isSwapConfirmed: false,

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Button } from '~/components/ui/button';
 import { PlayingCard } from '~/components/ui/playing-card';
 import {
@@ -8,14 +9,18 @@ import {
 import type { StandardPlayingCard } from '~/types/cards';
 import { cardAriaLabel } from '~/utils/cards';
 import { cn } from '~/utils/cn';
+import { type PlayerColor, playerColorHighlight } from '~/utils/player-color';
+import type { TableMove } from '~/utils/shithead/table-move';
 
 type PlayAreaProps = {
   className?: string;
+  color: PlayerColor;
   deckSize: number;
   discardSize: number;
   /** Top-first */
   visibleDiscardCards: StandardPlayingCard[];
-  /** Makes a pile with cards in it a button to pick it up */
+  tableMove: TableMove | null;
+  onDeckClick?: (() => void) | undefined;
   onDiscardPileClick?: (() => void) | undefined;
 };
 
@@ -42,15 +47,27 @@ function PileCount({ count }: { count: number }) {
   );
 }
 
-/** The deck beside the discard pile, which shows enough cards to see what to beat. */
+/**
+ * The deck beside the discard pile, which shows enough cards to see what to
+ * beat. It's highlighted when the player's move is to draw or pick up.
+ */
 export function PlayArea({
   className,
+  color,
   deckSize,
   discardSize,
   visibleDiscardCards,
+  tableMove,
+  onDeckClick,
   onDiscardPileClick,
 }: PlayAreaProps) {
   const isDeckEmpty = deckSize === 0;
+  const isDeckDrawable = tableMove === 'draw' && !isDeckEmpty && onDeckClick;
+  const isPileTakeable =
+    tableMove === 'pickUp' && discardSize > 0 && onDiscardPileClick;
+  const style: CSSProperties & Record<'--color-highlight', string> = {
+    '--color-highlight': playerColorHighlight(color),
+  };
 
   const discardStack = (
     <PlayingCardStack>
@@ -62,20 +79,30 @@ export function PlayArea({
 
   return (
     <div
+      style={style}
       className={cn(
-        'grid w-fit grid-cols-[auto_auto] items-center gap-x-3 gap-y-1',
+        'grid w-fit grid-cols-[auto_auto] items-center gap-x-3 gap-y-1 rounded-lg border-2 border-transparent p-2',
+        tableMove &&
+          'border-(--color-highlight) bg-black/20 motion-safe:animate-pulse-bg',
         className,
       )}
     >
       <PlayingCardDeck
         isEmpty={isDeckEmpty}
-        ariaLabel={isDeckEmpty ? 'Deck, empty' : `Deck, ${deckSize} cards`}
+        ariaLabel={
+          isDeckEmpty
+            ? 'Deck, empty'
+            : isDeckDrawable
+              ? `Draw from the deck, ${deckSize} cards`
+              : `Deck, ${deckSize} cards`
+        }
+        onClick={isDeckDrawable ? onDeckClick : undefined}
       />
       <PlayingCardDiscardPile
         // Room for 7 cards
         className='min-w-[calc(3.75em+6*1.6em+0.112em+1rem)]'
       >
-        {onDiscardPileClick && discardSize > 0 ? (
+        {isPileTakeable ? (
           <Button
             variant='raw'
             size='fit'

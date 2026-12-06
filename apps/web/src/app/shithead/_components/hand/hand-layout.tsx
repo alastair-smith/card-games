@@ -8,6 +8,7 @@ type HandLayoutProps = {
   title: string;
   hint?: string | undefined;
   isUserActing: boolean;
+  headerAction?: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
 };
@@ -19,6 +20,7 @@ export function HandLayout({
   title,
   hint,
   isUserActing,
+  headerAction,
   actions,
   children,
 }: HandLayoutProps) {
@@ -28,7 +30,10 @@ export function HandLayout({
   };
 
   return (
-    <div style={style} className={cn('flex min-h-0 flex-col gap-3', className)}>
+    <div
+      style={style}
+      className={cn('flex min-h-0 flex-1 flex-col gap-3', className)}
+    >
       <section
         aria-labelledby={titleId}
         className={cn(
@@ -36,14 +41,25 @@ export function HandLayout({
           isUserActing && 'motion-safe:animate-pulse-bg',
         )}
       >
-        <h2 id={titleId} className='m-0 text-center font-semibold text-sm'>
-          {title}
-        </h2>
+        <div className='flex items-center gap-2'>
+          <h2
+            id={titleId}
+            className='m-0 flex-1 text-center font-semibold text-sm'
+          >
+            {title}
+          </h2>
+          {headerAction}
+        </div>
         {/* A big hand scrolls here, keeping the buttons in view */}
         <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-1'>
           {children}
         </div>
-        {hint && <p className='m-0 text-center text-sm text-balance'>{hint}</p>}
+        {/* Larger screens show the turn status beside the hand instead */}
+        {hint && (
+          <p className='m-0 text-center text-sm text-balance lg:hidden'>
+            {hint}
+          </p>
+        )}
       </section>
       {/* Keeps the buttons' height when they're gone, so the cards don't shift */}
       <div className='flex h-10 shrink-0 justify-center gap-2 *:max-w-48 *:flex-1'>
