@@ -1,18 +1,16 @@
 import type { StandardPlayingCard } from '~/types/cards';
-import { GameStage, type TableCardSlot } from '~/types/games/shithead';
+import {
+  type CardSwap,
+  GameStage,
+  type HandPlay,
+  type TableCardSlot,
+} from '~/types/games/shithead';
 import type { PlayerColor } from '~/utils/player-color';
 import { getPlaySource } from '~/utils/shithead/play-source';
 import { HandLayout } from './hand-layout';
 import { PlayFromHand } from './play-from-hand';
 import { PlayFromTable } from './play-from-table';
-import { type CardSwap, SwapCards } from './swap-cards';
-
-export type { CardSwap };
-
-/** A face-up play that can't go on the pile is picked up with it. */
-export type HandPlay =
-  | { source: 'hand' | 'faceUp'; cards: StandardPlayingCard[] }
-  | { source: 'faceDown'; slotIndex: number };
+import { SwapCards } from './swap-cards';
 
 type HandProps = {
   className?: string | undefined;

@@ -2,17 +2,12 @@ import { LockIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '~/components/ui/button';
 import type { StandardPlayingCard } from '~/types/cards';
-import type { TableCardSlot } from '~/types/games/shithead';
+import type { CardSwap, TableCardSlot } from '~/types/games/shithead';
 import { isSameCard } from '~/utils/cards';
 import type { PlayerColor } from '~/utils/player-color';
 import { TableCards } from '../table-cards';
 import { HandCards } from './hand-cards';
 import { HandLayout } from './hand-layout';
-
-export type CardSwap = {
-  handCard: StandardPlayingCard;
-  faceUpCard: StandardPlayingCard;
-};
 
 type SwapCardsProps = {
   className?: string | undefined;
