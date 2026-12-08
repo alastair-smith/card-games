@@ -22,16 +22,18 @@ deck. That card counts as played.
 
 Before the first turn, all players swap at the same time. A player can switch
 any of their hand cards with any of their face-up cards, and can swap back and
-forth as often as they like. Everyone can see each other's face-up cards, which
-update live as players swap. There's no summary of the swaps that took place.
+forth as often as they like. The swaps only happen on their own screen until
+they confirm, so everyone else sees their dealt face-up cards until then, and
+their swapped ones once they have. There's no summary of the swaps that took
+place.
 
 Each player confirms when they're done, whether or not they swapped anything.
 Once confirmed, they're locked in. The game starts when everyone has confirmed.
 
 ## Turns
 
-The host goes first. Turns then go clockwise, which is through the player list
-in order, looping back to the host.
+The first player in the lobby goes first. Turns then go clockwise, which is
+through the player list in order, looping back to the first player.
 
 On their turn a player plays one or more cards of the same rank onto the discard
 pile. If they have a valid play they must make it.
