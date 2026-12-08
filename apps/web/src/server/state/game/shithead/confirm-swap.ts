@@ -1,5 +1,4 @@
 import { TRPCError } from '@trpc/server';
-import { getLobby } from '~/server/data/lobby';
 import { getShitheadState, setShitheadState } from '~/server/data/shithead';
 import { publishShitheadState } from '~/server/events/shithead';
 import { withLock } from '~/server/state/lib/locks';
@@ -15,12 +14,6 @@ import {
   TurnStep,
 } from '~/types/games/shithead';
 import { isSameCard } from '~/utils/cards';
-
-const getHostId = async (code: GameCode): Promise<UserId> => {
-  const lobby = await getLobby({ code });
-  if (!lobby) throw new Error('Lobby not found');
-  return lobby.host;
-};
 
 const sortCards = (cards: StandardPlayingCard[]) =>
   [...cards].sort(
@@ -93,14 +86,16 @@ export const confirmSwap = async (
         : statePlayer,
     );
 
-    // The host goes first
+    const firstPlayer = players[0];
+    if (!firstPlayer) throw new Error('No players in game');
+
     const newState: SwappingState | InProgressState = players.every(
       ({ isSwapConfirmed }) => isSwapConfirmed,
     )
       ? {
           gameStage: GameStage.IN_PROGRESS,
           players,
-          currentPlayerId: await getHostId(code),
+          currentPlayerId: firstPlayer.id,
           turnStep: TurnStep.PLAY,
           lastEvent: null,
         }
