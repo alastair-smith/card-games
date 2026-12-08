@@ -41,7 +41,7 @@ const isSameCards = (
   );
 };
 
-/** Locks in the player's swaps, made on their own screen, as one arrangement. */
+/** Confirm the cards the player has swapped between their hand and face up cards */
 export const confirmSwap = async (
   code: GameCode,
   userId: UserId,
