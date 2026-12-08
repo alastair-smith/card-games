@@ -8,7 +8,6 @@ import emitter from './emitter';
 
 export const shitheadStateMessageSchema = z.object({
   state: gameStateSchema,
-  // Top-first
   discardCards: z.array(standardPlayingCardSchema),
   deckSize: z.number(),
 });
