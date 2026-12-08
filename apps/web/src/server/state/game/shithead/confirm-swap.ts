@@ -1,3 +1,4 @@
+import { TRPCError } from '@trpc/server';
 import { getLobby } from '~/server/data/lobby';
 import { getShitheadState, setShitheadState } from '~/server/data/shithead';
 import { publishShitheadState } from '~/server/events/shithead';
@@ -14,7 +15,6 @@ import {
   TurnStep,
 } from '~/types/games/shithead';
 import { isSameCard } from '~/utils/cards';
-import { rejectMove } from './lib/reject-move';
 
 const getHostId = async (code: GameCode): Promise<UserId> => {
   const lobby = await getLobby({ code });
@@ -57,15 +57,27 @@ export const confirmSwap = async (
   withLock('shithead', code, async () => {
     const state = await getShitheadState({ code });
     if (!state) throw new Error('Game not found');
-    if (state.gameStage !== GameStage.SWAPPING)
-      throw rejectMove('Cards can only be swapped before the first turn');
+    if (state.gameStage !== GameStage.SWAPPING) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: 'Cards can only be swapped before the first turn',
+      });
+    }
 
     const player = state.players.find(({ id }) => id === userId);
     if (!player) throw new Error('Player not found');
-    if (player.isSwapConfirmed)
-      throw rejectMove('Your cards are already locked in');
-    if (!isSameCards(player, arrangement))
-      throw rejectMove("Those aren't the cards you were dealt");
+    if (player.isSwapConfirmed) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: 'Your cards are already locked in',
+      });
+    }
+    if (!isSameCards(player, arrangement)) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: "Those aren't the cards you were dealt",
+      });
+    }
 
     const players = state.players.map((statePlayer) =>
       statePlayer.id === userId

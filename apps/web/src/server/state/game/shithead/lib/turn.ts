@@ -1,3 +1,4 @@
+import { TRPCError } from '@trpc/server';
 import { getPlayerAfter } from '~/server/state/lib/get-player-after';
 import type { UserId } from '~/types/entities';
 import {
@@ -11,7 +12,6 @@ import {
   TurnStep,
 } from '~/types/games/shithead';
 import { getPlaySource } from '~/utils/shithead/play-source';
-import { rejectMove } from './reject-move';
 import { toTableCardSlot } from './to-client-game-state';
 
 export const getPlayerPlaySource = (player: Player): PlaySource | null =>
@@ -25,9 +25,15 @@ export const getTurn = (
   userId: UserId,
 ): { state: InProgressState; player: Player } => {
   if (!state) throw new Error('Game not found');
-  if (state.gameStage !== GameStage.IN_PROGRESS)
-    throw rejectMove("The game isn't in progress");
-  if (state.currentPlayerId !== userId) throw rejectMove("It's not your turn");
+  if (state.gameStage !== GameStage.IN_PROGRESS) {
+    throw new TRPCError({
+      code: 'BAD_REQUEST',
+      message: "The game isn't in progress",
+    });
+  }
+  if (state.currentPlayerId !== userId) {
+    throw new TRPCError({ code: 'BAD_REQUEST', message: "It's not your turn" });
+  }
 
   const player = state.players.find(({ id }) => id === userId);
   if (!player) throw new Error('Player not found');
