@@ -43,7 +43,10 @@ function SummarySlide() {
 function TakingATurnSlide() {
   return (
     <HowToSlide title='Taking a turn'>
-      <p>The host goes first, then turns go round the players in order.</p>
+      <p>
+        The first player in the lobby goes first, then turns go round the
+        players in order.
+      </p>
       <ol className='list-decimal list-inside flex flex-col gap-1'>
         <li>
           <span className='font-medium'>

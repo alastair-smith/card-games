@@ -1,21 +1,17 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { getLobby } from '~/server/data/lobby';
 import { getShitheadState, setShitheadState } from '~/server/data/shithead';
 import { publishShitheadState } from '~/server/events/shithead';
 import { buildCard } from '~/test-utils/cards';
 import {
   buildInProgressState,
   buildPlayer,
-  buildShitheadLobby,
   buildSwappingState,
 } from '~/test-utils/shithead';
-import { buildLobbyPlayer } from '~/test-utils/yaniv';
 import { Rank, Suit } from '~/types/cards';
 import type { UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
 import { type CardArrangement, GameStage } from '~/types/games/shithead';
 
-vi.mock('~/server/data/lobby', () => ({ getLobby: vi.fn() }));
 vi.mock('~/server/data/shithead', () => ({
   getShitheadState: vi.fn(),
   setShitheadState: vi.fn(),
@@ -75,16 +71,6 @@ const savedPlayer = (userId: UserId) => {
 describe('confirmSwap', () => {
   beforeEach(() => {
     vi.resetAllMocks();
-    vi.mocked(getLobby).mockResolvedValue(
-      buildShitheadLobby({
-        host: USER_2,
-        players: [
-          buildLobbyPlayer({ id: USER_1 }),
-          buildLobbyPlayer({ id: USER_2 }),
-        ],
-        isGameStarted: true,
-      }),
-    );
   });
 
   test('locks in the player’s swapped cards while others are still swapping', async () => {
@@ -112,20 +98,20 @@ describe('confirmSwap', () => {
     );
   });
 
-  test('starts the first turn with the host once everyone has confirmed', async () => {
+  test('starts the first turn with the first player once everyone has confirmed', async () => {
     vi.mocked(getShitheadState).mockResolvedValue(
       buildSwappingState({
-        players: [buildDealtPlayer(USER_1), buildDealtPlayer(USER_2, true)],
+        players: [buildDealtPlayer(USER_1, true), buildDealtPlayer(USER_2)],
       }),
     );
 
-    await confirmSwap(CODE, USER_1, ARRANGEMENT);
+    await confirmSwap(CODE, USER_2, ARRANGEMENT);
 
     expect(setShitheadState).toHaveBeenCalledWith(
       { code: CODE },
       expect.objectContaining({
         gameStage: GameStage.IN_PROGRESS,
-        currentPlayerId: USER_2,
+        currentPlayerId: USER_1,
       }),
     );
   });
