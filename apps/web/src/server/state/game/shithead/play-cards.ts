@@ -1,3 +1,4 @@
+import { TRPCError } from '@trpc/server';
 import { shitheadDeck } from '~/server/data/deck';
 import { shitheadDiscard } from '~/server/data/discard';
 import { getShitheadState, setShitheadState } from '~/server/data/shithead';
@@ -21,7 +22,6 @@ import {
   isBurn,
   isValidPlay,
 } from '~/utils/shithead/validation';
-import { rejectMove } from './lib/reject-move';
 import { endTurn, getPlayerPlaySource, getTurn, withPlayer } from './lib/turn';
 
 /** Takes the played cards from where the player is playing from. */
@@ -36,7 +36,12 @@ const takeCards = (
         const handIndex = hand.findIndex((handCard) =>
           isSameCard(handCard, card),
         );
-        if (handIndex === -1) throw rejectMove("That card isn't in your hand");
+        if (handIndex === -1) {
+          throw new TRPCError({
+            code: 'BAD_REQUEST',
+            message: "That card isn't in your hand",
+          });
+        }
         hand.splice(handIndex, 1);
       }
       return { cards: play.cards, player: { ...player, hand } };
@@ -47,7 +52,12 @@ const takeCards = (
         const slotIndex = tableCards.findIndex((slot) =>
           isSameCard(slot.faceUpCard, card),
         );
-        if (slotIndex === -1) throw rejectMove("That card isn't face up");
+        if (slotIndex === -1) {
+          throw new TRPCError({
+            code: 'BAD_REQUEST',
+            message: "That card isn't face up",
+          });
+        }
         tableCards = tableCards.map((slot, index) =>
           index === slotIndex ? { ...slot, faceUpCard: null } : slot,
         );
@@ -56,7 +66,12 @@ const takeCards = (
     }
     case 'faceDown': {
       const faceDownCard = player.tableCards[play.slotIndex]?.faceDownCard;
-      if (!faceDownCard) throw rejectMove("There's no face-down card there");
+      if (!faceDownCard) {
+        throw new TRPCError({
+          code: 'BAD_REQUEST',
+          message: "There's no face-down card there",
+        });
+      }
       return {
         cards: [faceDownCard],
         player: {
@@ -148,23 +163,38 @@ export const playCards = async (
   withLock('shithead', code, async () => {
     const { state, player } = getTurn(await getShitheadState({ code }), userId);
 
-    if (state.turnStep !== TurnStep.PLAY)
-      throw rejectMove('Draw from the deck first');
+    if (state.turnStep !== TurnStep.PLAY) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: 'Draw from the deck first',
+      });
+    }
 
-    if (play.source !== getPlayerPlaySource(player))
-      throw rejectMove(
-        'Play from your hand, then your face-up cards, then your face-down cards',
-      );
+    if (play.source !== getPlayerPlaySource(player)) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message:
+          'Play from your hand, then your face-up cards, then your face-down cards',
+      });
+    }
 
     const { cards, player: playerAfterPlay } = takeCards(player, play);
-    if (!cards.every(({ rank }) => rank === cards[0]?.rank))
-      throw rejectMove('Cards played together must be the same rank');
+    if (!cards.every(({ rank }) => rank === cards[0]?.rank)) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: 'Cards played together must be the same rank',
+      });
+    }
 
     const discardCards = await shitheadDiscard.getDiscardCards(code);
     const isPlayable = isValidPlay(cards, discardCards);
 
-    if (!isPlayable && play.source === 'hand')
-      throw rejectMove(describePlayableCards(discardCards));
+    if (!isPlayable && play.source === 'hand') {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: describePlayableCards(discardCards),
+      });
+    }
 
     const faceUpCards = player.tableCards.flatMap(({ faceUpCard }) =>
       faceUpCard ? [faceUpCard] : [],
@@ -173,8 +203,12 @@ export const playCards = async (
       !isPlayable &&
       play.source === 'faceUp' &&
       hasValidPlay(faceUpCards, discardCards)
-    )
-      throw rejectMove('Play a face-up card that can go on the pile');
+    ) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: 'Play a face-up card that can go on the pile',
+      });
+    }
 
     const newState = isPlayable
       ? await playOnPile(code, state, playerAfterPlay, cards, discardCards)
