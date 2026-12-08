@@ -13,6 +13,8 @@ export const shitheadStateMessageSchema = z.object({
   deckSize: z.number(),
 });
 
+export type ShitheadStateMessage = z.infer<typeof shitheadStateMessageSchema>;
+
 export const getShitheadChannel = (
   code: GameCode | '*',
 ): `shithead:${GameCode | '*'}` => `shithead:${code}`;
