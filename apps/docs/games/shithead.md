@@ -32,8 +32,8 @@ Once confirmed, they're locked in. The game starts when everyone has confirmed.
 
 ## Turns
 
-The host goes first. Turns then go clockwise, which is through the player list
-in order, looping back to the host.
+The first player in the lobby goes first. Turns then go clockwise, which is
+through the player list in order, looping back to the first player.
 
 On their turn a player plays one or more cards of the same rank onto the discard
 pile. If they have a valid play they must make it.
