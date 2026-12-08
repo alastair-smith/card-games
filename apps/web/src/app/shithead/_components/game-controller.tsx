@@ -5,12 +5,11 @@ import { toast } from '~/components/ui/toast';
 import type { ClientGameState } from '~/server/state/game/shithead/lib/to-client-game-state';
 import { useTRPC } from '~/trpc/react';
 import type { EmojiReactionId, UserId } from '~/types/entities';
-import type { GameCode } from '~/types/game';
+import type { GameCode, ReactionEmoji, SystemEmoji } from '~/types/game';
 import {
   type CardArrangement,
   GameStage,
   type HandPlay,
-  type ReactionEmoji,
   TurnStep,
 } from '~/types/games/shithead';
 import { getTableMove } from '~/utils/shithead/table-move';
@@ -21,7 +20,10 @@ import { Hand } from './hand';
 type Props = {
   code: GameCode;
   gameState: ClientGameState;
-  reactions: Record<UserId, { emoji: ReactionEmoji; id: EmojiReactionId }>;
+  reactions: Record<
+    UserId,
+    { emoji: ReactionEmoji | SystemEmoji; id: EmojiReactionId }
+  >;
 };
 
 const showError = (error: { message: string }) => toast.error(error.message);

@@ -12,10 +12,10 @@ import { shitheadDiscard } from '~/server/data/discard';
 import { shitheadLobbySchema } from '~/server/data/lobby';
 import { getShitheadState } from '~/server/data/shithead';
 import emitter from '~/server/events/emitter';
+import { getEmojiChannel } from '~/server/events/emoji';
 import { getLobbyChannel } from '~/server/events/lobby';
 import {
   getShitheadChannel,
-  getShitheadEmojiChannel,
   shitheadStateMessageSchema,
 } from '~/server/events/shithead';
 import { joinGame } from '~/server/state/game/shithead/join-game';
@@ -25,8 +25,14 @@ import {
 } from '~/server/state/game/shithead/lib/to-client-game-state';
 import { setGameAttributes } from '~/telemetry/attributes';
 import type { EmojiReactionId, UserId } from '~/types/entities';
-import { GameUpdate, gameCodeSchema, type Player } from '~/types/game';
-import { GameStage, type ReactionEmoji } from '~/types/games/shithead';
+import {
+  GameUpdate,
+  gameCodeSchema,
+  type Player,
+  type ReactionEmoji,
+  type SystemEmoji,
+} from '~/types/game';
+import { GameStage } from '~/types/games/shithead';
 import { logger } from '~/utils/logger';
 
 const TICK_RATE_MS = 100;
@@ -34,7 +40,7 @@ const TICK_RATE_MS = 100;
 const tracer = trace.getTracer('card-games-subscriptions');
 
 type EmojiReactionPayload = {
-  emoji: ReactionEmoji;
+  emoji: ReactionEmoji | SystemEmoji;
   targetPlayerId: UserId;
   id: EmojiReactionId;
 };
@@ -158,7 +164,7 @@ export const shitheadStateSubscription = protectedProcedure
 
     const lobbyChannel = getLobbyChannel(code);
     const gameChannel = getShitheadChannel(code);
-    const emojiChannel = getShitheadEmojiChannel(code);
+    const emojiChannel = getEmojiChannel(code);
 
     emitter.on(lobbyChannel, lobbyHandler);
     emitter.on(gameChannel, gameHandler);

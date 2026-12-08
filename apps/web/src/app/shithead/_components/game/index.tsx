@@ -13,10 +13,9 @@ import {
 import type { ClientPlayer } from '~/server/state/game/shithead/lib/to-client-game-state';
 import type { StandardPlayingCard } from '~/types/cards';
 import type { EmojiReactionId } from '~/types/entities';
-import { GameType } from '~/types/game';
+import { GameType, type ReactionEmoji, type SystemEmoji } from '~/types/game';
 import {
   GameStage,
-  type ReactionEmoji,
   reactionEmojis,
   type TurnStep,
 } from '~/types/games/shithead';
@@ -39,7 +38,9 @@ type GameProps = {
   turnStep: TurnStep | null;
   players: (ClientPlayer & {
     isPlayersTurn: boolean;
-    emojiReaction?: { emoji: ReactionEmoji; id: EmojiReactionId } | undefined;
+    emojiReaction?:
+      | { emoji: ReactionEmoji | SystemEmoji; id: EmojiReactionId }
+      | undefined;
   })[];
   deckSize: number;
   discardSize: number;
