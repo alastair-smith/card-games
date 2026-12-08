@@ -6,6 +6,7 @@ import {
   standardPlayingCardSchema,
 } from '~/types/cards';
 import { playerNameSchema, userIdSchema } from '~/types/entities';
+import type { ReactionEmoji } from '~/types/game';
 import { playerColorSchema } from '~/utils/player-color';
 
 export const MIN_PLAYERS = 2;
@@ -31,11 +32,14 @@ export enum TurnStep {
 
 export const turnStepSchema = z.enum(TurnStep);
 
-export const reactionEmojis = ['🐍', '🤡', '🪄', '👀', '⏰', '💀'] as const;
-
-export const reactionEmojiSchema = z.enum(reactionEmojis);
-
-export type ReactionEmoji = z.infer<typeof reactionEmojiSchema>;
+export const reactionEmojis = [
+  '🐍',
+  '🤡',
+  '🪄',
+  '👀',
+  '⏰',
+  '💀',
+] as const satisfies ReactionEmoji[];
 
 const storedTableCardSlotSchema = z.object({
   faceUpCard: standardPlayingCardSchema.nullable(),
