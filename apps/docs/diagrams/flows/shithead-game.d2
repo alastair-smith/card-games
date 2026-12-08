@@ -28,7 +28,7 @@ next-player: "Next player's turn, clockwise\n(any card can be played on an empty
 
 lobby -> deal: "host starts the game with 2 to 5 players"
 deal -> swap
-swap -> turn.source: "everyone has confirmed;\nthe host goes first"
+swap -> turn.source: "everyone has confirmed;\nthe first player in the lobby goes first"
 
 turn.pickup -> next-player
 turn.burnt -> next-player: no
