@@ -101,6 +101,22 @@ export type HighCardGameState = {
   }[];
 };
 
-export const reactionEmojis = ['🐍', '🤡', '🤔', '👀', '⏰', '💀'] as const;
-export type ReactionEmoji = (typeof reactionEmojis)[number];
+export const reactionEmojiSchema = z.enum([
+  '🐍',
+  '🤡',
+  '🤔',
+  '🪄',
+  '👀',
+  '⏰',
+  '💀',
+]);
+export type ReactionEmoji = z.infer<typeof reactionEmojiSchema>;
+export const reactionEmojis = [
+  '🐍',
+  '🤡',
+  '🤔',
+  '👀',
+  '⏰',
+  '💀',
+] as const satisfies ReactionEmoji[];
 export type SystemEmoji = '🍀' | '📢';

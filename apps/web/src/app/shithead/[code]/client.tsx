@@ -18,8 +18,9 @@ import {
   GameStatus,
   GameUpdate,
   type Player,
+  type ReactionEmoji,
+  type SystemEmoji,
 } from '~/types/game';
-import type { ReactionEmoji } from '~/types/games/shithead';
 import Loading from './loading';
 
 const clientTracer = trace.getTracer('card-games-web');
@@ -42,7 +43,7 @@ export default function ShitheadClient({
   const [players, setPlayers] = useState<Player[] | null>(null);
   const [gameState, setGameState] = useState<ClientGameState | null>(null);
   const [reactions, setReactions] = useState<
-    Record<UserId, { emoji: ReactionEmoji; id: EmojiReactionId }>
+    Record<UserId, { emoji: ReactionEmoji | SystemEmoji; id: EmojiReactionId }>
   >({});
 
   const leaveWithMessage = (showMessage: () => void) => {

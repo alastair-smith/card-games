@@ -8,7 +8,7 @@ import type { EmojiReactionId, UserId } from '~/types/entities';
 import type { ReactionEmoji, SystemEmoji } from '~/types/game';
 import type { GameState as YanivGameState } from '~/types/games/yaniv';
 import { logger } from '~/utils/logger';
-import type { ShitheadEmojiMessage, ShitheadStateMessage } from './shithead';
+import type { ShitheadStateMessage } from './shithead';
 
 const tracer = trace.getTracer('card-games-events');
 
@@ -24,7 +24,6 @@ type Events = {
       id: EmojiReactionId;
     },
   ];
-  [key: `shithead-emoji:${string}`]: [ShitheadEmojiMessage];
 };
 
 class MonitoredEventEmitter<
