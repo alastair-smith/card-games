@@ -1,11 +1,10 @@
 import { z } from 'zod';
 import { protectedProcedure } from '~/server/api/trpc';
-import { triggerEmoji } from '~/server/state/game/shithead/trigger-emoji';
-import { gameCodeSchema } from '~/types/game';
-import { reactionEmojiSchema } from '~/types/games/shithead';
+import { triggerEmojiState } from '~/server/state/game/high-card/trigger-emoji';
+import { gameCodeSchema, reactionEmojiSchema } from '~/types/game';
 
 export const triggerEmojiMutation = protectedProcedure
   .input(z.object({ code: gameCodeSchema, emoji: reactionEmojiSchema }))
   .mutation(async ({ input, ctx: { userId } }) => {
-    await triggerEmoji(input.code, input.emoji, userId);
+    await triggerEmojiState(input.code, input.emoji, userId);
   });

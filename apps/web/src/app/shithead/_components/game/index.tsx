@@ -13,12 +13,8 @@ import {
 import type { ClientPlayer } from '~/server/state/game/shithead/lib/to-client-game-state';
 import type { StandardPlayingCard } from '~/types/cards';
 import type { EmojiReactionId } from '~/types/entities';
-import { GameType } from '~/types/game';
-import {
-  GameStage,
-  type ReactionEmoji,
-  reactionEmojis,
-} from '~/types/games/shithead';
+import { GameType, type ReactionEmoji } from '~/types/game';
+import { GameStage, reactionEmojis } from '~/types/games/shithead';
 import { HowToDialog } from '../how-to';
 import { PlayArea } from '../play-area';
 import { PlayerArea } from '../player-area';
