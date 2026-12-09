@@ -7,7 +7,6 @@ import { playCardsMutation } from './play-cards';
 import { startGameMutation } from './start-game';
 import { startNewRoundMutation } from './start-new-round';
 import { yanivStateSubscription } from './state';
-import { triggerEmojiMutation } from './trigger-emoji';
 import { updateSettingsMutation } from './update-settings';
 
 export const yanivRouter = createTRPCRouter({
@@ -19,6 +18,5 @@ export const yanivRouter = createTRPCRouter({
   chooseHandSize: chooseHandSizeMutation,
   startNewRound: startNewRoundMutation,
   endTurn: endTurnMutation,
-  triggerEmoji: triggerEmojiMutation,
   updateSettings: updateSettingsMutation,
 });
