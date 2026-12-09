@@ -6,10 +6,6 @@ import { hasValidPlay } from './validation';
 /** Where the player has to take cards from, rather than play from their hand. */
 export type DrawLocation = 'deck' | 'discardPile';
 
-/**
- * The visible discard cards are top-first and always include the rank to beat.
- * The server still checks the draw.
- */
 export function identifyDrawLocation({
   isPlayersTurn,
   turnStep,
