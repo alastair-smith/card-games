@@ -90,7 +90,7 @@ export const Drawing: Story = {
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {
-        name: 'Draw from the deck, 30 cards',
+        name: 'Draw from the deck, 30 cards left',
       }),
     );
     await expect(args.onDeckClick).toHaveBeenCalledOnce();

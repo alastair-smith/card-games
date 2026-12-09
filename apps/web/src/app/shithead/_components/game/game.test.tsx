@@ -228,7 +228,7 @@ describe('Game', () => {
 
       fireEvent.click(
         screen.getByRole('button', {
-          name: 'Draw from the deck, 20 cards',
+          name: 'Draw from the deck, 20 cards left',
           hidden: true,
         }),
       );
