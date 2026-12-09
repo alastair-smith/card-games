@@ -8,13 +8,13 @@ import { useTableEventReaction } from './use-table-event-reaction';
 
 vi.mock('~/components/ui/toast', () => ({ toast: { info: vi.fn() } }));
 
-const AL_ID = 'user-1' as UserId;
-const players = [{ id: AL_ID, name: 'Al' as PlayerName, isUser: false }];
+const ALICE_ID = 'user-1' as UserId;
+const players = [{ id: ALICE_ID, name: 'Alice' as PlayerName, isUser: false }];
 
 const burn = (number: number): TableEvent => ({
   type: 'burn',
   number,
-  playerId: AL_ID,
+  playerId: ALICE_ID,
   rank: Rank.TEN,
   cardCount: 1,
 });
@@ -36,7 +36,7 @@ describe('useTableEventReaction', () => {
 
     expect(result.current).toEqual({ emoji: '🔥', id: 'burn-1' });
     expect(toast.info).toHaveBeenCalledExactlyOnceWith(
-      'Al burns the discard pile with a 10',
+      'Alice burns the discard pile with a 10',
     );
   });
 
@@ -47,14 +47,14 @@ describe('useTableEventReaction', () => {
       lastEvent: {
         type: 'faceDownPickUp',
         number: 1,
-        playerId: AL_ID,
+        playerId: ALICE_ID,
         card: { suit: Suit.CLUBS, rank: Rank.FOUR },
       },
     });
 
     expect(result.current).toBeNull();
     expect(toast.info).toHaveBeenCalledExactlyOnceWith(
-      'Al turned over the Four of Clubs and picked up the discard pile',
+      'Alice turned over the Four of Clubs and picked up the discard pile',
     );
   });
 

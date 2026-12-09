@@ -4,8 +4,8 @@ import type { PlayerName, UserId } from '~/types/entities';
 import { describeTableEvent } from './table-event';
 
 const PLAYER_ID = 'user-1' as UserId;
-const al = { name: 'Al' as PlayerName, isUser: false };
-const you = { name: 'Al' as PlayerName, isUser: true };
+const alice = { name: 'Alice' as PlayerName, isUser: false };
+const you = { name: 'Alice' as PlayerName, isUser: true };
 
 const burn = (rank: Rank, cardCount: number) => ({
   type: 'burn' as const,
@@ -33,8 +33,8 @@ describe('describeTableEvent', () => {
     ])(
       'says the pile burns with $burnedWith',
       ({ rank, cardCount, burnedWith }) => {
-        expect(describeTableEvent(burn(rank, cardCount), al)).toBe(
-          `Al burns the discard pile with ${burnedWith}`,
+        expect(describeTableEvent(burn(rank, cardCount), alice)).toBe(
+          `Alice burns the discard pile with ${burnedWith}`,
         );
       },
     );
@@ -48,8 +48,8 @@ describe('describeTableEvent', () => {
 
   describe('turning over a face-down card that can’t be played', () => {
     test('says which card it was', () => {
-      expect(describeTableEvent(faceDownPickUp, al)).toBe(
-        'Al turned over the Four of Clubs and picked up the discard pile',
+      expect(describeTableEvent(faceDownPickUp, alice)).toBe(
+        'Alice turned over the Four of Clubs and picked up the discard pile',
       );
     });
 
