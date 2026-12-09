@@ -6,6 +6,8 @@ import {
   GameStage,
   type Player,
   type TableCardSlot,
+  type TableEvent,
+  type TurnStep,
 } from '~/types/games/shithead';
 import { getVisibleDiscardCards } from './get-visible-discard-cards';
 
@@ -32,10 +34,20 @@ export type ClientGameState = {
   | {
       gameStage: GameStage.IN_PROGRESS;
       currentPlayerId: UserId;
+      turnStep: TurnStep;
+      lastEvent: TableEvent | null;
       players: ClientPlayer[];
     }
   | { gameStage: GameStage.FINISHED; players: ClientFinishedPlayer[] }
 );
+
+export const toTableCardSlot = ({
+  faceUpCard,
+  faceDownCard,
+}: Player['tableCards'][number]): TableCardSlot => ({
+  faceUpCard,
+  hasFaceDownCard: faceDownCard !== null,
+});
 
 // Each field is listed rather than spread, so a new hidden field isn't sent by default
 const toClientPlayer = (player: Player, userId: UserId): ClientPlayer => ({
@@ -45,10 +57,7 @@ const toClientPlayer = (player: Player, userId: UserId): ClientPlayer => ({
   isSwapConfirmed: player.isSwapConfirmed,
   finishingPosition: player.finishingPosition,
   cardCount: player.hand.length,
-  tableCards: player.tableCards.map(({ faceUpCard, faceDownCard }) => ({
-    faceUpCard,
-    hasFaceDownCard: faceDownCard !== null,
-  })),
+  tableCards: player.tableCards.map(toTableCardSlot),
   isUser: player.id === userId,
 });
 
@@ -90,6 +99,8 @@ export const toClientGameState = (
         ...clientView,
         gameStage: rawState.gameStage,
         currentPlayerId: rawState.currentPlayerId,
+        turnStep: rawState.turnStep,
+        lastEvent: rawState.lastEvent,
         players: rawState.players.map((player) =>
           toClientPlayer(player, userId),
         ),

@@ -1,5 +1,8 @@
 import { createTRPCRouter } from '~/server/api/trpc';
 import { confirmSwapMutation } from './confirm-swap';
+import { drawCardsMutation } from './draw-cards';
+import { pickUpPileMutation } from './pick-up-pile';
+import { playCardsMutation } from './play-cards';
 import { startGameMutation } from './start-game';
 import { shitheadStateSubscription } from './state';
 
@@ -7,4 +10,7 @@ export const shitheadRouter = createTRPCRouter({
   state: shitheadStateSubscription,
   startGame: startGameMutation,
   confirmSwap: confirmSwapMutation,
+  playCards: playCardsMutation,
+  drawCards: drawCardsMutation,
+  pickUpPile: pickUpPileMutation,
 });

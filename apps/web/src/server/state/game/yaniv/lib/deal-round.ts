@@ -1,5 +1,6 @@
 import { yanivDeck } from '~/server/data/deck';
 import { yanivDiscard } from '~/server/data/discard';
+import { getPlayerAfter } from '~/server/state/lib/get-player-after';
 import { deckWithJokers } from '~/types/cards';
 import type { UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
@@ -10,7 +11,6 @@ import {
   type HandSize,
 } from '~/types/games/yaniv';
 import { shuffle } from '~/utils/cards/index';
-import { getPlayerAfter } from './get-player-after';
 
 type InProgressState = Extract<GameState, { gameStage: GameStage.IN_PROGRESS }>;
 

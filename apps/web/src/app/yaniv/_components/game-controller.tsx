@@ -84,7 +84,7 @@ export default function YanivGameController({
     }),
   );
   const triggerEmojiMutation = useMutation(
-    trpc.yaniv.triggerEmoji.mutationOptions(),
+    trpc.lobby.triggerEmoji.mutationOptions(),
   );
 
   const userId = gameState.players.find((player) => player.isUser)?.id;

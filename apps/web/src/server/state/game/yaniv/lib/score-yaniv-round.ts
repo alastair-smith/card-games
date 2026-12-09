@@ -1,6 +1,7 @@
 import { SpanStatusCode, trace } from '@opentelemetry/api';
 import { setYanivState } from '~/server/data/yaniv';
 import { publishYanivState } from '~/server/events/yaniv';
+import { getPlayerAfter } from '~/server/state/lib/get-player-after';
 import type { GameCode } from '~/types/game';
 import {
   GAME_OVER_SCORE,
@@ -11,7 +12,6 @@ import {
   YANIV_CALLER_PENALTY,
 } from '~/types/games/yaniv';
 import { sumYanivHand } from '~/utils/yaniv';
-import { getPlayerAfter } from './get-player-after';
 
 const tracer = trace.getTracer('card-games');
 

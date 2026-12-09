@@ -1,11 +1,11 @@
 import { yanivDiscard } from '~/server/data/discard';
 import { getYanivState, setYanivState } from '~/server/data/yaniv';
 import { publishYanivState } from '~/server/events/yaniv';
+import { getPlayerAfter } from '~/server/state/lib/get-player-after';
 import { withLock } from '~/server/state/lib/locks';
 import type { UserId } from '~/types/entities';
 import type { GameCode } from '~/types/game';
 import { GameStage, GameStep } from '~/types/games/yaniv';
-import { getPlayerAfter } from './lib/get-player-after';
 import { scoreYanivRound } from './lib/score-yaniv-round';
 
 export const endTurn = async (code: GameCode, userId: UserId) =>

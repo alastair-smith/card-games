@@ -21,7 +21,7 @@ export default function HighCardGameController({
     trpc.highCard.pickupCard.mutationOptions(),
   );
   const triggerEmojiMutation = useMutation(
-    trpc.highCard.triggerEmoji.mutationOptions(),
+    trpc.lobby.triggerEmoji.mutationOptions(),
   );
 
   const handleEmojiClick = (emoji: ReactionEmoji) => {
