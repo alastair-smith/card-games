@@ -207,7 +207,7 @@ describe('ShitheadGameController', () => {
           visibleDiscardCards: [buildCard(Rank.TWO)],
         }),
       );
-      expect(capturedGameProps?.tableMove).toBeNull();
+      expect(capturedGameProps?.drawLocation).toBeNull();
       expect(capturedHandProps?.isPlayersTurn).toBe(true);
     });
 
@@ -218,19 +218,19 @@ describe('ShitheadGameController', () => {
           visibleDiscardCards: [buildCard(Rank.KING)],
         }),
       );
-      expect(capturedGameProps?.tableMove).toBe('pickUp');
+      expect(capturedGameProps?.drawLocation).toBe('discardPile');
       expect(capturedHandProps?.isPlayersTurn).toBe(false);
     });
 
     test('draws from the deck once you have played', () => {
       renderController(yourTurn({ turnStep: TurnStep.DRAW }));
-      expect(capturedGameProps?.tableMove).toBe('draw');
+      expect(capturedGameProps?.drawLocation).toBe('deck');
       expect(capturedHandProps?.isPlayersTurn).toBe(false);
     });
 
     test("has no move on another player's turn", () => {
       renderController(inProgressState);
-      expect(capturedGameProps?.tableMove).toBeNull();
+      expect(capturedGameProps?.drawLocation).toBeNull();
     });
   });
 

@@ -9,7 +9,7 @@ import type { StandardPlayingCard } from '~/types/cards';
 import { cardAriaLabel } from '~/utils/cards';
 import { cn } from '~/utils/cn';
 import type { PlayerColor } from '~/utils/player-color';
-import type { TableMove } from '~/utils/shithead/table-move';
+import type { DrawLocation } from '~/utils/shithead/draw-location';
 
 type PlayAreaProps = {
   className?: string;
@@ -18,7 +18,7 @@ type PlayAreaProps = {
   discardSize: number;
   /** Top-first */
   visibleDiscardCards: StandardPlayingCard[];
-  tableMove: TableMove | null;
+  drawLocation: DrawLocation | null;
   /** Rejects if the server refuses the draw */
   onDeckClick?: (() => Promise<unknown>) | undefined;
   /** Rejects if the server refuses the pick-up */
@@ -59,7 +59,7 @@ export function PlayArea({
   deckSize,
   discardSize,
   visibleDiscardCards,
-  tableMove,
+  drawLocation,
   onDeckClick,
   onDiscardPileClick,
 }: PlayAreaProps) {
@@ -84,9 +84,9 @@ export function PlayArea({
   const isPickingUp = pickedUpDiscardSize !== null;
 
   const isDeckDrawable =
-    tableMove === 'draw' && !isDeckEmpty && onDeckClick && !isDrawing;
+    drawLocation === 'deck' && !isDeckEmpty && onDeckClick && !isDrawing;
   const isPileTakeable =
-    tableMove === 'pickUp' &&
+    drawLocation === 'discardPile' &&
     discardSize > 0 &&
     onDiscardPileClick &&
     !isPickingUp;
@@ -127,7 +127,7 @@ export function PlayArea({
     >
       <PlayingCardDeck
         isEmpty={isDeckEmpty}
-        actionColor={tableMove === 'draw' ? color : undefined}
+        actionColor={drawLocation === 'deck' ? color : undefined}
         ariaLabel={
           isDeckEmpty
             ? 'Deck, empty'
@@ -143,7 +143,7 @@ export function PlayArea({
       <PlayingCardDiscardPile
         // Room for 7 cards
         className='min-w-[calc(3.75em+6*1.6em+0.112em+1rem)]'
-        actionColor={tableMove === 'pickUp' ? color : undefined}
+        actionColor={drawLocation === 'discardPile' ? color : undefined}
         onClick={isPileTakeable ? handleDiscardPileClick : undefined}
         buttonAriaLabel={`Pick up the discard pile, ${describeDiscardPile(discardSize, visibleDiscardCards)}`}
       >

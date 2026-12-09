@@ -101,7 +101,7 @@ const meta = {
     deckSize: 3,
     discardSize: 4,
     visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.EIGHT }],
-    tableMove: null,
+    drawLocation: null,
     hand: <Hand {...handProps} />,
     onEmojiClick: fn(),
     onDeckClick: fn(async () => {}),
@@ -126,7 +126,7 @@ export const OtherPlayersTurn: Story = {
 export const Drawing: Story = {
   args: {
     turnStep: TurnStep.DRAW,
-    tableMove: 'draw',
+    drawLocation: 'deck',
     hand: (
       <Hand
         {...handProps}
@@ -141,7 +141,7 @@ export const Drawing: Story = {
 export const PickingUp: Story = {
   args: {
     visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.ACE }],
-    tableMove: 'pickUp',
+    drawLocation: 'discardPile',
     hand: <Hand {...handProps} isPlayersTurn={false} />,
   },
 };

@@ -20,7 +20,7 @@ import {
   type TableEvent,
   type TurnStep,
 } from '~/types/games/shithead';
-import type { TableMove } from '~/utils/shithead/table-move';
+import type { DrawLocation } from '~/utils/shithead/draw-location';
 import { HowToDialog } from '../how-to';
 import { PlayArea } from '../play-area';
 import { PlayerArea } from '../player-area';
@@ -49,8 +49,7 @@ type GameProps = {
   discardSize: number;
   /** Top-first */
   visibleDiscardCards: StandardPlayingCard[];
-  /** The user's move when it's on the deck or pile rather than their hand */
-  tableMove: TableMove | null;
+  drawLocation: DrawLocation | null;
   hand: ReactNode;
   onEmojiClick: (emoji: ReactionEmoji) => void;
   onDeckClick: () => Promise<unknown>;
@@ -67,7 +66,7 @@ export default function Game({
   deckSize,
   discardSize,
   visibleDiscardCards,
-  tableMove,
+  drawLocation,
   hand,
   onEmojiClick,
   onDeckClick,
@@ -90,16 +89,16 @@ export default function Game({
   const isUserActingInHand =
     gameStage === GameStage.SWAPPING
       ? userPlayer?.isSwapConfirmed === false
-      : userPlayer?.isPlayersTurn === true && tableMove === null;
+      : userPlayer?.isPlayersTurn === true && drawLocation === null;
   const userMoveTab: GameTab | null = isUserActingInHand
     ? 'hand'
-    : tableMove
+    : drawLocation
       ? 'table'
       : null;
 
   const [activeTab, setActiveTab] = useState<string>('table');
 
-  // Players pick their own tab, except that a move on the table, their turn
+  // Players pick their own tab, except that taking from the deck or pile, their turn
   // passing, or confirming their swaps moves them to the table
   const [previousUserMoveTab, setPreviousUserMoveTab] = useState(userMoveTab);
   if (userMoveTab !== previousUserMoveTab) {
@@ -120,7 +119,7 @@ export default function Game({
       <TurnAnnouncement
         gameStage={gameStage}
         turnStep={turnStep}
-        tableMove={tableMove}
+        drawLocation={drawLocation}
         players={players}
       />
 
@@ -151,7 +150,7 @@ export default function Game({
                 <TurnStatus
                   gameStage={gameStage}
                   turnStep={turnStep}
-                  tableMove={tableMove}
+                  drawLocation={drawLocation}
                   players={players}
                 />
                 <ol
@@ -185,7 +184,7 @@ export default function Game({
                     deckSize={deckSize}
                     discardSize={discardSize}
                     visibleDiscardCards={visibleDiscardCards}
-                    tableMove={tableMove}
+                    drawLocation={drawLocation}
                     onDeckClick={onDeckClick}
                     onDiscardPileClick={onDiscardPileClick}
                   />
