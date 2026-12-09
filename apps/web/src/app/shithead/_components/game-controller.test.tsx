@@ -264,7 +264,7 @@ describe('ShitheadGameController', () => {
     test('sends an emoji reaction', () => {
       renderController();
       fireEvent.click(screen.getByRole('button', { name: '🪄' }));
-      expect(mutate).toHaveBeenCalledExactlyOnceWith('shithead.triggerEmoji', {
+      expect(mutate).toHaveBeenCalledExactlyOnceWith('lobby.triggerEmoji', {
         code: CODE,
         emoji: '🪄',
       });

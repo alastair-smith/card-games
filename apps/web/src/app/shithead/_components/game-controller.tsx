@@ -47,7 +47,7 @@ export default function ShitheadGameController({
     trpc.shithead.pickUpPile.mutationOptions({ onError: showError }),
   );
   const triggerEmojiMutation = useMutation(
-    trpc.shithead.triggerEmoji.mutationOptions(),
+    trpc.lobby.triggerEmoji.mutationOptions(),
   );
 
   if (gameState.gameStage === GameStage.FINISHED) {
