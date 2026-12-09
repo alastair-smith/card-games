@@ -28,7 +28,7 @@ const meta = {
   args: {
     // Seat order, so the screen has to sort by finishing position
     players: [
-      player('1', 'Al', 'red', 3, true),
+      player('1', 'Alice', 'red', 3, true),
       player('2', 'Kevin', 'cyan', 1),
       player('3', 'Paul', 'purple', 4),
       player('4', 'Viola', 'green', 2),
@@ -52,7 +52,7 @@ export const SomeoneElseWins: Story = {
 export const YouWin: Story = {
   args: {
     players: [
-      player('1', 'Al', 'red', 1, true),
+      player('1', 'Alice', 'red', 1, true),
       player('2', 'Kevin', 'cyan', 3),
       player('3', 'Paul', 'purple', 4),
       player('4', 'Viola', 'green', 2),
@@ -63,7 +63,7 @@ export const YouWin: Story = {
 export const TwoPlayers: Story = {
   args: {
     players: [
-      player('1', 'Al', 'red', 2, true),
+      player('1', 'Alice', 'red', 2, true),
       player('2', 'Kevin', 'cyan', 1),
     ],
   },

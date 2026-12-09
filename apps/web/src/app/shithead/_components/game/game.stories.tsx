@@ -28,7 +28,7 @@ const LONGEST_NAME = Array.from({ length: MAX_NAME_LENGTH }, () => 'W').join(
 ) as PlayerName;
 
 const PLAYER_DETAILS = [
-  { name: 'Al', color: 'red' },
+  { name: 'Alice', color: 'red' },
   { name: 'Kevin', color: 'cyan' },
   { name: 'Paul', color: 'purple' },
   { name: 'Viola', color: 'green' },

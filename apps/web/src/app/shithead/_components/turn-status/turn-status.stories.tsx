@@ -21,7 +21,7 @@ const buildPlayers = ({
   isUserSwapConfirmed?: boolean;
   cardCount?: number;
 }) =>
-  (['Al', LONGEST_NAME, 'Paul'] as PlayerName[]).map((name, index) => ({
+  (['Alice', LONGEST_NAME, 'Paul'] as PlayerName[]).map((name, index) => ({
     id: String(index + 1) as UserId,
     name,
     isUser: index === 0,
