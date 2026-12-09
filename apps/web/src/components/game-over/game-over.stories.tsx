@@ -11,7 +11,7 @@ const meta = {
     title: 'Kevin wins!',
     isUserWinner: false,
     loserEmoji: '💩',
-    shareText: '🥇 Kevin\n🥈 Al',
+    shareText: '🥇 Kevin\n🥈 Alice',
     children: <p className='text-center'>The game's leaderboard goes here</p>,
   },
 } satisfies Meta<typeof GameOver>;
