@@ -121,7 +121,6 @@ export default function Game({
         reactions={pageReactions}
         className='flex min-h-0 flex-1 flex-col'
       >
-        {/* Larger screens show the table and hand side by side, with no tabs */}
         <Tabs
           value={activeTab}
           onValueChange={setActiveTab}
@@ -130,14 +129,11 @@ export default function Game({
           className='min-h-0 flex-1 gap-3 lg:grid lg:grid-cols-[3fr_2fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-6'
         >
           <TabsViewport
-            // Leave a gap between tabs
             className='-mx-5 lg:contents'
             trackClassName='lg:contents'
           >
             <TabsContent
               value='table'
-              // Smaller screens reach over the game's gutter, to the page's
-              // own, so two players fit a row
               className='flex flex-col px-3 sm:px-5 lg:h-auto lg:min-h-0 lg:px-0'
             >
               <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto'>
@@ -149,8 +145,6 @@ export default function Game({
                 />
                 <ol
                   aria-label='Players'
-                  // Lines players up by their cards, as a long name's tag
-                  // wraps taller
                   className='m-0 flex list-none flex-wrap items-end justify-evenly gap-x-2 gap-y-4 p-1.5 sm:gap-x-4'
                 >
                   {players.map((player) => (
@@ -193,11 +187,8 @@ export default function Game({
 
             <TabsContent
               value='hand'
-              // Unlike the table, stays inside the game's gutter, so the
-              // boxes' borders aren't cut off at the screen's edge
               className='flex flex-col px-5 lg:h-auto lg:min-h-0 lg:px-0'
             >
-              {/* The padding leaves room for the buttons' focus rings */}
               <div className='-mb-1.5 flex min-h-0 flex-1 flex-col overflow-y-auto pb-1.5'>
                 {hand}
               </div>
