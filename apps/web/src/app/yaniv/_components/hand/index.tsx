@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react';
+import { ToggleVisibilityButton } from '~/components/toggle-visibility-button';
 import { PlayingCard } from '~/components/ui/playing-card';
 import type { YanivPlayingCard } from '~/types/games/yaniv';
 import { cn } from '~/utils/cn';
 import { type PlayerColor, playerColorHighlight } from '~/utils/player-color';
 import { sortYanivHand } from '~/utils/yaniv/sort';
 import { HandSummary } from '../hand-summary';
-import { ToggleVisibilityButton } from '../toggle-visibility-button';
 
 type HandCard = YanivPlayingCard & { selected?: boolean; hidden?: boolean };
 

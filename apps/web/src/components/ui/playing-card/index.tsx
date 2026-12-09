@@ -12,7 +12,7 @@ import {
   SpadeIcon,
   SwordsIcon,
 } from 'lucide-react';
-import { createElement } from 'react';
+import { createElement, useState } from 'react';
 import {
   FlippableBack,
   FlippableFront,
@@ -82,19 +82,26 @@ export function PlayingCard({
   const highlightedClass =
     isHighlighted || isPressed ? 'bg-highlighted-playing-card-background' : '';
 
+  // A card turning face down keeps its face until it has flipped away
+  const [lastFace, setLastFace] = useState({ card, cornerIcon });
+  if (card && (card !== lastFace.card || cornerIcon !== lastFace.cornerIcon))
+    setLastFace({ card, cornerIcon });
+  const face = card ? { card, cornerIcon } : lastFace;
+
   const cardContent = (
     <FlippableRoot showFront={!!card}>
       <FlippableFront>
         <PlayingCardFace
-          card={card}
+          card={face.card}
           design={design}
-          cornerIcon={cornerIcon}
+          cornerIcon={face.cornerIcon}
           className={cn(highlightedClass, border ? BORDER : '', cardClassName)}
         />
       </FlippableFront>
 
       <FlippableBack>
         <PlayingCardBack
+          isHighlighted={isHighlighted === true || isPressed === true}
           className={cn(highlightedClass, border ? BORDER : '', cardClassName)}
         />
       </FlippableBack>
@@ -289,7 +296,14 @@ function RankContent({ rank, suit }: { rank: number; suit: Suit }) {
   );
 }
 
-export function PlayingCardBack({ className }: { className?: string }) {
+export function PlayingCardBack({
+  className,
+  isHighlighted = false,
+}: {
+  className?: string;
+  /** Recolours the pattern too, as the edge alone is too thin to notice */
+  isHighlighted?: boolean;
+}) {
   return (
     <div
       className={cn(
@@ -300,7 +314,9 @@ export function PlayingCardBack({ className }: { className?: string }) {
       <div
         className={cn(
           'w-[calc(100%-0.44em)] h-[calc(100%-0.44em)]',
-          'bg-red-200 bg-[repeating-linear-gradient(45deg,transparent,transparent_0.28em,#ef9a9a_0.28em,#ef9a9a_0.56em)]',
+          isHighlighted
+            ? 'bg-highlighted-playing-card-background bg-[repeating-linear-gradient(45deg,transparent,transparent_0.28em,#e6c35c_0.28em,#e6c35c_0.56em)]'
+            : 'bg-red-200 bg-[repeating-linear-gradient(45deg,transparent,transparent_0.28em,#ef9a9a_0.28em,#ef9a9a_0.56em)]',
         )}
       />
     </div>

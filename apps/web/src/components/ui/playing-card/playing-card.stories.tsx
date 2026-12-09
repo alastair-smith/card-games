@@ -63,6 +63,11 @@ export const FaceDown: Story = { args: { card: null } };
 
 export const Highlighted: Story = { args: { isHighlighted: true } };
 
+/** The pattern turns yellow too, as the edge alone is too thin to notice. */
+export const FaceDownHighlighted: Story = {
+  args: { card: null, isHighlighted: true },
+};
+
 /** Chosen with a click, such as a card picked to play. */
 export const Pressed: Story = { args: { isPressed: true, onClick: fn() } };
 
