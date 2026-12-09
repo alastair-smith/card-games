@@ -22,7 +22,7 @@ const meta = {
     deckSize: 30,
     discardSize: 4,
     visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.EIGHT }],
-    tableMove: null,
+    drawLocation: null,
   },
 } satisfies Meta<typeof PlayArea>;
 
@@ -71,7 +71,7 @@ export const PickingUp: Story = {
   args: {
     discardSize: 7,
     visibleDiscardCards: longestVisiblePile,
-    tableMove: 'pickUp',
+    drawLocation: 'discardPile',
     onDiscardPileClick: fn(async () => {}),
   },
   play: async ({ args, canvasElement }) => {
@@ -86,7 +86,7 @@ export const PickingUp: Story = {
 
 /** After playing, clicking the deck draws back up to 3 cards. */
 export const Drawing: Story = {
-  args: { tableMove: 'draw', onDeckClick: fn(async () => {}) },
+  args: { drawLocation: 'deck', onDeckClick: fn(async () => {}) },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {

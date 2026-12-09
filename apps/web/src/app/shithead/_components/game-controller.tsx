@@ -12,7 +12,7 @@ import {
   type HandPlay,
   TurnStep,
 } from '~/types/games/shithead';
-import { getTableMove } from '~/utils/shithead/table-move';
+import { identifyDrawLocation } from '~/utils/shithead/draw-location';
 import Game from './game';
 import GameOver from './game-over';
 import { Hand } from './hand';
@@ -68,7 +68,7 @@ export default function ShitheadGameController({
   const user = players.find((player) => player.isUser);
   if (!user) return null;
 
-  const tableMove = getTableMove({
+  const drawLocation = identifyDrawLocation({
     isPlayersTurn: user.isPlayersTurn,
     turnStep,
     hand: gameState.hand,
@@ -98,7 +98,7 @@ export default function ShitheadGameController({
       deckSize={gameState.deckSize}
       discardSize={gameState.discardSize}
       visibleDiscardCards={gameState.visibleDiscardCards}
-      tableMove={tableMove}
+      drawLocation={drawLocation}
       hand={
         <Hand
           color={user.color}
@@ -106,9 +106,9 @@ export default function ShitheadGameController({
           cards={gameState.hand}
           tableCards={user.tableCards}
           isSwapConfirmed={user.isSwapConfirmed}
-          // A move on the deck or pile leaves nothing to play from the hand
+          // Taking from the deck or pile leaves nothing to play from the hand
           isPlayersTurn={
-            user.isPlayersTurn && turnStep === TurnStep.PLAY && !tableMove
+            user.isPlayersTurn && turnStep === TurnStep.PLAY && !drawLocation
           }
           onConfirmSwap={handleConfirmSwap}
           onPlayCards={handlePlayCards}

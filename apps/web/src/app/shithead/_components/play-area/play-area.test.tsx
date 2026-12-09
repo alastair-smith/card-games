@@ -13,7 +13,7 @@ const renderPlayArea = (props: Partial<ComponentProps<typeof PlayArea>> = {}) =>
       deckSize={12}
       discardSize={0}
       visibleDiscardCards={[]}
-      tableMove={null}
+      drawLocation={null}
       {...props}
     />,
   );
@@ -21,7 +21,7 @@ const renderPlayArea = (props: Partial<ComponentProps<typeof PlayArea>> = {}) =>
 const pileToPickUp: Partial<ComponentProps<typeof PlayArea>> = {
   discardSize: 4,
   visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.FIVE }],
-  tableMove: 'pickUp',
+  drawLocation: 'discardPile',
 };
 
 const pickUpButton = () =>
@@ -80,7 +80,7 @@ describe('PlayArea', () => {
       renderPlayArea({
         discardSize: 4,
         visibleDiscardCards: [{ suit: Suit.HEARTS, rank: Rank.FIVE }],
-        tableMove: 'pickUp',
+        drawLocation: 'discardPile',
         onDiscardPileClick: handleDiscardPileClick,
       });
 
@@ -118,7 +118,7 @@ describe('PlayArea', () => {
     });
 
     test('has nothing to pick up from an empty pile', () => {
-      renderPlayArea({ tableMove: 'pickUp', onDiscardPileClick: noop });
+      renderPlayArea({ drawLocation: 'discardPile', onDiscardPileClick: noop });
       expect(screen.queryByRole('button')).not.toBeInTheDocument();
     });
 
@@ -135,7 +135,7 @@ describe('PlayArea', () => {
   describe('drawing', () => {
     test('draws from the deck when it is clicked', () => {
       const handleDeckClick = vi.fn().mockResolvedValue(undefined);
-      renderPlayArea({ tableMove: 'draw', onDeckClick: handleDeckClick });
+      renderPlayArea({ drawLocation: 'deck', onDeckClick: handleDeckClick });
 
       fireEvent.click(drawButton());
 
@@ -144,7 +144,7 @@ describe('PlayArea', () => {
 
     test('waits for the deck to change before it can be drawn from again', () => {
       const { rerender } = renderPlayArea({
-        tableMove: 'draw',
+        drawLocation: 'deck',
         onDeckClick: vi.fn().mockResolvedValue(undefined),
       });
 
@@ -159,7 +159,7 @@ describe('PlayArea', () => {
           deckSize={11}
           discardSize={0}
           visibleDiscardCards={[]}
-          tableMove='draw'
+          drawLocation='deck'
           onDeckClick={noop}
         />,
       );
@@ -170,7 +170,7 @@ describe('PlayArea', () => {
 
     test('can be drawn from again when the server refuses', async () => {
       renderPlayArea({
-        tableMove: 'draw',
+        drawLocation: 'deck',
         onDeckClick: vi.fn().mockRejectedValue(new Error('Refused')),
       });
 

@@ -53,13 +53,13 @@ export const YourTurnFaceUpCards: Story = {
 export const YourTurnDrawing: Story = {
   args: {
     turnStep: TurnStep.DRAW,
-    tableMove: 'draw',
+    drawLocation: 'deck',
     players: buildPlayers({ turnIndex: 0, cardCount: 2 }),
   },
 };
 
 export const YourTurnPickingUp: Story = {
-  args: { turnStep: TurnStep.PLAY, tableMove: 'pickUp' },
+  args: { turnStep: TurnStep.PLAY, drawLocation: 'discardPile' },
 };
 
 export const OtherPlayersTurn: Story = {
@@ -117,13 +117,13 @@ const ALL_STATUSES = [
   {
     gameStage: GameStage.IN_PROGRESS,
     turnStep: TurnStep.DRAW,
-    tableMove: 'draw',
+    drawLocation: 'deck',
     players: buildPlayers({ turnIndex: 0, cardCount: 2 }),
   },
   {
     gameStage: GameStage.IN_PROGRESS,
     turnStep: TurnStep.PLAY,
-    tableMove: 'pickUp',
+    drawLocation: 'discardPile',
     players: buildPlayers({ turnIndex: 0 }),
   },
   { gameStage: GameStage.IN_PROGRESS, players: buildPlayers({ turnIndex: 1 }) },

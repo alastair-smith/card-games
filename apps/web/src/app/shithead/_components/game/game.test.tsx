@@ -38,7 +38,7 @@ const baseProps: ComponentProps<typeof Game> = {
   deckSize: 20,
   discardSize: 0,
   visibleDiscardCards: [],
-  tableMove: null,
+  drawLocation: null,
   hand: <div>Your cards</div>,
   onEmojiClick: noop,
   onDeckClick: async () => {},
@@ -181,13 +181,13 @@ describe('Game', () => {
     });
   });
 
-  describe('a move on the table', () => {
+  describe('drawing from the deck', () => {
     test('marks the Table tab, not the Hand tab, when you have to draw', () => {
       render(
         <Game
           {...baseProps}
           turnStep={TurnStep.DRAW}
-          tableMove='draw'
+          drawLocation='deck'
           players={buildPlayers({ turnIndex: 0 })}
         />,
       );
@@ -206,7 +206,7 @@ describe('Game', () => {
         <Game
           {...baseProps}
           turnStep={TurnStep.DRAW}
-          tableMove='draw'
+          drawLocation='deck'
           players={buildPlayers({ turnIndex: 0 })}
         />,
       );
@@ -220,7 +220,7 @@ describe('Game', () => {
         <Game
           {...baseProps}
           turnStep={TurnStep.DRAW}
-          tableMove='draw'
+          drawLocation='deck'
           players={buildPlayers({ turnIndex: 0 })}
           onDeckClick={handleDeckClick}
         />,
@@ -244,7 +244,7 @@ describe('Game', () => {
         <Game
           {...baseProps}
           {...pileWithCards}
-          tableMove='pickUp'
+          drawLocation='discardPile'
           players={buildPlayers({ turnIndex: 0 })}
           onDiscardPileClick={handleDiscardPileClick}
         />,

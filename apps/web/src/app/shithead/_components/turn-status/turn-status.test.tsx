@@ -98,7 +98,7 @@ describe('TurnStatus', () => {
         <TurnStatus
           gameStage={GameStage.IN_PROGRESS}
           turnStep={TurnStep.DRAW}
-          tableMove='draw'
+          drawLocation='deck'
           players={buildPlayers({ turnIndex: 0, cardCount: 2 })}
         />,
       );
@@ -112,7 +112,7 @@ describe('TurnStatus', () => {
         <TurnStatus
           gameStage={GameStage.IN_PROGRESS}
           turnStep={TurnStep.PLAY}
-          tableMove='pickUp'
+          drawLocation='discardPile'
           players={buildPlayers({ turnIndex: 0 })}
         />,
       );
