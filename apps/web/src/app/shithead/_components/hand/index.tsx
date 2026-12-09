@@ -1,13 +1,14 @@
+import { useState } from 'react';
 import type { StandardPlayingCard } from '~/types/cards';
 import {
-  type CardSwap,
+  type CardArrangement,
   GameStage,
   type HandPlay,
   type TableCardSlot,
 } from '~/types/games/shithead';
 import type { PlayerColor } from '~/utils/player-color';
 import { getPlaySource } from '~/utils/shithead/play-source';
-import { HandLayout } from './hand-layout';
+import { HandBox, HandLayout } from './hand-layout';
 import { PlayFromHand } from './play-from-hand';
 import { PlayFromTable } from './play-from-table';
 import { SwapCards } from './swap-cards';
@@ -20,8 +21,8 @@ type HandProps = {
   tableCards: TableCardSlot[];
   isSwapConfirmed: boolean;
   isPlayersTurn: boolean;
-  onSwapCards: (swap: CardSwap) => void;
-  onConfirmSwap: () => void;
+  /** Settles once the server has the cards, or rejects if it refuses them */
+  onConfirmSwap: (arrangement: CardArrangement) => Promise<unknown>;
   onPlayCards: (play: HandPlay) => void;
 };
 
@@ -38,10 +39,12 @@ export function Hand({
   tableCards,
   isSwapConfirmed,
   isPlayersTurn,
-  onSwapCards,
   onConfirmSwap,
   onPlayCards,
 }: HandProps) {
+  const [isHandHidden, setIsHandHidden] = useState(false);
+  const handleVisibilityToggle = () => setIsHandHidden((isHidden) => !isHidden);
+
   if (gameStage === GameStage.SWAPPING) {
     return (
       <SwapCards
@@ -50,8 +53,9 @@ export function Hand({
         cards={cards}
         tableCards={tableCards}
         isSwapConfirmed={isSwapConfirmed}
-        onSwapCards={onSwapCards}
+        isHandHidden={isHandHidden}
         onConfirmSwap={onConfirmSwap}
+        onVisibilityToggle={handleVisibilityToggle}
       />
     );
   }
@@ -65,9 +69,11 @@ export function Hand({
         color={color}
         cards={cards}
         isPlayersTurn={isPlayersTurn}
+        isHandHidden={isHandHidden}
         onPlayCards={(playedCards) =>
           onPlayCards({ source: 'hand', cards: playedCards })
         }
+        onVisibilityToggle={handleVisibilityToggle}
       />
     );
   }
@@ -91,13 +97,10 @@ export function Hand({
   }
 
   return (
-    <HandLayout
-      className={className}
-      color={color}
-      title='Your cards'
-      isUserActing={false}
-    >
-      <p className='m-auto text-center'>You've played all your cards</p>
+    <HandLayout className={className} color={color}>
+      <HandBox className='flex-1' title='Your cards' isUserActing={false}>
+        <p className='m-auto text-center'>You've played all your cards</p>
+      </HandBox>
     </HandLayout>
   );
 }

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
 import { buildTableCards } from '~/test-utils/shithead';
 import type { PlayerName, UserId } from '~/types/entities';
-import { GameStage } from '~/types/games/shithead';
+import { GameStage, TurnStep } from '~/types/games/shithead';
 import { TurnAnnouncement, TurnStatus } from '.';
 
 const faceDownOnly = buildTableCards().map((slot) => ({
@@ -92,6 +92,34 @@ describe('TurnStatus', () => {
         expect(screen.getByText(`Your turn: ${text}`)).toBeInTheDocument();
       },
     );
+
+    test('asks you to draw once you have played', () => {
+      render(
+        <TurnStatus
+          gameStage={GameStage.IN_PROGRESS}
+          turnStep={TurnStep.DRAW}
+          drawLocation='deck'
+          players={buildPlayers({ turnIndex: 0, cardCount: 2 })}
+        />,
+      );
+      expect(
+        screen.getByText('Your turn: draw from the deck'),
+      ).toBeInTheDocument();
+    });
+
+    test('asks you to pick up the pile when you cannot play', () => {
+      render(
+        <TurnStatus
+          gameStage={GameStage.IN_PROGRESS}
+          turnStep={TurnStep.PLAY}
+          drawLocation='discardPile'
+          players={buildPlayers({ turnIndex: 0 })}
+        />,
+      );
+      expect(
+        screen.getByText("You can't play: pick up the discard pile"),
+      ).toBeInTheDocument();
+    });
   });
 
   describe('another player’s turn', () => {
@@ -116,6 +144,19 @@ describe('TurnStatus', () => {
         expect(screen.getByText(`Bob is ${text}`)).toBeInTheDocument();
       },
     );
+
+    test('says when they are drawing from the deck', () => {
+      render(
+        <TurnStatus
+          gameStage={GameStage.IN_PROGRESS}
+          turnStep={TurnStep.DRAW}
+          players={buildPlayers({ turnIndex: 1, cardCount: 2 })}
+        />,
+      );
+      expect(
+        screen.getByText('Bob is drawing from the deck'),
+      ).toBeInTheDocument();
+    });
   });
 });
 

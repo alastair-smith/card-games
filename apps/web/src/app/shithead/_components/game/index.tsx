@@ -13,8 +13,13 @@ import {
 import type { ClientPlayer } from '~/server/state/game/shithead/lib/to-client-game-state';
 import type { StandardPlayingCard } from '~/types/cards';
 import type { EmojiReactionId } from '~/types/entities';
-import { GameType, type ReactionEmoji } from '~/types/game';
-import { GameStage, reactionEmojis } from '~/types/games/shithead';
+import { GameType, type ReactionEmoji, type SystemEmoji } from '~/types/game';
+import {
+  GameStage,
+  reactionEmojis,
+  type TurnStep,
+} from '~/types/games/shithead';
+import type { DrawLocation } from '~/utils/shithead/draw-location';
 import { HowToDialog } from '../how-to';
 import { PlayArea } from '../play-area';
 import { PlayerArea } from '../player-area';
@@ -30,51 +35,74 @@ const GAME_TABS = [
 
 type GameProps = {
   gameStage: GameStage.SWAPPING | GameStage.IN_PROGRESS;
+  turnStep: TurnStep | null;
   players: (ClientPlayer & {
     isPlayersTurn: boolean;
-    emojiReaction?: { emoji: ReactionEmoji; id: EmojiReactionId } | undefined;
+    emojiReaction?:
+      | { emoji: ReactionEmoji | SystemEmoji; id: EmojiReactionId }
+      | undefined;
   })[];
   deckSize: number;
   discardSize: number;
   /** Top-first */
   visibleDiscardCards: StandardPlayingCard[];
+  drawLocation: DrawLocation | null;
   hand: ReactNode;
   onEmojiClick: (emoji: ReactionEmoji) => void;
-  onDiscardPileClick: () => void;
+  onDeckClick: () => Promise<unknown>;
+  /** Settles once the server has picked up the pile, or rejects if it refuses */
+  onDiscardPileClick: () => Promise<unknown>;
 };
 
 /** The table with every player's cards, beside the player's own hand. */
 export default function Game({
   gameStage,
+  turnStep,
   players,
   deckSize,
   discardSize,
   visibleDiscardCards,
+  drawLocation,
   hand,
   onEmojiClick,
+  onDeckClick,
   onDiscardPileClick,
 }: GameProps) {
   const playerReactions = usePageReactions(players);
   const deckEmptyReaction = useDeckEmptyReaction(deckSize);
   const pageReactions = useMemo(
-    () =>
-      deckEmptyReaction
-        ? [...playerReactions, deckEmptyReaction]
-        : playerReactions,
+    () => [
+      ...playerReactions,
+      ...(deckEmptyReaction ? [deckEmptyReaction] : []),
+    ],
     [playerReactions, deckEmptyReaction],
   );
 
+  const userPlayer = players.find((player) => player.isUser);
+
+  const isUserActingInHand =
+    gameStage === GameStage.SWAPPING
+      ? userPlayer?.isSwapConfirmed === false
+      : userPlayer?.isPlayersTurn === true && drawLocation === null;
+  const userMoveTab: GameTab | null = isUserActingInHand
+    ? 'hand'
+    : drawLocation
+      ? 'table'
+      : null;
+
   const [activeTab, setActiveTab] = useState<string>('table');
 
-  const userPlayer = players.find((player) => player.isUser);
+  // Players pick their own tab, except that taking from the deck or pile, their turn
+  // passing, or confirming their swaps moves them to the table
+  const [previousUserMoveTab, setPreviousUserMoveTab] = useState(userMoveTab);
+  if (userMoveTab !== previousUserMoveTab) {
+    setPreviousUserMoveTab(userMoveTab);
+    if (userMoveTab !== 'hand') setActiveTab('table');
+  }
+
   if (!userPlayer) {
     throw new Error('Current user not found in players');
   }
-
-  const isUserActing =
-    gameStage === GameStage.SWAPPING
-      ? !userPlayer.isSwapConfirmed
-      : userPlayer.isPlayersTurn;
 
   return (
     <GameLayout
@@ -82,13 +110,17 @@ export default function Game({
       actions={<HowToDialog />}
       className='not-prose w-full overflow-hidden px-2 pb-2'
     >
-      <TurnAnnouncement gameStage={gameStage} players={players} />
+      <TurnAnnouncement
+        gameStage={gameStage}
+        turnStep={turnStep}
+        drawLocation={drawLocation}
+        players={players}
+      />
 
       <PageEmojiRain
         reactions={pageReactions}
         className='flex min-h-0 flex-1 flex-col'
       >
-        {/* Larger screens show the table and hand side by side, with no tabs */}
         <Tabs
           value={activeTab}
           onValueChange={setActiveTab}
@@ -97,22 +129,22 @@ export default function Game({
           className='min-h-0 flex-1 gap-3 lg:grid lg:grid-cols-[3fr_2fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-6'
         >
           <TabsViewport
-            // Leave a gap between tabs
             className='-mx-5 lg:contents'
             trackClassName='lg:contents'
           >
             <TabsContent
               value='table'
-              // Smaller screens reach over the game's gutter, to the page's
-              // own, so two players fit a row
               className='flex flex-col px-3 sm:px-5 lg:h-auto lg:min-h-0 lg:px-0'
             >
               <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto'>
-                <TurnStatus gameStage={gameStage} players={players} />
+                <TurnStatus
+                  gameStage={gameStage}
+                  turnStep={turnStep}
+                  drawLocation={drawLocation}
+                  players={players}
+                />
                 <ol
                   aria-label='Players'
-                  // Lines players up by their cards, as a long name's tag
-                  // wraps taller
                   className='m-0 flex list-none flex-wrap items-end justify-evenly gap-x-2 gap-y-4 p-1.5 sm:gap-x-4'
                 >
                   {players.map((player) => (
@@ -136,15 +168,13 @@ export default function Game({
                 <div className='grid flex-1 place-items-center'>
                   <PlayArea
                     className='sm:text-lg'
+                    color={userPlayer.color}
                     deckSize={deckSize}
                     discardSize={discardSize}
                     visibleDiscardCards={visibleDiscardCards}
-                    onDiscardPileClick={
-                      gameStage === GameStage.IN_PROGRESS &&
-                      userPlayer.isPlayersTurn
-                        ? onDiscardPileClick
-                        : undefined
-                    }
+                    drawLocation={drawLocation}
+                    onDeckClick={onDeckClick}
+                    onDiscardPileClick={onDiscardPileClick}
                   />
                 </div>
               </div>
@@ -157,9 +187,9 @@ export default function Game({
 
             <TabsContent
               value='hand'
-              className='flex flex-col px-3 sm:px-5 lg:h-auto lg:min-h-0 lg:px-0'
+              className='flex flex-col px-5 lg:h-auto lg:min-h-0 lg:px-0'
             >
-              <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+              <div className='-mb-1.5 flex min-h-0 flex-1 flex-col overflow-y-auto pb-1.5'>
                 {hand}
               </div>
             </TabsContent>
@@ -172,7 +202,7 @@ export default function Game({
                 value={tab.value}
                 // Marks where your next move is when you're on another tab
                 actionColor={
-                  isUserActing && tab.value === 'hand' && activeTab !== 'hand'
+                  tab.value === userMoveTab && activeTab !== tab.value
                     ? userPlayer.color
                     : undefined
                 }

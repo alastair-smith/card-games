@@ -5,17 +5,21 @@ import { skipToken } from '@tanstack/react-query';
 import { useSubscription } from '@trpc/tanstack-react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import ShitheadGameController from '~/app/shithead/_components/game-controller';
 import Lobby from '~/app/shithead/_components/lobby';
 import { toast } from '~/components/ui/toast';
+import type { ClientGameState } from '~/server/state/game/shithead/lib/to-client-game-state';
 import { setGameAttributes } from '~/telemetry/attributes';
 import { recordClientError } from '~/telemetry/errors';
 import { useTRPC } from '~/trpc/react';
-import type { UserId } from '~/types/entities';
+import type { EmojiReactionId, UserId } from '~/types/entities';
 import {
   type GameCode,
   GameStatus,
   GameUpdate,
   type Player,
+  type ReactionEmoji,
+  type SystemEmoji,
 } from '~/types/game';
 import Loading from './loading';
 
@@ -37,6 +41,10 @@ export default function ShitheadClient({
 
   const [status, setStatus] = useState<GameStatus>(GameStatus.LOADING);
   const [players, setPlayers] = useState<Player[] | null>(null);
+  const [gameState, setGameState] = useState<ClientGameState | null>(null);
+  const [reactions, setReactions] = useState<
+    Record<UserId, { emoji: ReactionEmoji | SystemEmoji; id: EmojiReactionId }>
+  >({});
 
   const leaveWithMessage = (showMessage: () => void) => {
     setStatus(GameStatus.FINISHED);
@@ -85,6 +93,25 @@ export default function ShitheadClient({
                     setPlayers(update.players);
                     return;
 
+                  case GameUpdate.GAME_STATE_UPDATE:
+                    setStatus(GameStatus.IN_PROGRESS);
+                    setGameState(update.state);
+                    return;
+
+                  case GameUpdate.FINISHED:
+                    setGameState(update.state);
+                    setStatus(GameStatus.FINISHED);
+                    return;
+
+                  case GameUpdate.EMOJI_REACTION: {
+                    const { targetPlayerId, ...reaction } = update.payload;
+                    setReactions((previousReactions) => ({
+                      ...previousReactions,
+                      [targetPlayerId]: reaction,
+                    }));
+                    return;
+                  }
+
                   default: {
                     const exhaustiveCheck: never = update;
                     console.error(
@@ -114,9 +141,19 @@ export default function ShitheadClient({
     ),
   );
 
-  if (status !== GameStatus.LOBBY || players === null) {
+  if (status === GameStatus.LOBBY && players !== null) {
+    return <Lobby code={code} players={players} />;
+  }
+
+  if (status === GameStatus.LOADING || gameState === null) {
     return <Loading />;
   }
 
-  return <Lobby code={code} players={players} />;
+  return (
+    <ShitheadGameController
+      code={code}
+      gameState={gameState}
+      reactions={reactions}
+    />
+  );
 }

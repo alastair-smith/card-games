@@ -1,17 +1,20 @@
 import { CircleCheckIcon } from 'lucide-react';
+import { ToggleVisibilityButton } from '~/components/toggle-visibility-button';
 import { Button } from '~/components/ui/button';
 import { useCardSelection } from '~/hooks/use-card-selection';
 import type { StandardPlayingCard } from '~/types/cards';
 import type { PlayerColor } from '~/utils/player-color';
 import { HandCards } from './hand-cards';
-import { HandLayout } from './hand-layout';
+import { HandBox, HandLayout } from './hand-layout';
 
 type PlayFromHandProps = {
   className?: string | undefined;
   color: PlayerColor;
   cards: StandardPlayingCard[];
   isPlayersTurn: boolean;
+  isHandHidden: boolean;
   onPlayCards: (cards: StandardPlayingCard[]) => void;
+  onVisibilityToggle: () => void;
 };
 
 /** Plays one or more cards of a rank. */
@@ -20,7 +23,9 @@ export function PlayFromHand({
   color,
   cards,
   isPlayersTurn,
+  isHandHidden,
   onPlayCards,
+  onVisibilityToggle,
 }: PlayFromHandProps) {
   const { selectedCards, toggleCard, clearSelectedCards } =
     useCardSelection(cards);
@@ -37,8 +42,6 @@ export function PlayFromHand({
     <HandLayout
       className={className}
       color={color}
-      title='Your hand'
-      isUserActing={isPlayersTurn}
       actions={
         isPlayersTurn && (
           <Button
@@ -51,11 +54,25 @@ export function PlayFromHand({
         )
       }
     >
-      <HandCards
-        cards={cards}
-        selectedCards={selectedCards}
-        onCardClick={isPlayersTurn ? handleCardClick : undefined}
-      />
+      <HandBox
+        className='flex-1'
+        title='Your hand'
+        isUserActing={isPlayersTurn}
+        headerAction={
+          <ToggleVisibilityButton
+            className='hidden lg:flex'
+            isHandHidden={isHandHidden}
+            onClick={onVisibilityToggle}
+          />
+        }
+      >
+        <HandCards
+          cards={cards}
+          selectedCards={selectedCards}
+          isHidden={isHandHidden}
+          onCardClick={isPlayersTurn ? handleCardClick : undefined}
+        />
+      </HandBox>
     </HandLayout>
   );
 }

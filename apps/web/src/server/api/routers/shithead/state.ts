@@ -7,19 +7,43 @@ import {
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import { protectedProcedure } from '~/server/api/trpc';
+import { shitheadDeck } from '~/server/data/deck';
+import { shitheadDiscard } from '~/server/data/discard';
 import { shitheadLobbySchema } from '~/server/data/lobby';
 import { getShitheadState } from '~/server/data/shithead';
 import emitter from '~/server/events/emitter';
+import { getEmojiChannel } from '~/server/events/emoji';
 import { getLobbyChannel } from '~/server/events/lobby';
+import {
+  getShitheadChannel,
+  shitheadStateMessageSchema,
+} from '~/server/events/shithead';
 import { joinGame } from '~/server/state/game/shithead/join-game';
+import {
+  type ClientGameState,
+  toClientGameState,
+} from '~/server/state/game/shithead/lib/to-client-game-state';
 import { setGameAttributes } from '~/telemetry/attributes';
-import { GameUpdate, gameCodeSchema, type Player } from '~/types/game';
+import type { EmojiReactionId, UserId } from '~/types/entities';
+import {
+  GameUpdate,
+  gameCodeSchema,
+  type Player,
+  type ReactionEmoji,
+  type SystemEmoji,
+} from '~/types/game';
 import { GameStage } from '~/types/games/shithead';
 import { logger } from '~/utils/logger';
 
 const TICK_RATE_MS = 100;
 
 const tracer = trace.getTracer('card-games-subscriptions');
+
+type EmojiReactionPayload = {
+  emoji: ReactionEmoji | SystemEmoji;
+  targetPlayerId: UserId;
+  id: EmojiReactionId;
+};
 
 type StateSubscriptionData =
   | {
@@ -32,6 +56,14 @@ type StateSubscriptionData =
   | {
       update: GameUpdate.LOBBY_UPDATE;
       players: Player[];
+    }
+  | {
+      update: GameUpdate.GAME_STATE_UPDATE | GameUpdate.FINISHED;
+      state: ClientGameState;
+    }
+  | {
+      update: GameUpdate.EMOJI_REACTION;
+      payload: EmojiReactionPayload;
     };
 
 type StateSubscription = StateSubscriptionData & {
@@ -42,6 +74,16 @@ type QueuedMessage = {
   data: StateSubscriptionData;
   emitContext: SpanContext | undefined;
 };
+
+const toGameStateUpdate = (
+  state: ClientGameState,
+): Extract<StateSubscriptionData, { state: ClientGameState }> => ({
+  update:
+    state.gameStage === GameStage.FINISHED
+      ? GameUpdate.FINISHED
+      : GameUpdate.GAME_STATE_UPDATE,
+  state,
+});
 
 export const shitheadStateSubscription = protectedProcedure
   .input(
@@ -87,9 +129,46 @@ export const shitheadStateSubscription = protectedProcedure
       });
     }
 
+    function gameHandler(message: unknown) {
+      const emitContext = trace.getSpanContext(otelContext.active());
+      const messageData = shitheadStateMessageSchema.safeParse(message);
+
+      if (!messageData.success) {
+        logger.error(
+          new Error('Invalid message format for Shithead game', {
+            cause: messageData.error,
+          }),
+        );
+        return;
+      }
+
+      const { state, discardCards, deckSize } = messageData.data;
+      if (state.gameStage === GameStage.LOBBY) return;
+      if (!state.players.some((player) => player.id === userId)) return;
+
+      messageQueue.push({
+        data: toGameStateUpdate(
+          toClientGameState(state, userId, { discardCards, deckSize }),
+        ),
+        emitContext,
+      });
+    }
+
+    function emojiHandler(payload: EmojiReactionPayload) {
+      const emitContext = trace.getSpanContext(otelContext.active());
+      messageQueue.push({
+        data: { update: GameUpdate.EMOJI_REACTION, payload },
+        emitContext,
+      });
+    }
+
     const lobbyChannel = getLobbyChannel(code);
+    const gameChannel = getShitheadChannel(code);
+    const emojiChannel = getEmojiChannel(code);
 
     emitter.on(lobbyChannel, lobbyHandler);
+    emitter.on(gameChannel, gameHandler);
+    emitter.on(emojiChannel, emojiHandler);
 
     try {
       const rawState = await getShitheadState({ code });
@@ -99,17 +178,34 @@ export const shitheadStateSubscription = protectedProcedure
         return;
       }
 
-      if (rawState.gameStage !== GameStage.LOBBY) {
-        throw new Error(`Unexpected initial game stage: ${rawState.gameStage}`);
-      }
+      if (rawState.gameStage === GameStage.LOBBY) {
+        const lobbyData = await joinGame({ code, userId });
+        hasJoinedLobby = true;
 
-      const lobbyData = await joinGame({ code, userId });
-      hasJoinedLobby = true;
+        yield lobbyData;
 
-      yield lobbyData;
+        if (lobbyData.update !== GameUpdate.LOBBY_UPDATE) {
+          return;
+        }
+      } else {
+        if (!rawState.players.some((player) => player.id === userId)) {
+          yield { update: GameUpdate.GAME_NOT_FOUND };
+          return;
+        }
 
-      if (lobbyData.update !== GameUpdate.LOBBY_UPDATE) {
-        return;
+        const [discardCards, deckSize] = await Promise.all([
+          shitheadDiscard.getDiscardCards(code),
+          shitheadDeck.getDeckSize(code),
+        ]);
+        const initialUpdate = toGameStateUpdate(
+          toClientGameState(rawState, userId, { discardCards, deckSize }),
+        );
+
+        yield initialUpdate;
+
+        if (initialUpdate.update === GameUpdate.FINISHED) {
+          return;
+        }
       }
 
       while (!signal?.aborted) {
@@ -143,6 +239,10 @@ export const shitheadStateSubscription = protectedProcedure
         } finally {
           deliverSpan.end();
         }
+
+        if (data.update === GameUpdate.FINISHED) {
+          return;
+        }
       }
     } catch (error) {
       const subscriptionError = new TRPCError({
@@ -154,5 +254,7 @@ export const shitheadStateSubscription = protectedProcedure
       throw subscriptionError;
     } finally {
       emitter.off(lobbyChannel, lobbyHandler);
+      emitter.off(gameChannel, gameHandler);
+      emitter.off(emojiChannel, emojiHandler);
     }
   });
