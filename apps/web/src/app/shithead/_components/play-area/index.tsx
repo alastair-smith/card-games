@@ -132,7 +132,7 @@ export function PlayArea({
           isDeckEmpty
             ? 'Deck, empty'
             : isDeckDrawable
-              ? `Draw from the deck, ${deckSize} cards`
+              ? `Draw from the deck, ${deckSize} cards left`
               : `Deck, ${deckSize} cards`
         }
         onClick={isDeckDrawable ? handleDeckClick : undefined}

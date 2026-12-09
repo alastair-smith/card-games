@@ -28,7 +28,7 @@ const pickUpButton = () =>
   screen.getByRole('button', { name: /^Pick up the discard pile/ });
 
 const drawButton = () =>
-  screen.getByRole('button', { name: 'Draw from the deck, 12 cards' });
+  screen.getByRole('button', { name: 'Draw from the deck, 12 cards left' });
 
 describe('PlayArea', () => {
   test('says how many cards are left in the deck', () => {
@@ -164,7 +164,9 @@ describe('PlayArea', () => {
         />,
       );
       expect(
-        screen.getByRole('button', { name: 'Draw from the deck, 11 cards' }),
+        screen.getByRole('button', {
+          name: 'Draw from the deck, 11 cards left',
+        }),
       ).toBeInTheDocument();
     });
 
@@ -178,7 +180,7 @@ describe('PlayArea', () => {
 
       expect(
         await screen.findByRole('button', {
-          name: 'Draw from the deck, 12 cards',
+          name: 'Draw from the deck, 12 cards left',
         }),
       ).toBeInTheDocument();
     });
