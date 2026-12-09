@@ -5,7 +5,6 @@ import { pickUpPileMutation } from './pick-up-pile';
 import { playCardsMutation } from './play-cards';
 import { startGameMutation } from './start-game';
 import { shitheadStateSubscription } from './state';
-import { triggerEmojiMutation } from './trigger-emoji';
 
 export const shitheadRouter = createTRPCRouter({
   state: shitheadStateSubscription,
@@ -14,5 +13,4 @@ export const shitheadRouter = createTRPCRouter({
   playCards: playCardsMutation,
   drawCards: drawCardsMutation,
   pickUpPile: pickUpPileMutation,
-  triggerEmoji: triggerEmojiMutation,
 });
