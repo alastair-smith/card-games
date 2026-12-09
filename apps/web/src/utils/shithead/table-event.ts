@@ -13,7 +13,7 @@ const describeBurnedCards = ({ rank, cardCount }: Burn) => {
 };
 
 /**
- * Such as "Al burns the discard pile with a 10", or "You turned over the
+ * Such as "Alice burns the discard pile with a 10", or "You turned over the
  * Four of Clubs and picked up the discard pile".
  */
 export function describeTableEvent(
