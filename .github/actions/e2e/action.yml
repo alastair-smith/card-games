@@ -1,6 +1,9 @@
 name: 'E2E Tests'
-description: 'Run the Playwright E2E tests for one project against the cached build'
+description: "Run one game's Playwright E2E test for one project against the cached build"
 inputs:
+  game:
+    description: 'Game whose simulation to run, e.g. yaniv'
+    required: true
   project:
     description: 'Playwright project to run, e.g. chromium-desktop'
     required: true
@@ -22,12 +25,12 @@ runs:
       run: pnpm --filter @repo/web exec playwright install --with-deps ${{ inputs.browser }}
     - name: Run E2E tests
       shell: bash
-      run: pnpm --filter @repo/web test:e2e --project=${{ inputs.project }}
+      run: pnpm --filter @repo/web test:e2e --project=${{ inputs.project }} e2e/${{ inputs.game }}-simulation.spec.ts
     - name: Upload Playwright trace
       if: ${{ !cancelled() }}
       uses: actions/upload-artifact@v7
       with:
-        name: playwright-traces-${{ inputs.project }}
+        name: playwright-traces-${{ inputs.game }}-${{ inputs.project }}
         path: apps/web/test-results
         if-no-files-found: ignore
         retention-days: 1

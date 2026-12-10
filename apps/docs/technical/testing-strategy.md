@@ -4,13 +4,13 @@ Every pull request runs static checks, and one that changes the app also runs fo
 
 ## Overview
 
-| Check             | Tooling                                                                                                                      | What it checks                                         | CI job               |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------- |
-| Static checks     | [Biome](https://biomejs.dev), [TypeScript](https://www.npmjs.com/package/typescript)                                         | Lint, formatting and types across the repo             | Lint                 |
-| Unit tests        | [Vitest](https://www.npmjs.com/package/vitest), [jsdom](https://www.npmjs.com/package/jsdom)                                 | Functions and components on their own                  | Test                 |
-| Story tests       | [Storybook](https://www.npmjs.com/package/@storybook/addon-vitest), [Vitest browser mode](https://vitest.dev/guide/browser/) | Each story renders and its `play` function passes      | Story Tests          |
-| Integration tests | [Vitest](https://www.npmjs.com/package/vitest), [Redis](https://redis.io)                                                    | The data layer against a real Redis                    | Integration Tests    |
-| E2E tests         | [Playwright](https://www.npmjs.com/package/@playwright/test)                                                                 | A full game of Yaniv in real browsers, against a build | E2E Tests (4 setups) |
+| Check             | Tooling                                                                                                                      | What it checks                                             | CI job                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------- |
+| Static checks     | [Biome](https://biomejs.dev), [TypeScript](https://www.npmjs.com/package/typescript)                                         | Lint, formatting and types across the repo                 | Lint                                                |
+| Unit tests        | [Vitest](https://www.npmjs.com/package/vitest), [jsdom](https://www.npmjs.com/package/jsdom)                                 | Functions and components on their own                      | Test                                                |
+| Story tests       | [Storybook](https://www.npmjs.com/package/@storybook/addon-vitest), [Vitest browser mode](https://vitest.dev/guide/browser/) | Each story renders and its `play` function passes          | Story Tests                                         |
+| Integration tests | [Vitest](https://www.npmjs.com/package/vitest), [Redis](https://redis.io)                                                    | The data layer against a real Redis                        | Integration Tests                                   |
+| E2E tests         | [Playwright](https://www.npmjs.com/package/@playwright/test)                                                                 | A full game of each game in real browsers, against a build | E2E Tests (4 setups), Shithead E2E Tests (2 setups) |
 
 The test jobs only run when a pull request changes the app: `apps/web/`, `packages/`, the root package, workspace and `turbo.json` files, or the CI workflows and actions. The build and E2E jobs also skip changes only to Storybook's config in `apps/web/.storybook/` or to story files, as neither is part of the built app. The Lint, Docs and PR Title jobs always run.
 
@@ -101,14 +101,18 @@ pnpm test:integration
 
 **Tooling:** [Playwright](https://www.npmjs.com/package/@playwright/test).
 
-**Scope:** one test plays a full 3-player game of Yaniv, from creating the lobby to the game-over screen. Each player has their own browser context. Player 1 picks the best move each turn and the others the worst, so the game reaches an end.
+**Scope:** one test per game, each playing a full game from creating the lobby to the game-over screen. Each player has their own browser context.
 
-The test runs in four browser setups: `chromium-desktop`, `chromium-mobile`, `firefox-desktop` and `firefox-mobile`.
+- **Yaniv** (`e2e/yaniv-simulation.spec.ts`): 3 players. Player 1 picks the best move each turn and the others the worst, so the game reaches an end
+- **Shithead** (`e2e/shithead-simulation.spec.ts`): 2 players, who each swap a card and confirm. The host plays every card of its lowest rank, saving magic cards, so it gets through its cards quickly. The guest helps it, playing one card a turn: a 10 to burn the pile, or its lowest card for the host to play on. It picks up the pile whenever it can't beat the host's cards. The test fails unless the game had a pick-up, a burn, and plays from face-up and face-down cards
 
-**Run locally** in the background, as a run takes a few minutes. Playwright reuses the dev server on port 3000 if it's running:
+The Playwright projects are four browser setups: `chromium-desktop`, `chromium-mobile`, `firefox-desktop` and `firefox-mobile`.
+
+**Run locally** in the background, as a run takes a few minutes. Playwright reuses the dev server on port 3000 if it's running. Name a spec file to run one game:
 
 ```bash
 pnpm --filter @repo/web test:e2e --project=chromium-desktop
+pnpm --filter @repo/web test:e2e --project=chromium-desktop e2e/shithead-simulation.spec.ts
 ```
 
-**CI job:** E2E Tests, one job per browser setup, each against the build from the Build job. A failing run uploads its Playwright trace.
+**CI jobs:** one job per game and browser setup, each against the build from the Build job. E2E Tests runs Yaniv in all four setups, and Shithead E2E Tests runs Shithead in `chromium-desktop` and `chromium-mobile`. A failing run uploads its Playwright trace.

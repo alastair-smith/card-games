@@ -110,8 +110,8 @@ the same way:
 pnpm --filter @repo/web test:stories --reporter=dot src/path/to/file.stories.tsx
 ```
 
-E2E tests play a full game in Playwright, one browser setup per project. CI
-runs them on every PR, so once the unit and story tests pass, push and let CI
+E2E tests play a full game of each game in Playwright, one browser setup per
+project. CI runs them on every PR, so once the unit and story tests pass, push and let CI
 run them rather than waiting on them locally. Run them locally first only
 when a change reworks the game flow, where the E2E tests themselves will
 likely need changes.
@@ -124,11 +124,17 @@ the background, as a project takes a few minutes:
 pnpm --filter @repo/web test:e2e --project=chromium-desktop
 ```
 
+To play one game only, name its spec file:
+
+```bash
+pnpm --filter @repo/web test:e2e --project=chromium-desktop e2e/shithead-simulation.spec.ts
+```
+
 The projects are `chromium-desktop`, `chromium-mobile`, `firefox-desktop`
 and `firefox-mobile`. Firefox may not be installed locally, so use the
 Chromium ones unless asked; CI runs all four.
 
-They play with the default 5-card hand. To play a Yaniv game where the
+Yaniv plays with the default 5-card hand. To play a Yaniv game where the
 winner of each hand chooses the next hand size, run the opt-in project after
 changing that flow. It only runs when named with `--project`, so a plain run
 and CI skip it:

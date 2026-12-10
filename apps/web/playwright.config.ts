@@ -6,6 +6,7 @@ import { WINNER_CHOOSES_HAND_SIZE } from './src/types/games/yaniv';
 const OPT_IN_PROJECTS: Project[] = [
   {
     name: 'chromium-desktop-winner-chooses',
+    testMatch: 'yaniv-simulation.spec.ts',
     use: { ...devices['Desktop Chrome'] },
     metadata: { handSize: WINNER_CHOOSES_HAND_SIZE },
   },
