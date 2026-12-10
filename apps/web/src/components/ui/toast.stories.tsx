@@ -3,9 +3,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from './button';
 import { toast } from './toast';
 
-// Storybook's preview renders the Toaster around every story. Toasts outlast
-// their story, so each story shows its own message. It stays until closed, to
-// be looked at, and the story fills the screen so it includes the toast
+// Toasts outlast their story, so each story uses its own message
 const meta = {
   title: 'UI Components / Toast',
   args: { message: 'Alice burns the discard pile with a 10' },
