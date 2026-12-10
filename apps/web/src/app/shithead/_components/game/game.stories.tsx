@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { type ComponentProps, useState } from 'react';
-import { fn } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { Button } from '~/components/ui/button';
 import { buildClientPlayer, buildTableCards } from '~/test-utils/shithead';
 import {
@@ -15,7 +15,12 @@ import {
   type PlayerName,
   type UserId,
 } from '~/types/entities';
-import { GameStage, MAX_PLAYERS, TurnStep } from '~/types/games/shithead';
+import {
+  GameStage,
+  MAX_PLAYERS,
+  type TableEvent,
+  TurnStep,
+} from '~/types/games/shithead';
 import type { PlayerColor } from '~/utils/player-color';
 import { Hand } from '../hand';
 import Game from '.';
@@ -91,6 +96,7 @@ const meta = {
   args: {
     gameStage: GameStage.IN_PROGRESS,
     turnStep: TurnStep.PLAY,
+    lastEvent: null,
     players: buildPlayers(),
     deckSize: 3,
     discardSize: 4,
@@ -235,6 +241,89 @@ export const EmojiReaction: Story = {
       />
     );
   },
+};
+
+/** Each click is a new event, as only events after the page loads are announced. */
+function GameWithEventButton({
+  label,
+  buildEvent,
+  ...args
+}: GameProps & {
+  label: string;
+  buildEvent: (number: number) => TableEvent;
+}) {
+  const [lastEvent, setLastEvent] = useState<TableEvent | null>(null);
+
+  return (
+    <>
+      <Game {...args} lastEvent={lastEvent} />
+      {/* Fixed over the header, so it takes no space in the layout */}
+      <div className='fixed top-1 left-1/2 z-50 -translate-x-1/2'>
+        <Button
+          size='sm'
+          variant='secondary'
+          onClick={() =>
+            setLastEvent((previous) => buildEvent((previous?.number ?? 0) + 1))
+          }
+        >
+          {label}
+        </Button>
+      </div>
+    </>
+  );
+}
+
+const clickEventButton =
+  (label: string, message: string): NonNullable<Story['play']> =>
+  async ({ canvasElement }) => {
+    await userEvent.click(
+      within(canvasElement).getByRole('button', { name: label }),
+    );
+    // Toasts render outside the story's own area
+    await expect(
+      await within(document.body).findByText(message),
+    ).toBeInTheDocument();
+  };
+
+/** Kevin burns the pile: 🔥 rains and everyone is told. */
+export const Burning: Story = {
+  render: (args) => (
+    <GameWithEventButton
+      {...args}
+      label='Burn the pile'
+      buildEvent={(number) => ({
+        type: 'burn',
+        number,
+        playerId: '2' as UserId,
+        rank: Rank.JACK,
+        cardCount: 4,
+      })}
+    />
+  ),
+  play: clickEventButton(
+    'Burn the pile',
+    'Kevin burns the discard pile with four Jacks',
+  ),
+};
+
+/** Kevin turns over a face-down card that can't be played: everyone is told what it was. */
+export const FaceDownPickedUp: Story = {
+  render: (args) => (
+    <GameWithEventButton
+      {...args}
+      label='Turn over a face-down card'
+      buildEvent={(number) => ({
+        type: 'faceDownPickUp',
+        number,
+        playerId: '2' as UserId,
+        card: { suit: Suit.CLUBS, rank: Rank.FOUR },
+      })}
+    />
+  ),
+  play: clickEventButton(
+    'Turn over a face-down card',
+    'Kevin turned over the Four of Clubs and picked up the discard pile',
+  ),
 };
 
 /** Draw the last cards to see the 🫥 rain. */

@@ -13,6 +13,7 @@ import {
   TurnStep,
 } from '~/types/games/shithead';
 import { identifyDrawLocation } from '~/utils/shithead/draw-location';
+import { getPlayRejection } from '~/utils/shithead/play-rejection';
 import Game from './game';
 import GameOver from './game-over';
 import { Hand } from './hand';
@@ -54,10 +55,10 @@ export default function ShitheadGameController({
     return <GameOver players={gameState.players} />;
   }
 
-  const { currentPlayerId, turnStep } =
+  const { currentPlayerId, turnStep, lastEvent } =
     gameState.gameStage === GameStage.IN_PROGRESS
       ? gameState
-      : { currentPlayerId: null, turnStep: null };
+      : { currentPlayerId: null, turnStep: null, lastEvent: null };
 
   const players = gameState.players.map((player) => ({
     ...player,
@@ -80,8 +81,20 @@ export default function ShitheadGameController({
   const handleConfirmSwap = (arrangement: CardArrangement) =>
     confirmSwapMutation.mutateAsync({ code, arrangement });
 
-  const handlePlayCards = (play: HandPlay) =>
+  const handlePlayCards = (play: HandPlay) => {
+    const rejection = getPlayRejection({
+      play,
+      faceUpCards: user.tableCards.flatMap(({ faceUpCard }) =>
+        faceUpCard ? [faceUpCard] : [],
+      ),
+      visibleDiscardCards: gameState.visibleDiscardCards,
+    });
+    if (rejection) {
+      toast.info('Invalid play!', { description: rejection });
+      return;
+    }
     playCardsMutation.mutate({ code, play });
+  };
 
   const handleDeckClick = () => drawCardsMutation.mutateAsync({ code });
 
@@ -94,6 +107,7 @@ export default function ShitheadGameController({
     <Game
       gameStage={gameState.gameStage}
       turnStep={turnStep}
+      lastEvent={lastEvent}
       players={players}
       deckSize={gameState.deckSize}
       discardSize={gameState.discardSize}

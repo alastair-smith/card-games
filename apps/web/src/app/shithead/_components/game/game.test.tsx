@@ -34,6 +34,7 @@ const buildPlayers = ({
 const baseProps: ComponentProps<typeof Game> = {
   gameStage: GameStage.IN_PROGRESS,
   turnStep: TurnStep.PLAY,
+  lastEvent: null,
   players: buildPlayers({ turnIndex: 1 }),
   deckSize: 20,
   discardSize: 0,

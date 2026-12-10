@@ -18,7 +18,7 @@ import ShitheadGameController from './game-controller';
 import type { Hand } from './hand';
 
 vi.mock('~/components/ui/toast', () => ({
-  toast: { error: vi.fn() },
+  toast: { error: vi.fn(), info: vi.fn() },
 }));
 
 vi.mock('~/trpc/react', async () => {
@@ -76,6 +76,14 @@ vi.mock('./hand', () => ({
           }
         >
           Play
+        </button>
+        <button
+          type='button'
+          onClick={() =>
+            props.onPlayCards({ source: 'hand', cards: [HAND_CARD] })
+          }
+        >
+          Play from hand
         </button>
       </div>
     );
@@ -251,6 +259,19 @@ describe('ShitheadGameController', () => {
         code: CODE,
         play: { source: 'faceDown', slotIndex: 1 },
       });
+    });
+
+    test('says why a play can’t go on the pile without sending it', () => {
+      renderController({
+        ...inProgressState,
+        discardSize: 1,
+        visibleDiscardCards: [buildCard(Rank.KING)],
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Play from hand' }));
+      expect(toast.info).toHaveBeenCalledExactlyOnceWith('Invalid play!', {
+        description: 'Play a King or higher, or a non-7 magic card',
+      });
+      expect(mutate).not.toHaveBeenCalled();
     });
 
     test('picks up the pile when the discard pile is chosen', () => {
