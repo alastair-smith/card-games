@@ -184,8 +184,18 @@ async function swapAndConfirm(page: Page): Promise<void> {
   await expect(confirmButton).toBeHidden({ timeout: 15_000 });
 }
 
+/** On smaller screens toasts cover the tabs, and a click retried over one pauses it. */
+async function closeToasts(page: Page): Promise<void> {
+  const closeButtons = page.getByRole('button', { name: 'Close toast' });
+  for (let remaining = await closeButtons.count(); remaining > 0; remaining--) {
+    await closeButtons.first().click();
+    await expect(closeButtons).toHaveCount(remaining - 1);
+  }
+}
+
 async function takeTurn(player: Player, coverage: Coverage): Promise<void> {
   const { page } = player;
+  await closeToasts(page);
   const status = await readUserMoveStatus(page);
   const fingerprint = await getTableFingerprint(page);
 
@@ -286,17 +296,6 @@ test('simulates a full 2-player game of Shithead to completion', async ({
   await hostPage.goto('/shithead');
   await hostPage.waitForURL(/\/shithead\/[A-Z0-9]+/, { timeout: 15_000 });
   await joinLobby(guestPage, hostPage.url());
-
-  // On smaller screens toasts cover the tabs, and a click retried over one
-  // pauses it, so it never leaves
-  await Promise.all(
-    [hostPage, guestPage].map((page) =>
-      page.addStyleTag({
-        content:
-          '[data-sonner-toaster], [data-sonner-toaster] * { pointer-events: none !important; }',
-      }),
-    ),
-  );
 
   await hostPage.getByRole('switch', { name: 'Ready' }).click();
   const startGameButton = hostPage.getByRole('button', { name: 'Start Game' });
