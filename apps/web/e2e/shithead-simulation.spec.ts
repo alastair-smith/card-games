@@ -14,16 +14,14 @@ const RANK_BY_FULL_NAME = new Map<string, number>(
 
 const MAGIC_RANKS: Rank[] = [Rank.TWO, Rank.FIVE, Rank.TEN];
 
-// What the turn status says when the user has a move to make
 const USER_MOVE_STATUS = /^(Your turn|You can't play)/;
 
-// Games take about 120 turns, and a loop fails here rather than at the test timeout
+// Fails a loop well before the test timeout, as games take about 120 turns
 const MAX_TURNS = 250;
 
 type Player = {
   page: Page;
   label: string;
-  /** Picks which of the cards that can go on the pile to play */
   pickCards: (playableCards: StandardPlayingCard[]) => StandardPlayingCard[];
 };
 
@@ -37,10 +35,7 @@ type Coverage = {
 const lowestFirst = (cards: StandardPlayingCard[]) =>
   [...cards].sort((card, otherCard) => card.rank - otherCard.rank);
 
-/**
- * Plays every card of its lowest rank, saving magic cards for when nothing
- * else goes, so it gets through its cards quickly.
- */
+/** Saves magic cards, to get through its cards quickly. */
 const pickGoodPlayerCards = (playableCards: StandardPlayingCard[]) => {
   const [lowestCard] = lowestFirst(
     playableCards.filter(({ rank }) => !MAGIC_RANKS.includes(rank)),
@@ -48,22 +43,13 @@ const pickGoodPlayerCards = (playableCards: StandardPlayingCard[]) => {
   return playableCards.filter(({ rank }) => rank === lowestCard?.rank);
 };
 
-/**
- * Plays one card a turn to set up the good player: a 10, which burns the pile,
- * or its lowest card, which the good player can play on. It picks up the pile
- * whenever it can't beat the good player's cards, so the game ends with the
- * good player going out.
- */
+/** Burns the pile or plays low, to set up the good player. */
 const pickHelperCards = (playableCards: StandardPlayingCard[]) => {
   const card =
     playableCards.find(({ rank }) => rank === Rank.TEN) ??
     lowestFirst(playableCards)[0];
   return card ? [card] : [];
 };
-
-// ---------------------------------------------------------------------------
-// Reading the table
-// ---------------------------------------------------------------------------
 
 async function readCards(container: Locator): Promise<StandardPlayingCard[]> {
   const attributes = await container
@@ -111,7 +97,7 @@ async function readUserMoveStatus(page: Page): Promise<string | null> {
   return status?.trim() ?? null;
 }
 
-/** Changes whenever a move lands, as each move changes the mover's cards or the pile. */
+/** Changes whenever a move lands. */
 async function getTableFingerprint(page: Page): Promise<string> {
   const [status, players, discardPile] = await Promise.all([
     page.getByRole('status').allTextContents(),
@@ -143,10 +129,6 @@ async function getGameSnapshot(players: Player[]): Promise<string> {
   return snapshots.join('\n');
 }
 
-// ---------------------------------------------------------------------------
-// Moves
-// ---------------------------------------------------------------------------
-
 /** Smaller screens show the table and the hand in separate tabs. */
 async function showTab(page: Page, name: 'Table' | 'Hand'): Promise<void> {
   const tab = page.getByRole('tab', { name });
@@ -158,7 +140,6 @@ async function showTab(page: Page, name: 'Table' | 'Hand'): Promise<void> {
   }
 }
 
-/** The player's pick of the cards that can go on the pile, or none if none can. */
 function pickCards(
   cards: StandardPlayingCard[],
   discardCards: StandardPlayingCard[],
@@ -203,7 +184,6 @@ async function swapAndConfirm(page: Page): Promise<void> {
   await expect(confirmButton).toBeHidden({ timeout: 15_000 });
 }
 
-/** Makes the move the turn status asks for, then waits for it to land. */
 async function takeTurn(player: Player, coverage: Coverage): Promise<void> {
   const { page } = player;
   const status = await readUserMoveStatus(page);
@@ -288,10 +268,6 @@ async function takeTurn(player: Player, coverage: Coverage): Promise<void> {
     })
     .not.toBe(fingerprint);
 }
-
-// ---------------------------------------------------------------------------
-// Test
-// ---------------------------------------------------------------------------
 
 test('simulates a full 2-player game of Shithead to completion', async ({
   browser,
