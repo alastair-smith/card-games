@@ -97,7 +97,6 @@ async function readUserMoveStatus(page: Page): Promise<string | null> {
   return status?.trim() ?? null;
 }
 
-/** Changes whenever a move lands. */
 async function getTableFingerprint(page: Page): Promise<string> {
   const [status, players, discardPile] = await Promise.all([
     page.getByRole('status').allTextContents(),
@@ -286,9 +285,7 @@ test('simulates a full 2-player game of Shithead to completion', async ({
   browser,
   isMobile,
 }) => {
-  // Smaller screens swipe between the table and hand tabs most turns, and
-  // each click waits about 1.5s for the swipe to settle, which made games
-  // outlast the test timeout. Yaniv's test still plays through the swipe
+  // Reduced motion skips the tab swipe, which otherwise adds about 1.5s per click
   const contextOptions = isMobile ? { reducedMotion: 'reduce' as const } : {};
   const hostPage = await (await browser.newContext(contextOptions)).newPage();
   const guestPage = await (await browser.newContext(contextOptions)).newPage();
@@ -313,7 +310,6 @@ test('simulates a full 2-player game of Shithead to completion', async ({
     isBurnSeen: false,
   };
 
-  // Each burn is announced on every screen
   Promise.any(
     players.map(({ page }) =>
       page
