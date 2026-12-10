@@ -108,6 +108,13 @@ the branch's history and earlier reviews, so it reads the change against
 `main` as a reviewer would, rather than against commits made and undone on
 the branch. Fix what it reports, then create or update the PR.
 
+## Check the comments
+
+When the branch adds or changes code comments, have the `check-comments`
+agent check them before creating the PR, and again before pushing commits
+that add more. Start it with the Agent tool, giving it only the branch name.
+Cut or shorten what it reports, then create or update the PR.
+
 ## Create
 
 Push the branch first with the `manage-branch` skill's script — creating the

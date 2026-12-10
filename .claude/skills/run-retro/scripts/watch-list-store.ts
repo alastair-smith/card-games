@@ -55,6 +55,16 @@ const patternSchema = z.object({
 
 export type WatchedPattern = z.infer<typeof patternSchema>;
 
+// Left between retros, for the next retro to raise
+const noteSchema = z.object({
+  id: z.number().int().positive(),
+  note: z.string().min(1),
+  date: dateSchema,
+  session: sessionIdSchema,
+});
+
+export type RetroNote = z.infer<typeof noteSchema>;
+
 // Filled in at the end of the retro. A retro that changes nothing has no PR
 const retroResultSchema = z.object({
   pointsRaised: z.number().int().nonnegative(),
@@ -76,6 +86,7 @@ export type Retro = z.infer<typeof retroSchema>;
 
 const watchListSchema = z.object({
   patterns: z.array(patternSchema),
+  notes: z.array(noteSchema),
   retros: z.array(retroSchema),
 });
 
@@ -151,6 +162,21 @@ export function parsePatternId(
     );
   }
   return pattern;
+}
+
+export function parseNoteId(
+  watchList: WatchList,
+  value: string | undefined,
+): RetroNote {
+  const note = watchList.notes.find(
+    (retroNote) => String(retroNote.id) === value,
+  );
+  if (!note) {
+    exitWithError(
+      `'${value}' isn't a retro note ID. List them with show-watch-list.ts.`,
+    );
+  }
+  return note;
 }
 
 export async function readWatchList(): Promise<WatchList> {
