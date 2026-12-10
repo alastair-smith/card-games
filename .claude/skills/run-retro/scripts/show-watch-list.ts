@@ -35,6 +35,16 @@ for (const pattern of watchList.patterns) {
 
 console.log(`Labels in use: ${getLabelsInUse(watchList).join(', ')}\n`);
 
+if (watchList.notes.length) {
+  console.log('Notes left for this retro:');
+  for (const note of watchList.notes) {
+    console.log(
+      `  note ${note.id}, ${note.date} (${note.session}): ${note.note}`,
+    );
+  }
+  console.log();
+}
+
 if (isShowingLog) {
   console.log('Retro log:');
   for (const retro of watchList.retros) {

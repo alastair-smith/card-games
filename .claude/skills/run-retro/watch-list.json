@@ -272,6 +272,7 @@
       "retrosWithoutInLabels": 0
     }
   ],
+  "notes": [],
   "retros": [
     {
       "date": "2026-11-01",
@@ -489,8 +490,8 @@
       "labels": ["code", "comments", "tooling", "permissions", "ui", "docs"],
       "result": {
         "pointsRaised": 4,
-        "retroOfRetroPoints": 0,
-        "changesMade": "1 agent (`check-comments`) run from `raise-pr`; 1 allow rule (`git mv`); 2 issues (#538 stacked PRs, #539 retro recent sessions) filed",
+        "retroOfRetroPoints": 1,
+        "changesMade": "1 agent (`check-comments`) run from `raise-pr`; 1 allow rule (`git mv`); 2 issues (#538 stacked PRs, #539 retro recent sessions) filed; from the retro of the retro, new `note-for-retro` skill and scripts, with notes kept in the watch list and raised by `run-retro` step 1",
         "fixPr": 540
       }
     }

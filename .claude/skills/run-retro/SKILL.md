@@ -38,7 +38,9 @@ commands, so a prompt for one comes from how it was written, such as nested
 quotes. Don't propose an allow rule or script for them.
 
 Then read the watch list, the patterns earlier retros chose to watch, and
-check whether each happened again this session:
+check whether each happened again this session. It also prints the notes
+left for this retro with the `note-for-retro` skill, each a point to raise
+in step 5 whatever the bar in step 3:
 
 ```bash
 ./.claude/skills/run-retro/scripts/show-watch-list.ts
@@ -190,6 +192,12 @@ all, without recurring:
 …
 EOF
 ./.claude/skills/run-retro/scripts/remove-watch-pattern.ts --id 7
+```
+
+Remove each note left for the retro once it has a decision:
+
+```bash
+./.claude/skills/run-retro/scripts/remove-retro-note.ts --id 2
 ```
 
 Then finish the retro's log entry with the points raised and the changes
