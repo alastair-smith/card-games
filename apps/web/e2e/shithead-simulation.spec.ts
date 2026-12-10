@@ -269,15 +269,34 @@ async function takeTurn(player: Player, coverage: Coverage): Promise<void> {
     .not.toBe(fingerprint);
 }
 
+// A click that can't land fails with the game snapshot, rather than at the test timeout
+test.use({ actionTimeout: 10_000 });
+
 test('simulates a full 2-player game of Shithead to completion', async ({
   browser,
+  isMobile,
 }) => {
-  const hostPage = await (await browser.newContext()).newPage();
-  const guestPage = await (await browser.newContext()).newPage();
+  // Smaller screens swipe between the table and hand tabs most turns, and
+  // each click waits about 1.5s for the swipe to settle, which made games
+  // outlast the test timeout. Yaniv's test still plays through the swipe
+  const contextOptions = isMobile ? { reducedMotion: 'reduce' as const } : {};
+  const hostPage = await (await browser.newContext(contextOptions)).newPage();
+  const guestPage = await (await browser.newContext(contextOptions)).newPage();
 
   await hostPage.goto('/shithead');
   await hostPage.waitForURL(/\/shithead\/[A-Z0-9]+/, { timeout: 15_000 });
   await joinLobby(guestPage, hostPage.url());
+
+  // On smaller screens toasts cover the tabs, and a click retried over one
+  // pauses it, so it never leaves
+  await Promise.all(
+    [hostPage, guestPage].map((page) =>
+      page.addStyleTag({
+        content:
+          '[data-sonner-toaster], [data-sonner-toaster] * { pointer-events: none !important; }',
+      }),
+    ),
+  );
 
   await hostPage.getByRole('switch', { name: 'Ready' }).click();
   const startGameButton = hostPage.getByRole('button', { name: 'Start Game' });
