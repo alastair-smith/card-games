@@ -1109,7 +1109,7 @@ const players: MockPlayer[] = [
       id: USER_ID,
       color: 'red',
       cardCount: 7,
-      name: 'Al' as PlayerName,
+      name: 'Alice' as PlayerName,
       score: 9,
       roundScores: [
         buildRoundScore({ original: 9 }),
@@ -1253,7 +1253,7 @@ const longNamePlayers = players.map((player, index) => ({
   ...player,
   name: (
     [
-      'Al',
+      'Alice',
       'Christophers',
       'WWWWWWWWWWWW',
       'Maximiliana',

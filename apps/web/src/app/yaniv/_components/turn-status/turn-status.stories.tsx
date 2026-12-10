@@ -16,7 +16,7 @@ const OTHER_PLAYER_MESSAGES = [
 const playersWithTurnFor = (name: PlayerName) => [
   {
     id: '1' as UserId,
-    name: 'Al' as PlayerName,
+    name: 'Alice' as PlayerName,
     isYanivCalled: false,
   },
   { id: '2' as UserId, name, isYanivCalled: false, isPlayersTurn: true },

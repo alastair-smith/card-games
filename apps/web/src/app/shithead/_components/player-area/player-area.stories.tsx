@@ -92,7 +92,7 @@ const longestNamePlayers = [
 ] as const satisfies FivePlayer[];
 
 const normalNamePlayers = [
-  { name: 'Al', color: 'red', finishingPosition: 1 },
+  { name: 'Alice', color: 'red', finishingPosition: 1 },
   { name: 'Kevin', color: 'cyan', finishingPosition: 2 },
   { name: 'Paul', color: 'purple', finishingPosition: 3 },
   { name: 'Viola', color: 'green', finishingPosition: 4 },

@@ -9,7 +9,7 @@ const players = [
     id: '1' as UserId,
     color: 'red',
     cardCount: 7,
-    name: 'Al' as PlayerName,
+    name: 'Alice' as PlayerName,
   }),
   buildClientPlayer({
     id: '2' as UserId,
@@ -82,9 +82,9 @@ export const LongestNames: Story = {
   args: {
     players: withTurn(2).map((player, index) => ({
       ...player,
-      name: (['Al', 'Christophers', 'WWWWWWWWWWWW', 'MMMMMMMMMMMM'] as const)[
-        index
-      ] as PlayerName,
+      name: (
+        ['Alice', 'Christophers', 'WWWWWWWWWWWW', 'MMMMMMMMMMMM'] as const
+      )[index] as PlayerName,
     })),
   },
 };
