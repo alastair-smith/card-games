@@ -11,8 +11,8 @@
           "pr": 441
         }
       ],
-      "retrosWithout": 10,
-      "retrosWithoutInLabels": 0
+      "retrosWithout": 11,
+      "retrosWithoutInLabels": 1
     },
     {
       "id": 27,
@@ -25,8 +25,8 @@
           "pr": 441
         }
       ],
-      "retrosWithout": 10,
-      "retrosWithoutInLabels": 0
+      "retrosWithout": 11,
+      "retrosWithoutInLabels": 1
     },
     {
       "id": 32,
@@ -39,7 +39,7 @@
           "pr": 468
         }
       ],
-      "retrosWithout": 8,
+      "retrosWithout": 9,
       "retrosWithoutInLabels": 0
     },
     {
@@ -53,22 +53,8 @@
           "pr": 449
         }
       ],
-      "retrosWithout": 8,
-      "retrosWithoutInLabels": 0
-    },
-    {
-      "id": 35,
-      "pattern": "Existing `CLAUDE.md` rule \"explain how only in code that is rarely touched but important\" not followed: a store's doc comment describing its Redis calls, e.g. `drainDiscard` \"fetches and clears the rest in one batch\", rather than what it does for the caller",
-      "labels": ["code", "comments"],
-      "sightings": [
-        {
-          "date": "2026-11-12",
-          "session": "3ca3f7d0-82fa-4555-b38c-11d799e24ec5",
-          "pr": 474
-        }
-      ],
-      "retrosWithout": 7,
-      "retrosWithoutInLabels": 0
+      "retrosWithout": 9,
+      "retrosWithoutInLabels": 1
     },
     {
       "id": 36,
@@ -81,7 +67,7 @@
           "pr": 474
         }
       ],
-      "retrosWithout": 7,
+      "retrosWithout": 8,
       "retrosWithoutInLabels": 0
     },
     {
@@ -95,8 +81,8 @@
           "pr": 474
         }
       ],
-      "retrosWithout": 7,
-      "retrosWithoutInLabels": 0
+      "retrosWithout": 8,
+      "retrosWithoutInLabels": 1
     },
     {
       "id": 38,
@@ -109,8 +95,8 @@
           "pr": 479
         }
       ],
-      "retrosWithout": 6,
-      "retrosWithoutInLabels": 1
+      "retrosWithout": 7,
+      "retrosWithoutInLabels": 2
     },
     {
       "id": 40,
@@ -123,8 +109,8 @@
           "pr": 479
         }
       ],
-      "retrosWithout": 6,
-      "retrosWithoutInLabels": 1
+      "retrosWithout": 7,
+      "retrosWithoutInLabels": 2
     },
     {
       "id": 41,
@@ -137,8 +123,8 @@
           "pr": 489
         }
       ],
-      "retrosWithout": 4,
-      "retrosWithoutInLabels": 1
+      "retrosWithout": 5,
+      "retrosWithoutInLabels": 2
     },
     {
       "id": 42,
@@ -151,8 +137,8 @@
           "pr": 489
         }
       ],
-      "retrosWithout": 4,
-      "retrosWithoutInLabels": 1
+      "retrosWithout": 5,
+      "retrosWithoutInLabels": 2
     },
     {
       "id": 43,
@@ -170,8 +156,8 @@
           "pr": 500
         }
       ],
-      "retrosWithout": 2,
-      "retrosWithoutInLabels": 0
+      "retrosWithout": 3,
+      "retrosWithoutInLabels": 1
     },
     {
       "id": 44,
@@ -184,8 +170,8 @@
           "pr": 492
         }
       ],
-      "retrosWithout": 3,
-      "retrosWithoutInLabels": 0
+      "retrosWithout": 4,
+      "retrosWithoutInLabels": 1
     },
     {
       "id": 45,
@@ -198,8 +184,8 @@
           "pr": 492
         }
       ],
-      "retrosWithout": 3,
-      "retrosWithoutInLabels": 0
+      "retrosWithout": 4,
+      "retrosWithoutInLabels": 1
     },
     {
       "id": 46,
@@ -212,22 +198,8 @@
           "pr": 496
         }
       ],
-      "retrosWithout": 2,
-      "retrosWithoutInLabels": 1
-    },
-    {
-      "id": 47,
-      "pattern": "Existing `CLAUDE.md` rule \"keep a comment to the reason in a few words\" not followed: a four-line comment working through a width's arithmetic, e.g. the discard pile's min-width, which the user cut to \"Room for 7 cards\"",
-      "labels": ["comments"],
-      "sightings": [
-        {
-          "date": "2026-11-20",
-          "session": "42f7b21d-bad2-4bd6-bead-ca65e1a96cc5",
-          "pr": 496
-        }
-      ],
-      "retrosWithout": 2,
-      "retrosWithoutInLabels": 0
+      "retrosWithout": 3,
+      "retrosWithoutInLabels": 2
     },
     {
       "id": 48,
@@ -240,27 +212,8 @@
           "pr": 496
         }
       ],
-      "retrosWithout": 2,
-      "retrosWithoutInLabels": 1
-    },
-    {
-      "id": 49,
-      "pattern": "Approval prompts for read-only or rename git commands that aren't allowlisted, e.g. `git grep` (2) and `git mv` (2)",
-      "labels": ["tooling", "permissions"],
-      "sightings": [
-        {
-          "date": "2026-11-20",
-          "session": "42f7b21d-bad2-4bd6-bead-ca65e1a96cc5",
-          "pr": 496
-        },
-        {
-          "date": "2026-11-21",
-          "session": "566fb129-e609-4ba1-a5a0-5e4f224ce0ac",
-          "pr": 501
-        }
-      ],
-      "retrosWithout": 1,
-      "retrosWithoutInLabels": 0
+      "retrosWithout": 3,
+      "retrosWithoutInLabels": 2
     },
     {
       "id": 50,
@@ -271,6 +224,48 @@
           "date": "2026-11-21",
           "session": "3b976dd0-268e-4813-bb7d-0a386518b230",
           "pr": 509
+        }
+      ],
+      "retrosWithout": 1,
+      "retrosWithoutInLabels": 0
+    },
+    {
+      "id": 51,
+      "pattern": "A function named for a vague idea rather than the question it answers, e.g. `getTableMove` for whether the player draws from the deck or picks up the pile, which took three renames to reach `identifyDrawLocation`",
+      "labels": ["code"],
+      "sightings": [
+        {
+          "date": "2026-12-10",
+          "session": "41775651-65d1-42ce-8b67-e68e637cdcf6",
+          "pr": 528
+        }
+      ],
+      "retrosWithout": 0,
+      "retrosWithoutInLabels": 0
+    },
+    {
+      "id": 52,
+      "pattern": "An accessible name whose count reads as part of the action, e.g. \"Draw from the deck, 30 cards\" sounding like drawing 30, until the user asked for \"30 cards left\"",
+      "labels": ["ui", "accessibility"],
+      "sightings": [
+        {
+          "date": "2026-12-10",
+          "session": "41775651-65d1-42ce-8b67-e68e637cdcf6",
+          "pr": 528
+        }
+      ],
+      "retrosWithout": 0,
+      "retrosWithoutInLabels": 0
+    },
+    {
+      "id": 53,
+      "pattern": "Existing `CLAUDE.md` rule \"when a second game needs something another game already has, extract the shared part\" not followed: a per-game copy of shared plumbing, e.g. a Shithead emoji channel and `triggerEmoji` route beside Yaniv's, until the user asked to share them",
+      "labels": ["code"],
+      "sightings": [
+        {
+          "date": "2026-12-10",
+          "session": "41775651-65d1-42ce-8b67-e68e637cdcf6",
+          "pr": 519
         }
       ],
       "retrosWithout": 0,
@@ -486,6 +481,12 @@
         "changesMade": "`measure-stories.ts --live` and `--args` on both screenshot scripts; watch list labels with a shared labelled count (drop at 5, or 30 overall); 1 issue (#510) filed on request; 1 pattern added to the watch list; from the retro of the retro, none from the retro of the retro; both points skipped",
         "fixPr": 512
       }
+    },
+    {
+      "date": "2026-12-10",
+      "sessions": ["41775651-65d1-42ce-8b67-e68e637cdcf6"],
+      "prs": [525, 526, 519, 527, 528, 520, 536],
+      "labels": ["code", "comments", "tooling", "permissions", "ui", "docs"]
     }
   ]
 }

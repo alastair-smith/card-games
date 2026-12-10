@@ -49,6 +49,7 @@
       "Bash(git add *)",
       "Bash(git check-ignore *)",
       "Bash(git commit *)",
+      "Bash(git mv *)",
       "Bash(git pull *)",
       "Bash(git switch *)",
       "Bash(pnpm --filter @repo/docs build:diagrams)",
