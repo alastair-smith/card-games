@@ -4,13 +4,13 @@ Every pull request runs static checks, and one that changes the app also runs fo
 
 ## Overview
 
-| Check             | Tooling                                                                                                                      | What it checks                                         | CI job               |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------- |
-| Static checks     | [Biome](https://biomejs.dev), [TypeScript](https://www.npmjs.com/package/typescript)                                         | Lint, formatting and types across the repo             | Lint                 |
-| Unit tests        | [Vitest](https://www.npmjs.com/package/vitest), [jsdom](https://www.npmjs.com/package/jsdom)                                 | Functions and components on their own                  | Test                 |
-| Story tests       | [Storybook](https://www.npmjs.com/package/@storybook/addon-vitest), [Vitest browser mode](https://vitest.dev/guide/browser/) | Each story renders and its `play` function passes      | Story Tests          |
-| Integration tests | [Vitest](https://www.npmjs.com/package/vitest), [Redis](https://redis.io)                                                    | The data layer against a real Redis                    | Integration Tests    |
-| E2E tests         | [Playwright](https://www.npmjs.com/package/@playwright/test)                                                                 | A full game of Yaniv in real browsers, against a build | E2E Tests (4 setups) |
+| Check             | Tooling                                                                                                                      | What it checks                                             | CI job                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------- |
+| Static checks     | [Biome](https://biomejs.dev), [TypeScript](https://www.npmjs.com/package/typescript)                                         | Lint, formatting and types across the repo                 | Lint                                  |
+| Unit tests        | [Vitest](https://www.npmjs.com/package/vitest), [jsdom](https://www.npmjs.com/package/jsdom)                                 | Functions and components on their own                      | Test                                  |
+| Story tests       | [Storybook](https://www.npmjs.com/package/@storybook/addon-vitest), [Vitest browser mode](https://vitest.dev/guide/browser/) | Each story renders and its `play` function passes          | Story Tests                           |
+| Integration tests | [Vitest](https://www.npmjs.com/package/vitest), [Redis](https://redis.io)                                                    | The data layer against a real Redis                        | Integration Tests                     |
+| E2E tests         | [Playwright](https://www.npmjs.com/package/@playwright/test)                                                                 | A full game of each game in real browsers, against a build | E2E Tests, per game and browser setup |
 
 The test jobs only run when a pull request changes the app: `apps/web/`, `packages/`, the root package, workspace and `turbo.json` files, or the CI workflows and actions. The build and E2E jobs also skip changes only to Storybook's config in `apps/web/.storybook/` or to story files, as neither is part of the built app. The Lint, Docs and PR Title jobs always run.
 
@@ -101,14 +101,15 @@ pnpm test:integration
 
 **Tooling:** [Playwright](https://www.npmjs.com/package/@playwright/test).
 
-**Scope:** one test plays a full 3-player game of Yaniv, from creating the lobby to the game-over screen. Each player has their own browser context. Player 1 picks the best move each turn and the others the worst, so the game reaches an end.
+**Scope:** one test per game, in `e2e/<game>-simulation.spec.ts`, each playing a full game from creating the lobby to the game-over screen. Each player has their own browser context. The players follow simple rules, set in the spec, that bring the game to an end and through the moves the test checks for.
 
-The test runs in four browser setups: `chromium-desktop`, `chromium-mobile`, `firefox-desktop` and `firefox-mobile`.
+The Playwright projects are four browser setups: `chromium-desktop`, `chromium-mobile`, `firefox-desktop` and `firefox-mobile`.
 
-**Run locally** in the background, as a run takes a few minutes. Playwright reuses the dev server on port 3000 if it's running:
+**Run locally** in the background, as a run takes a few minutes. Playwright reuses the dev server on port 3000 if it's running. Name a game's spec file to run only that game:
 
 ```bash
 pnpm --filter @repo/web test:e2e --project=chromium-desktop
+pnpm --filter @repo/web test:e2e --project=chromium-desktop e2e/<game>-simulation.spec.ts
 ```
 
-**CI job:** E2E Tests, one job per browser setup, each against the build from the Build job. A failing run uploads its Playwright trace.
+**CI jobs:** E2E Tests, one job per game and browser setup, each against the build from the Build job. A failing run uploads its Playwright trace.

@@ -16,6 +16,7 @@ import {
 } from '../src/types/games/yaniv';
 import { pickBestMove } from '../src/utils/yaniv/pick-best-move';
 import { pickWorstMove } from '../src/utils/yaniv/pick-worst-move';
+import { getErrorToastMessage, joinLobby } from './helpers';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -83,17 +84,6 @@ function getCurrentPlayerTag(page: Page) {
   return page
     .getByRole('list', { name: 'Players' })
     .locator('[aria-current="step"]');
-}
-
-async function getErrorToastMessage(page: Page): Promise<string | null> {
-  try {
-    const toast = page.locator('[data-sonner-toast][data-type="error"]');
-    if (!(await toast.isVisible())) return null;
-    const content = await toast.locator('[data-content]').textContent();
-    return content?.trim() || '(error toast with no message)';
-  } catch {
-    return null;
-  }
 }
 
 /** Collects a diagnostic snapshot of the game state visible to a single player. */
@@ -167,15 +157,6 @@ async function getGameSnapshot(
     players.map(({ page, label }) => getPlayerSnapshot(page, label)),
   );
   return [`Game state at iteration ${iteration}:`, ...snapshots].join('\n');
-}
-
-// ---------------------------------------------------------------------------
-// Lobby setup
-// ---------------------------------------------------------------------------
-
-async function joinLobby(page: Page, gameUrl: string): Promise<void> {
-  await page.goto(gameUrl);
-  await page.getByRole('switch', { name: 'Ready' }).click();
 }
 
 // ---------------------------------------------------------------------------
