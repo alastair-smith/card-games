@@ -486,7 +486,13 @@
       "date": "2026-12-10",
       "sessions": ["41775651-65d1-42ce-8b67-e68e637cdcf6"],
       "prs": [525, 526, 519, 527, 528, 520, 536],
-      "labels": ["code", "comments", "tooling", "permissions", "ui", "docs"]
+      "labels": ["code", "comments", "tooling", "permissions", "ui", "docs"],
+      "result": {
+        "pointsRaised": 4,
+        "retroOfRetroPoints": 0,
+        "changesMade": "1 agent (`check-comments`) run from `raise-pr`; 1 allow rule (`git mv`); 2 issues (#538 stacked PRs, #539 retro recent sessions) filed",
+        "fixPr": 540
+      }
     }
   ]
 }
