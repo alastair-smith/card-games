@@ -229,9 +229,7 @@ type StoryFrameProps = {
 };
 
 // Tailwind's breakpoints respond to the window, so each story gets an iframe
-// at the screen's size, which also keeps its dialogs off the docs page. Wider
-// screens scale down to fit. The box shrinks to shorter stories, and taller
-// ones scroll inside it as on a real screen
+// at the screen's size, which also keeps its dialogs off the docs page
 export const StoryFrame = ({ story, viewport, isPrimary }: StoryFrameProps) => {
   const frameContainerRef = useRef<HTMLDivElement>(null);
   const frameDocument = useFrameDocument(frameContainerRef);
