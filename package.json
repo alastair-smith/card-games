@@ -21,8 +21,8 @@
     "test:integration": "turbo run test:integration"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
-    "turbo": "^2.11.13"
+    "@biomejs/biome": "^2.6.10",
+    "turbo": "^2.11.14"
   },
   "packageManager": "pnpm@12.18.0",
   "devEngines": {
