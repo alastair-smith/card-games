@@ -10,13 +10,13 @@ import {
 import type { Channel, ChannelEvent } from 'storybook/internal/channels';
 import {
   RESET_STORY_ARGS,
-  SELECT_STORY,
   STORY_RENDERED,
   UPDATE_STORY_ARGS,
 } from 'storybook/internal/core-events';
 import type { Args, PreparedStory } from 'storybook/internal/types';
 import { useRenderedSize } from '../use-rendered-size';
 import { getScreenSize, type ViewportKey } from '../viewports';
+import { OpenInStoryView } from './open-in-story-view';
 
 type UpdateArgsRequest = { storyId: string; updatedArgs: Args };
 type ResetArgsRequest = { storyId: string; argNames?: string[] };
@@ -247,7 +247,6 @@ export const StoryFrame = ({ story, viewport, isPrimary }: StoryFrameProps) => {
     '[data-story-block]',
   )?.width;
   useFollowControls(frameDocument, story, isPrimary);
-  const { channel } = useContext(DocsContext);
 
   const screen = getScreenSize(viewport);
   const scale = availableWidth ? Math.min(1, availableWidth / screen.width) : 1;
@@ -268,12 +267,6 @@ export const StoryFrame = ({ story, viewport, isPrimary }: StoryFrameProps) => {
       <Canvas
         of={story.moduleExport}
         withToolbar
-        additionalActions={[
-          {
-            title: 'Open in story view',
-            onClick: () => channel.emit(SELECT_STORY, { storyId: story.id }),
-          },
-        ]}
         story={{
           inline: false,
           height: `${screen.height}px`,
@@ -281,6 +274,11 @@ export const StoryFrame = ({ story, viewport, isPrimary }: StoryFrameProps) => {
           __forceInitialArgs: !isPrimary,
         }}
         source={{ __forceInitialArgs: !isPrimary }}
+      />
+      <OpenInStoryView
+        storyId={story.id}
+        viewport={viewport}
+        canvasContainerRef={frameContainerRef}
       />
     </div>
   );
