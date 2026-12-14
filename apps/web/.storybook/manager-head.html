@@ -1,18 +1,22 @@
 <style>
-  .sidebar-subheading [data-action='collapse-root'] {
-    text-transform: none;
-    letter-spacing: normal;
-    font-size: 14px;
-    flex: 1;
-    justify-content: flex-start;
+  [role='row'].sidebar-subheading,
+  [role='row']:not([data-selected='true']):hover {
+    color: #1f2e3d;
   }
 
-  .sidebar-item:not([data-selected='true']) > :is(a, button) svg {
+  [role='row'].sidebar-subheading {
+    font-weight: bold;
+  }
+
+  [role='row'].sidebar-item:not([data-selected='true']) svg {
     color: inherit;
     opacity: 0.6;
   }
 
-  button[aria-label='Create a new story'] {
-    display: none;
+  @media (prefers-color-scheme: dark) {
+    [role='row'].sidebar-subheading,
+    [role='row']:not([data-selected='true']):hover {
+      color: #f4eff5;
+    }
   }
 </style>

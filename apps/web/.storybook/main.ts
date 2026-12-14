@@ -18,6 +18,7 @@ const config: StorybookConfig = {
   features: {
     componentsManifest: true,
   },
+  storySorts: [{ order: ['Introduction'] }],
 };
 
 export default config;
