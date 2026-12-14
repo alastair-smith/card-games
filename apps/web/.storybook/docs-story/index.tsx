@@ -15,8 +15,7 @@ import { SELECT_STORY } from 'storybook/internal/core-events';
 
 const CANVAS_OPENER_SELECTOR = '[aria-label="Open canvas in new tab"]';
 
-// Canvas takes no extra toolbar buttons, so this puts a slot beside its
-// new-tab button, again whenever the toolbar replaces its loading placeholders
+// Canvas takes no extra toolbar buttons, so add a slot beside its new-tab button
 const useToolbarSlot = (containerRef: RefObject<HTMLElement | null>) => {
   const [slot, setSlot] = useState<HTMLElement>();
 
@@ -87,7 +86,6 @@ const OpenInStoryView = ({ storyId, containerRef }: OpenInStoryViewProps) => {
   );
 };
 
-/** Storybook's DocsStory, with a link to the story view in its toolbar */
 export const DocsStoryWithStoryViewLink = (
   props: ComponentProps<typeof DocsStory>,
 ) => {
