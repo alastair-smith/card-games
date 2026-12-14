@@ -173,11 +173,18 @@ const useFollowControls = (
     function handleFrameArgsChange(this: ChannelEvent) {
       frameSender = this.from;
     }
+    // Only the changed args, as React elements in the others belong to this
+    // page's React, which can't render them in the frame
     const applyCurrentArgs = async () => {
+      const changedArgs = Object.fromEntries(
+        Object.entries(getStoryContext(story).args).filter(
+          ([argName, value]) => value !== story.initialArgs[argName],
+        ),
+      );
       await framePreview.onResetArgs({ storyId: story.id });
       await framePreview.onUpdateArgs({
         storyId: story.id,
-        updatedArgs: getStoryContext(story).args,
+        updatedArgs: changedArgs,
       });
     };
     const handleStoryRendered = () => {
@@ -258,7 +265,7 @@ export const StoryFrame = ({ story, viewport, isPrimary }: StoryFrameProps) => {
     >
       <Canvas
         of={story.moduleExport}
-        withToolbar={isPrimary}
+        withToolbar
         story={{
           inline: false,
           height: `${screen.height}px`,

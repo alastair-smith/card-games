@@ -1,6 +1,5 @@
 import { Anchor, Description, Subheading } from '@storybook/addon-docs/blocks';
 import type { PreparedStory } from 'storybook/internal/types';
-import { ScreenSizeLink } from '../screen-size-link';
 import { StoryFrame } from '../story-frame';
 import type { ViewportKey } from '../viewports';
 
@@ -22,7 +21,6 @@ export const StoryAtScreenSize = ({
         <Description of={story.moduleExport} />
       </>
     )}
-    <ScreenSizeLink story={story} viewport={viewport} />
     <StoryFrame story={story} viewport={viewport} isPrimary={isPrimary} />
   </Anchor>
 );

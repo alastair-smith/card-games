@@ -13,8 +13,19 @@ export const VIEWPORTS = {
 
 export type ViewportKey = keyof typeof VIEWPORTS;
 
-export const isViewportKey = (value: unknown): value is ViewportKey =>
+const isViewportKey = (value: unknown): value is ViewportKey =>
   typeof value === 'string' && Object.hasOwn(VIEWPORTS, value);
+
+/** The viewport global is a key, or an object holding one */
+export const getViewportKey = (viewportGlobal: unknown) => {
+  const value =
+    typeof viewportGlobal === 'object' &&
+    viewportGlobal !== null &&
+    'value' in viewportGlobal
+      ? viewportGlobal.value
+      : viewportGlobal;
+  return isViewportKey(value) ? value : undefined;
+};
 
 export const getScreenSize = (viewport: ViewportKey) => {
   const { width, height } = VIEWPORTS[viewport].styles;
