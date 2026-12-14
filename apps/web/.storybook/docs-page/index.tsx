@@ -30,8 +30,7 @@ const useViewportGlobal = (primaryStory: PreparedStory | undefined) => {
   return getViewportKey(viewportGlobal) ?? PHONE_VIEWPORT_KEY;
 };
 
-// Mirrors Storybook's default autodocs page, with every story shown at the
-// viewport picked in the toolbar
+// Mirrors Storybook's default autodocs page
 export const DocsPage = () => {
   const { componentStories } = useContext(DocsContext);
   const stories = componentStories().filter(

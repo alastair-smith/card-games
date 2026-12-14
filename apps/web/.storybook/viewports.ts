@@ -16,7 +16,6 @@ export type ViewportKey = keyof typeof VIEWPORTS;
 const isViewportKey = (value: unknown): value is ViewportKey =>
   typeof value === 'string' && Object.hasOwn(VIEWPORTS, value);
 
-/** The viewport global is a key, or an object holding one */
 export const getViewportKey = (viewportGlobal: unknown) => {
   const value =
     typeof viewportGlobal === 'object' &&

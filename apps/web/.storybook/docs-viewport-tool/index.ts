@@ -29,8 +29,7 @@ const OPTIONS = Object.entries(VIEWPORTS).map(([key, { name, type }]) => ({
   icon: createElement(VIEWPORT_TYPE_ICONS[type]),
 }));
 
-// Storybook's own viewport menu only shows on stories, so docs pages get this
-// copy of it, which sets the same global for the docs page's frames
+// Storybook's own viewport menu only shows on stories
 export const DocsViewportTool = () => {
   const [globals, updateGlobals] = useGlobals();
   const viewport = getViewportKey(globals.viewport) ?? PHONE_VIEWPORT_KEY;
