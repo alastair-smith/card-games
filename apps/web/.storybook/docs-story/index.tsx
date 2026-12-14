@@ -1,26 +1,27 @@
-import { DocsContext } from '@storybook/addon-docs/blocks';
+import { DocsContext, DocsStory, useOf } from '@storybook/addon-docs/blocks';
 import { JumpToIcon } from '@storybook/icons';
 import {
+  type ComponentProps,
   type MouseEvent,
   type RefObject,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from 'storybook/internal/components';
 import { SELECT_STORY } from 'storybook/internal/core-events';
-import type { ViewportKey } from '../viewports';
 
 const CANVAS_OPENER_SELECTOR = '[aria-label="Open canvas in new tab"]';
 
 // Canvas takes no extra toolbar buttons, so this puts a slot beside its
 // new-tab button, again whenever the toolbar replaces its loading placeholders
-const useToolbarSlot = (canvasContainerRef: RefObject<HTMLElement | null>) => {
+const useToolbarSlot = (containerRef: RefObject<HTMLElement | null>) => {
   const [slot, setSlot] = useState<HTMLElement>();
 
   useEffect(() => {
-    const container = canvasContainerRef.current;
+    const container = containerRef.current;
     if (!container) return;
     const slotElement = document.createElement('span');
     slotElement.style.display = 'contents';
@@ -39,26 +40,19 @@ const useToolbarSlot = (canvasContainerRef: RefObject<HTMLElement | null>) => {
       mutationObserver.disconnect();
       slotElement.remove();
     };
-  }, [canvasContainerRef]);
+  }, [containerRef]);
 
   return slot;
 };
 
 type OpenInStoryViewProps = {
   storyId: string;
-  viewport: ViewportKey;
-  canvasContainerRef: RefObject<HTMLElement | null>;
+  containerRef: RefObject<HTMLElement | null>;
 };
 
-export const OpenInStoryView = ({
-  storyId,
-  viewport,
-  canvasContainerRef,
-}: OpenInStoryViewProps) => {
+const OpenInStoryView = ({ storyId, containerRef }: OpenInStoryViewProps) => {
   const { channel } = useContext(DocsContext);
-  const slot = useToolbarSlot(canvasContainerRef);
-  // Relative to the preview's iframe.html, which sits beside the manager page
-  const href = `./?path=/story/${storyId}&globals=viewport.value:${viewport}`;
+  const slot = useToolbarSlot(containerRef);
 
   // The href does a full page load, so a plain click switches story inside
   // the manager instead, leaving modified clicks to open a new tab
@@ -84,10 +78,26 @@ export const OpenInStoryView = ({
       variant='ghost'
       ariaLabel='Open in story view'
     >
-      <a href={href} target='_top' onClick={handleClick}>
+      {/* Relative to the preview's iframe.html, beside the manager page */}
+      <a href={`./?path=/story/${storyId}`} target='_top' onClick={handleClick}>
         <JumpToIcon />
       </a>
     </Button>,
     slot,
+  );
+};
+
+/** Storybook's DocsStory, with a link to the story view in its toolbar */
+export const DocsStoryWithStoryViewLink = (
+  props: ComponentProps<typeof DocsStory>,
+) => {
+  const { story } = useOf(props.of ?? 'story', ['story']);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={containerRef}>
+      <DocsStory {...props} />
+      <OpenInStoryView storyId={story.id} containerRef={containerRef} />
+    </div>
   );
 };
