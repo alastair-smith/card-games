@@ -10,6 +10,7 @@ import {
 import type { Channel, ChannelEvent } from 'storybook/internal/channels';
 import {
   RESET_STORY_ARGS,
+  SELECT_STORY,
   STORY_RENDERED,
   UPDATE_STORY_ARGS,
 } from 'storybook/internal/core-events';
@@ -246,6 +247,7 @@ export const StoryFrame = ({ story, viewport, isPrimary }: StoryFrameProps) => {
     '[data-story-block]',
   )?.width;
   useFollowControls(frameDocument, story, isPrimary);
+  const { channel } = useContext(DocsContext);
 
   const screen = getScreenSize(viewport);
   const scale = availableWidth ? Math.min(1, availableWidth / screen.width) : 1;
@@ -266,6 +268,12 @@ export const StoryFrame = ({ story, viewport, isPrimary }: StoryFrameProps) => {
       <Canvas
         of={story.moduleExport}
         withToolbar
+        additionalActions={[
+          {
+            title: 'Open in story view',
+            onClick: () => channel.emit(SELECT_STORY, { storyId: story.id }),
+          },
+        ]}
         story={{
           inline: false,
           height: `${screen.height}px`,
