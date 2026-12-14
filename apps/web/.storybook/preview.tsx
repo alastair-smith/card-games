@@ -1,14 +1,15 @@
 import type { Preview } from '@storybook/nextjs-vite';
-import { MINIMAL_VIEWPORTS } from 'storybook/viewport';
 import '~/styles/globals.css';
 import { Toaster } from '~/components/ui/toast';
 import { cn } from '~/utils/cn';
 import { DocsPage } from './docs-page';
-import { PHONE_VIEWPORT, PHONE_VIEWPORT_KEY } from './phone-viewport';
 import { preventBrowserSearch } from './prevent-browser-search';
+import { preventFocusScrollInDocsPage } from './prevent-focus-scroll';
 import { getSystemTheme } from './theme';
+import { VIEWPORTS } from './viewports';
 
 window.addEventListener('keydown', preventBrowserSearch);
+preventFocusScrollInDocsPage();
 
 const preview: Preview = {
   tags: ['autodocs'],
@@ -26,10 +27,7 @@ const preview: Preview = {
       },
     },
     viewport: {
-      options: {
-        [PHONE_VIEWPORT_KEY]: PHONE_VIEWPORT,
-        ...MINIMAL_VIEWPORTS,
-      },
+      options: VIEWPORTS,
     },
     a11y: {
       test: 'todo',

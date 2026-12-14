@@ -1,5 +1,12 @@
-import { DocsContext, Story } from '@storybook/addon-docs/blocks';
-import { type RefObject, useContext, useEffect, useRef, useState } from 'react';
+import { Canvas, DocsContext } from '@storybook/addon-docs/blocks';
+import {
+  type CSSProperties,
+  type RefObject,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import type { Channel, ChannelEvent } from 'storybook/internal/channels';
 import {
   RESET_STORY_ARGS,
@@ -7,7 +14,8 @@ import {
   UPDATE_STORY_ARGS,
 } from 'storybook/internal/core-events';
 import type { Args, PreparedStory } from 'storybook/internal/types';
-import { PHONE_SCREEN_HEIGHT } from '../phone-viewport';
+import { useRenderedSize } from '../use-rendered-size';
+import { getScreenSize, type ViewportKey } from '../viewports';
 
 type UpdateArgsRequest = { storyId: string; updatedArgs: Args };
 type ResetArgsRequest = { storyId: string; argNames?: string[] };
@@ -30,7 +38,7 @@ const isVisible = (element: Element) =>
   );
 
 // Dialogs and popovers portal to the body and position against the screen,
-// so a story showing one needs the whole phone screen
+// so a story showing one needs the whole screen
 const hasOpenOverlay = (frameDocument: Document) =>
   [...frameDocument.body.children].some(
     (child) =>
@@ -46,7 +54,7 @@ const measureContentHeight = (frameDocument: Document) => {
   const frameWindow = frameDocument.defaultView;
   const decorator = frameDocument.querySelector('#storybook-root > div');
   if (!frameWindow || !decorator) return undefined;
-  if (hasOpenOverlay(frameDocument)) return PHONE_SCREEN_HEIGHT;
+  if (hasOpenOverlay(frameDocument)) return Number.POSITIVE_INFINITY;
 
   const contentBottoms = [...decorator.children]
     .filter(
@@ -214,38 +222,52 @@ const useFollowControls = (
   }, [channel, frameDocument, getStoryContext, isFollowingControls, story]);
 };
 
-type MobileStoryFrameProps = {
+type StoryFrameProps = {
   story: PreparedStory;
-  isFollowingControls: boolean;
+  viewport: ViewportKey;
+  isPrimary: boolean;
 };
 
-// The frame keeps a phone-sized viewport, so screen-relative sizes such as
-// h-screen measure the same however tall the box around it is. The box shrinks
-// to shorter stories, and taller ones scroll inside it as on a phone
-export const MobileStoryFrame = ({
-  story,
-  isFollowingControls,
-}: MobileStoryFrameProps) => {
+// Tailwind's breakpoints respond to the window, so each story gets an iframe
+// at the screen's size, which also keeps its dialogs off the docs page. Wider
+// screens scale down to fit. The box shrinks to shorter stories, and taller
+// ones scroll inside it as on a real screen
+export const StoryFrame = ({ story, viewport, isPrimary }: StoryFrameProps) => {
   const frameContainerRef = useRef<HTMLDivElement>(null);
   const frameDocument = useFrameDocument(frameContainerRef);
   const contentHeight = useContentHeight(frameDocument);
-  useFollowControls(frameDocument, story, isFollowingControls);
+  const availableWidth = useRenderedSize(
+    frameContainerRef,
+    '[data-story-block]',
+  )?.width;
+  useFollowControls(frameDocument, story, isPrimary);
+
+  const screen = getScreenSize(viewport);
+  const scale = availableWidth ? Math.min(1, availableWidth / screen.width) : 1;
+  const visibleHeight = Math.min(contentHeight ?? screen.height, screen.height);
+  const style: CSSProperties &
+    Record<'--screen-width' | '--frame-height' | '--frame-scale', string> = {
+    '--screen-width': `${screen.width}px`,
+    '--frame-height': `${visibleHeight * scale}px`,
+    '--frame-scale': String(scale),
+  };
 
   return (
     <div
       ref={frameContainerRef}
-      style={{
-        height: Math.min(
-          contentHeight ?? PHONE_SCREEN_HEIGHT,
-          PHONE_SCREEN_HEIGHT,
-        ),
-      }}
-      className='w-[375px] overflow-hidden rounded ring-1 ring-black/10'
+      style={style}
+      className='[&_[data-story-block]]:h-(--frame-height) [&_[data-story-block]]:overflow-hidden [&_[data-story-block]>div]:mx-auto [&_[data-story-block]>div]:w-(--screen-width)! [&_[data-story-block]>div]:origin-top-left [&_[data-story-block]>div]:scale-(--frame-scale)'
     >
-      <Story
+      <Canvas
         of={story.moduleExport}
-        inline={false}
-        height={`${PHONE_SCREEN_HEIGHT}px`}
+        withToolbar={isPrimary}
+        story={{
+          inline: false,
+          height: `${screen.height}px`,
+          __primary: isPrimary,
+          __forceInitialArgs: !isPrimary,
+        }}
+        source={{ __forceInitialArgs: !isPrimary }}
       />
     </div>
   );
