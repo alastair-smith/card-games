@@ -75,7 +75,7 @@ export default defineConfig({
         link: 'https://playcards.games',
       },
       {
-        text: '<img class="app-link-icon" src="/stories-icon.svg" alt="">Storybook',
+        text: '<img class="app-link-icon" src="/stories-icon.svg" alt="">Design',
         link: 'https://design.playcards.games',
       },
     ],
