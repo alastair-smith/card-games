@@ -85,6 +85,12 @@
       }
     }
   },
+  "plugins": [
+    {
+      "path": "./biome-plugins/story-meta-title.grit",
+      "includes": ["**/*.stories.tsx"]
+    }
+  ],
   "overrides": [
     {
       "includes": [
