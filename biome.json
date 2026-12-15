@@ -85,6 +85,60 @@
       }
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "**/yaniv/**",
+        "**/yaniv.*",
+        "**/yaniv-*",
+        "!**/*.test.*",
+        "!**/*.stories.*"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/shithead", "**/shithead/**"],
+                    "message": "Games shouldn't import from each other. Move what both games need out of the game's folders."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "**/shithead/**",
+        "**/shithead.*",
+        "**/shithead-*",
+        "!**/*.test.*",
+        "!**/*.stories.*"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/yaniv", "**/yaniv/**"],
+                    "message": "Games shouldn't import from each other. Move what both games need out of the game's folders."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "vcs": {
     "clientKind": "git",
     "defaultBranch": "main",
