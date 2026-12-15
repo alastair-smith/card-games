@@ -100,8 +100,7 @@ jobs:
             fi
           }
 
-          # A game's own files. A game's E2E jobs skip changes only to the
-          # other game's files
+          # Keep in sync with the import rules in biome.json's overrides
           game_paths=(
             'apps/web/src/app/<game>/**'
             'apps/web/src/server/api/routers/<game>/**'
