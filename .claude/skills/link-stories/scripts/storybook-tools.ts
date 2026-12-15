@@ -6,9 +6,8 @@ export const STORYBOOK_ORIGIN = 'http://localhost:6006';
 export const STORY_ID = /^[a-z0-9-]+--[a-z0-9-]+$/;
 
 /**
- * Runs one of Storybook's `storybook tools` commands with `input` as its
- * arguments and returns its JSON result checked against `schema`. Most run
- * from the Storybook config alone; `stories preview` needs Storybook running.
+ * Most tools run from the Storybook config alone; `stories preview` needs
+ * Storybook running.
  */
 export async function runStorybookTool<Schema extends z.ZodType>(
   command: [toolset: string, tool: string],

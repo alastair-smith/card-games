@@ -88,7 +88,7 @@
   "plugins": [
     {
       "path": "./biome-plugins/story-meta-title.grit",
-      "includes": ["**/*.stories.tsx"]
+      "includes": ["**/*.stories.ts", "**/*.stories.tsx"]
     }
   ],
   "overrides": [
