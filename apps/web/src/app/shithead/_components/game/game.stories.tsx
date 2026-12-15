@@ -92,7 +92,7 @@ const handProps = {
 const meta = {
   title: 'Shithead / Game',
   component: Game,
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   args: {
     gameStage: GameStage.IN_PROGRESS,
     turnStep: TurnStep.PLAY,

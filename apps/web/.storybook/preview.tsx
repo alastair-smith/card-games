@@ -10,6 +10,8 @@ import { getSystemTheme } from './theme';
 
 window.addEventListener('keydown', preventBrowserSearch);
 
+const CONTAINER_SIZES = ['fit', 'fullWidth', 'fullScreen'];
+
 const preview: Preview = {
   tags: ['autodocs'],
   parameters: {
@@ -38,19 +40,31 @@ const preview: Preview = {
     interactions: { disable: true },
   },
   decorators: [
-    (Story, { viewMode, parameters }) => (
-      <div
-        className={cn(
-          'bg-main-background background-noise prose text-dark-text',
-          // Not min-h-screen, which a phone's browser measures with its address bar hidden
-          viewMode === 'story' && 'min-h-dvh',
-          !parameters.isFullScreen && 'p-4',
-        )}
-      >
-        <Toaster />
-        <Story />
-      </div>
-    ),
+    (Story, { viewMode, parameters }) => {
+      const { containerSize = 'fit' } = parameters;
+      // Storybook's parameters are untyped, so catch typos when the story renders
+      if (!CONTAINER_SIZES.includes(containerSize)) {
+        throw new Error(
+          `containerSize must be one of ${CONTAINER_SIZES.join(', ')}, not '${containerSize}'`,
+        );
+      }
+
+      return (
+        <div
+          className={cn(
+            'bg-main-background background-noise prose text-dark-text',
+            // Not min-h-screen, which a phone's browser measures with its address bar hidden
+            viewMode === 'story' && 'min-h-dvh',
+            containerSize !== 'fullScreen' &&
+              'flex flex-col items-center justify-center p-4',
+            containerSize === 'fullWidth' && '*:w-full',
+          )}
+        >
+          <Toaster />
+          <Story />
+        </div>
+      );
+    },
   ],
 };
 

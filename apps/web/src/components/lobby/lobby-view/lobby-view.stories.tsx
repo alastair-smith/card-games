@@ -9,7 +9,7 @@ import LobbyView from '.';
 const meta = {
   title: 'Lobby / Lobby View',
   component: LobbyView,
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   decorators: [
     (Story) => (
       <div className='not-prose'>

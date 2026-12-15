@@ -46,7 +46,7 @@ const tiedWinner = (id: string, name: string) =>
 const meta = {
   title: 'Yaniv / Game Over',
   component: GameOver,
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   args: {
     userId: '2' as UserId,
     players: [alice, bob, charlie, david, eve, frank],

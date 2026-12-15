@@ -24,6 +24,7 @@ const niles = buildPlayer({
 const meta = {
   title: 'Lobby / Ready Bar',
   component: ReadyBar,
+  parameters: { containerSize: 'fullWidth' },
   decorators: [
     (Story) => (
       <Card variant='panel' className='not-prose p-3'>

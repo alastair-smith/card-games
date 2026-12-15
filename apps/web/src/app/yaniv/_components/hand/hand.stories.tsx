@@ -9,6 +9,7 @@ import { Hand } from '.';
 const meta = {
   title: 'Yaniv / Hand',
   component: Hand,
+  parameters: { containerSize: 'fullWidth' },
   args: {
     color: 'cyan',
     cards: [

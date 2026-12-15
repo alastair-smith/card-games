@@ -108,7 +108,7 @@ const userCards: YanivPlayingCard[] = [
 const meta = {
   title: 'Yaniv / Game',
   component: Game,
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   args: {
     onEmojiClick: fn(),
     onEndTurnClick: fn(),

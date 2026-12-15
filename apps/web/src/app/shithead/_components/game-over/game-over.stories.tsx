@@ -24,7 +24,7 @@ const player = (
 const meta = {
   title: 'Shithead / Game Over',
   component: GameOver,
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   args: {
     // Seat order, so the screen has to sort by finishing position
     players: [

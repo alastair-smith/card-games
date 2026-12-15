@@ -33,7 +33,7 @@ const longName = Array.from({ length: MAX_NAME_LENGTH }, () => 'W').join(
 const meta = {
   title: 'High Card / Game',
   component: Game,
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   args: {
     onEmojiClick: fn(),
     reactions: {},
