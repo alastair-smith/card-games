@@ -4,6 +4,8 @@
       "Bash(./.claude/skills/check-css/scripts/show-compiled-css.ts *)",
       "Bash(./.claude/skills/check-urls/scripts/check-urls.ts *)",
       "Bash(./.claude/skills/dev-servers/scripts/wait-for-server.ts *)",
+      "Bash(./.claude/skills/link-stories/scripts/changed-stories.ts)",
+      "Bash(./.claude/skills/link-stories/scripts/changed-stories.ts *)",
       "Bash(./.claude/skills/link-stories/scripts/find-stories.ts *)",
       "Bash(./.claude/skills/link-stories/scripts/story-url.ts *)",
       "Bash(./.claude/skills/manage-branch/scripts/create-branch.ts *)",

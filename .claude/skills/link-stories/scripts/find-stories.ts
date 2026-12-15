@@ -8,10 +8,10 @@ import {
   parseArguments,
 } from '../../lib/script-helpers.ts';
 import {
-  callStorybookTool,
   getPreviewOrigin,
   getStoryUrl,
-} from './storybook-mcp.ts';
+  runStorybookTool,
+} from './storybook-tools.ts';
 
 const usage =
   'Usage: find-stories.ts --component <path> [--component <path> ...] [--pr <PR number>]';
@@ -50,8 +50,8 @@ const findSchema = z.object({
   ),
 });
 
-const { results } = await callStorybookTool(
-  'stories-find-by-component',
+const { results } = await runStorybookTool(
+  ['stories', 'find-by-component'],
   {
     componentPaths: componentPaths.map((componentPath) =>
       path.resolve(componentPath),
