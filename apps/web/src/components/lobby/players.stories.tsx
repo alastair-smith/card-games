@@ -34,6 +34,7 @@ const longName = Array.from({ length: MAX_NAME_LENGTH })
 const meta = {
   title: 'Lobby / Players',
   component: Players,
+  parameters: { isFullWidth: true },
   args: {
     players: [player('1', 'Frank', { isUser: true, isHost: true })],
     minPlayers: 4,

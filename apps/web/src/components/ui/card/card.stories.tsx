@@ -11,6 +11,7 @@ import {
 const meta = {
   title: 'UI Components / Card',
   component: Card,
+  parameters: { isFullWidth: true },
   args: {
     variant: 'default',
     className: 'max-w-sm',

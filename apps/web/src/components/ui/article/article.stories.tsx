@@ -21,6 +21,7 @@ import {
 const meta = {
   title: 'UI Components / Article',
   component: Article,
+  parameters: { isFullWidth: true },
   args: {
     includeContents: true,
   },

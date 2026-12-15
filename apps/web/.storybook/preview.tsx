@@ -44,7 +44,9 @@ const preview: Preview = {
           'bg-main-background background-noise prose text-dark-text',
           // Not min-h-screen, which a phone's browser measures with its address bar hidden
           viewMode === 'story' && 'min-h-dvh',
-          !parameters.isFullScreen && 'p-4',
+          !parameters.isFullScreen &&
+            'flex flex-col items-center justify-center p-4',
+          parameters.isFullWidth && '*:w-full',
         )}
       >
         <Toaster />

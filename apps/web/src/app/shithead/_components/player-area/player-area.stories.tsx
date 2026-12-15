@@ -121,18 +121,18 @@ const renderFivePlayers =
   );
 
 export const FivePlayers: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: { controls: { disable: true }, isFullWidth: true },
   render: renderFivePlayers(normalNamePlayers, { isFinished: false }),
 };
 
 /** The worst case for overlaps: 5 long names, every card on the table. */
 export const FivePlayersLongestNames: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: { controls: { disable: true }, isFullWidth: true },
   render: renderFivePlayers(longestNamePlayers, { isFinished: false }),
 };
 
 export const FivePlayersAllFinished: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: { controls: { disable: true }, isFullWidth: true },
   args: { cardCount: 0, tableCards: emptyTableCards },
   render: renderFivePlayers(longestNamePlayers, { isFinished: true }),
 };

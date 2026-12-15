@@ -28,6 +28,7 @@ const BIGGEST_HAND = standardDeck.slice(2);
 const meta = {
   title: 'Shithead / Hand',
   component: Hand,
+  parameters: { isFullWidth: true },
   // Fills the hand's tab, as in the game
   decorators: [
     (Story) => (

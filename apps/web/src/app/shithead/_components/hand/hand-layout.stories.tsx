@@ -7,6 +7,7 @@ import { HandBox, HandLayout } from './hand-layout';
 const meta = {
   title: 'Shithead / Hand Box',
   component: HandBox,
+  parameters: { isFullWidth: true },
   args: {
     title: 'Your hand',
     isUserActing: false,
