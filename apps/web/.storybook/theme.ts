@@ -1,7 +1,7 @@
 import { create } from 'storybook/theming';
 
 const brand = {
-  brandTitle: 'Play Cards',
+  brandTitle: 'Design.PlayCards',
   brandUrl: './',
   brandTarget: '_self',
   fontBase:
