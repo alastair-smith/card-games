@@ -15,7 +15,7 @@ const usage =
 // GitHub issues and PRs with gh
 const ALLOWED_HOSTS = ['playcards.games'] as const;
 
-const STORYBOOK_HOST = 'stories.playcards.games';
+const STORYBOOK_HOST = 'design.playcards.games';
 const STORYBOOK_DEV_PORT = '6006';
 const DOCS_DEV_PORT = '5173';
 

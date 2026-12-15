@@ -32,7 +32,7 @@ kebab-case, describing what's shown.
   follows `?path=/story/` in Storybook's URL. Prefer a story when the change
   is to one component, since it needs no game set up
 - **Live story:** pass `--live` with `--story` to capture the story from
-  `main`'s hosted stories at `https://stories.playcards.games` instead, such
+  `main`'s hosted stories at `https://design.playcards.games` instead, such
   as for a PR's previous screenshots. It needs no local Storybook, and a story
   the branch adds isn't there yet
 - **Story args:** pass `--args` with `--story` to set the story's args, such
