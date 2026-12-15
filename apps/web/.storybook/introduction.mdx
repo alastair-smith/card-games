@@ -9,7 +9,7 @@ The components of Play Cards, the app for playing multiplayer card games online 
 ## What it's for
 
 - **Building and reviewing UI:** each story renders a component with fixed props, so a state that's hard to reach in a real game, such as a Yaniv call or the end of a game, is one click away
-- **Checking both screen sizes:** each component's Docs page shows every story at a smaller and a larger screen size side by side, and the viewport toolbar sets the size of a single story
+- **Checking screen sizes:** the viewport menu in the toolbar sets the screen size of a story. A component's Docs page shows its stories at the page's width, without running their `play` functions
 - **Testing:** in CI, each story runs as a test in a real browser. A story's `play` function clicks or types through it and checks the result, and the accessibility addon warns about problems it finds
 - **Previewing pull requests:** each pull request that changes the app gets its own copy of this Storybook
 

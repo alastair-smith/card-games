@@ -41,4 +41,8 @@ type Story = StoryObj<DialogStoryProps>;
 
 export const DialogExample: Story = {};
 
-export const OpenByDefault: Story = { args: { defaultOpen: true } };
+// In its own frame on the docs page, as an open dialog would cover the page
+export const OpenByDefault: Story = {
+  args: { defaultOpen: true },
+  parameters: { docs: { story: { inline: false, height: '400px' } } },
+};

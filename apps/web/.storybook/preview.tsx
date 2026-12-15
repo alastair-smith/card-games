@@ -3,7 +3,7 @@ import { MINIMAL_VIEWPORTS } from 'storybook/viewport';
 import '~/styles/globals.css';
 import { Toaster } from '~/components/ui/toast';
 import { cn } from '~/utils/cn';
-import { DocsPage } from './docs-page';
+import { DocsStoryWithStoryViewAction } from './docs-story';
 import { PHONE_VIEWPORT, PHONE_VIEWPORT_KEY } from './phone-viewport';
 import { preventBrowserSearch } from './prevent-browser-search';
 import { getSystemTheme } from './theme';
@@ -16,7 +16,8 @@ const preview: Preview = {
     layout: 'fullscreen',
     docs: {
       theme: getSystemTheme(),
-      page: DocsPage,
+      canvas: { withToolbar: true },
+      components: { DocsStory: DocsStoryWithStoryViewAction },
     },
     controls: {
       disableSaveFromUI: true,
