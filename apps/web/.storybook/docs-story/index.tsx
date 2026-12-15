@@ -7,6 +7,7 @@ import {
   Subheading,
   useOf,
 } from '@storybook/addon-docs/blocks';
+import { JumpToIcon } from '@storybook/icons';
 import { type ComponentProps, useContext } from 'react';
 import { SELECT_STORY } from 'storybook/internal/core-events';
 
@@ -34,7 +35,11 @@ export const DocsStoryWithStoryViewAction = ({
         withToolbar={story.parameters.docs?.canvas?.withToolbar ?? withToolbar}
         additionalActions={[
           {
-            title: 'Story view',
+            title: (
+              <>
+                <JumpToIcon /> Story view
+              </>
+            ),
             onClick: () => channel.emit(SELECT_STORY, { storyId: story.id }),
           },
         ]}
