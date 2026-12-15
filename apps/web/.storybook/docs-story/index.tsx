@@ -34,7 +34,7 @@ export const DocsStoryWithStoryViewAction = ({
         withToolbar={story.parameters.docs?.canvas?.withToolbar ?? withToolbar}
         additionalActions={[
           {
-            title: 'Open in story view',
+            title: 'Story view',
             onClick: () => channel.emit(SELECT_STORY, { storyId: story.id }),
           },
         ]}
