@@ -12,7 +12,7 @@ set -euo pipefail
 
 status=$1
 marker='<!-- storybook-preview'
-badges_url='https://stories.playcards.games/preview-badges'
+badges_url='https://design.playcards.games/preview-badges'
 run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 sha=${HEAD_SHA::7}
 

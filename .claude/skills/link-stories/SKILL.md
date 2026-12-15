@@ -47,7 +47,7 @@ such as JSX, give the user written steps instead.
 
 ## Hosted stories
 
-`main`'s stories are at `https://stories.playcards.games`, and each PR that
+`main`'s stories are at `https://design.playcards.games`, and each PR that
 changes the app gets a preview. When the branch has a PR, pass `--pr` with its
 number to either script, and it prints each story's link on that preview too,
 built from the PR number:

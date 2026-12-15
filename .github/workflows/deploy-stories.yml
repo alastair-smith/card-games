@@ -35,7 +35,7 @@ jobs:
     # read from a workflow run on any other branch
     environment:
       name: stories
-      url: https://stories.playcards.games
+      url: https://design.playcards.games
     steps:
       - name: Checkout
         uses: actions/checkout@v7

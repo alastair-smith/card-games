@@ -7,12 +7,12 @@ description: Check that links to our own sites (playcards.games and its subdomai
 # Check URLs
 
 Use this rather than `curl` for playcards.games, its subdomains such as
-docs.playcards.games and stories.playcards.games, and the dev servers on
+docs.playcards.games and design.playcards.games, and the dev servers on
 localhost (ports 3000, 6006 and 5173), for pages that aren't deployed yet:
 
 ```bash
 ./.claude/skills/check-urls/scripts/check-urls.ts --url https://docs.playcards.games/technical/testing-strategy#story-tests
-./.claude/skills/check-urls/scripts/check-urls.ts --url https://stories.playcards.games --header x-frame-options
+./.claude/skills/check-urls/scripts/check-urls.ts --url https://design.playcards.games --header x-frame-options
 ./.claude/skills/check-urls/scripts/check-urls.ts --url http://localhost:5173/technical/new-page
 ```
 

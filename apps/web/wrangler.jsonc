@@ -5,7 +5,7 @@
   "assets": {
     "directory": "./storybook-static"
   },
-  "routes": [{ "pattern": "stories.playcards.games", "custom_domain": true }],
+  "routes": [{ "pattern": "design.playcards.games", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": true,
   "previews": {}

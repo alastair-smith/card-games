@@ -32,7 +32,7 @@ export const SIZES = [
 
 const STORYBOOK_ORIGIN = 'http://localhost:6006';
 // main's stories, deployed on each merge
-export const HOSTED_STORYBOOK_ORIGIN = 'https://stories.playcards.games';
+export const HOSTED_STORYBOOK_ORIGIN = 'https://design.playcards.games';
 const STORY_ID = /^[a-z0-9-]+--[a-z0-9-]+$/;
 // Storybook's URL args: name:value pairs split by ;, where a value is plain
 // text or a special value such as !true. Storybook ignores other characters
