@@ -11,7 +11,7 @@ import { JumpToIcon } from '@storybook/icons';
 import { type ComponentProps, useContext } from 'react';
 import { SELECT_STORY } from 'storybook/internal/core-events';
 
-// A copy of Storybook's DocsStory block, which can't add Canvas actions
+/** A copy of Storybook's DocsStory block, which can't add Canvas actions */
 export const DocsStoryWithStoryViewAction = ({
   of,
   expanded = true,
