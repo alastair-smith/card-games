@@ -27,7 +27,7 @@ const siteIcon = (src: string) =>
 
 const SITE_LINKS = [
   {
-    label: 'App',
+    label: 'PlayCards.Games',
     href: 'https://playcards.games',
     icon: () => siteIcon('./app-icon.svg'),
   },
