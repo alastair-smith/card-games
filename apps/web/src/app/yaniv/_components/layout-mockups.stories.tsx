@@ -1199,7 +1199,7 @@ const meta = {
   title: 'Yaniv / Mockups / Layout redesign',
   component: MockGame,
   tags: ['!autodocs'],
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   globals: { viewport: { value: 'phone' } },
   args: {
     players: withTurn(0),
@@ -1270,7 +1270,7 @@ const withYanivCalledBy = (callerIndex: number, turnIndex: number) =>
   );
 
 export const PlayerTags: Story = {
-  parameters: { isFullScreen: false },
+  parameters: { containerSize: 'fit' },
   render: ({ userId, yanivStyle }) => (
     <div className='not-prose flex flex-col gap-4'>
       {Object.values(GameStep).map((step) => (
@@ -1304,7 +1304,7 @@ export const PlayerTags: Story = {
 };
 
 export const PlayerTagsYanivCalled: Story = {
-  parameters: { isFullScreen: false },
+  parameters: { containerSize: 'fit' },
   render: ({ userId }) => (
     <div className='not-prose flex flex-col gap-4'>
       {YANIV_STYLES.map((yanivStyle) => (

@@ -6,7 +6,7 @@ import { TurnActions } from '.';
 const meta = {
   title: 'Yaniv / Turn Actions',
   component: TurnActions,
-  parameters: { isFullWidth: true },
+  parameters: { containerSize: 'fullWidth' },
   args: {
     stage: GameViewStage.PICKING_CARDS,
     isRunSelected: false,

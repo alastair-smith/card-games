@@ -21,7 +21,7 @@ const host = buildPlayer({
 const meta = {
   title: 'Yaniv / Lobby',
   component: YanivLobbyView,
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   decorators: [
     (Story) => (
       <div className='not-prose'>

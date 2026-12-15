@@ -20,7 +20,7 @@ const host = buildPlayer({
 const meta = {
   title: 'Shithead / Lobby',
   component: ShitheadLobbyView,
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   decorators: [
     (Story) => (
       <div className='not-prose'>

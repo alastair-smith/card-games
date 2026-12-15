@@ -33,7 +33,7 @@ const longGamePlayers = [
 const meta = {
   title: 'Yaniv / Scoreboard',
   component: Scoreboard,
-  parameters: { isFullWidth: true },
+  parameters: { containerSize: 'fullWidth' },
   args: {
     className: 'text-dark-text',
     userId: '2' as UserId,

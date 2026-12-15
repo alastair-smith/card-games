@@ -6,7 +6,7 @@ import InvitePlayersComponent from './invite-players';
 const meta = {
   title: 'Lobby / Invite Players',
   component: InvitePlayersComponent,
-  parameters: { isFullWidth: true },
+  parameters: { containerSize: 'fullWidth' },
   args: {
     code: '123456' as GameCode,
     className: 'max-w-xl',

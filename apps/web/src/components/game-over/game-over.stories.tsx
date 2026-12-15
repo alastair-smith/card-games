@@ -5,7 +5,7 @@ import { GameOver } from '.';
 const meta = {
   title: 'Game Over',
   component: GameOver,
-  parameters: { isFullScreen: true },
+  parameters: { containerSize: 'fullScreen' },
   args: {
     gameType: GameType.SHITHEAD,
     title: 'Kevin wins!',

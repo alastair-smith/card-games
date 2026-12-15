@@ -41,7 +41,7 @@ const withTurn = (turnIndex: number, yanivCallerIndex?: number) =>
 const meta = {
   title: 'Yaniv / Player Strip',
   component: PlayerStrip,
-  parameters: { isFullWidth: true },
+  parameters: { containerSize: 'fullWidth' },
   args: {
     players: withTurn(1),
     userId: '1' as UserId,
