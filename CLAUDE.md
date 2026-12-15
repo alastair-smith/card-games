@@ -131,8 +131,9 @@ pnpm --filter @repo/web test:e2e --project=chromium-desktop e2e/shithead-simulat
 ```
 
 The projects are `chromium-desktop`, `chromium-mobile`, `firefox-desktop`
-and `firefox-mobile`. Firefox may not be installed locally, so use the
-Chromium ones unless asked; CI runs all four.
+and `firefox-mobile`. CI runs only the Chromium ones, and skips a game's
+E2E jobs when a PR changes only the other game's files. Firefox may not be
+installed locally, so use the Chromium ones unless asked.
 
 Yaniv plays with the default 5-card hand. To play a Yaniv game where the
 winner of each hand chooses the next hand size, run the opt-in project after

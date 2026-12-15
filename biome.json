@@ -85,6 +85,70 @@
       }
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "apps/web/src/app/yaniv/**",
+        "apps/web/src/server/api/routers/yaniv/**",
+        "apps/web/src/server/state/game/yaniv/**",
+        "apps/web/src/utils/yaniv/**",
+        "apps/web/src/types/games/yaniv.ts",
+        "apps/web/src/server/data/yaniv.ts",
+        "apps/web/src/server/events/yaniv.ts",
+        "apps/web/e2e/yaniv-simulation.spec.ts",
+        "!**/*.test.*",
+        "!**/*.stories.*"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/shithead", "**/shithead/**"],
+                    "message": "CI skips Shithead's E2E tests for changes only to Yaniv's files, so Yaniv can't import Shithead's code. Move what both games need out of the game's folders."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "apps/web/src/app/shithead/**",
+        "apps/web/src/server/api/routers/shithead/**",
+        "apps/web/src/server/state/game/shithead/**",
+        "apps/web/src/utils/shithead/**",
+        "apps/web/src/types/games/shithead.ts",
+        "apps/web/src/server/data/shithead.ts",
+        "apps/web/src/server/events/shithead.ts",
+        "apps/web/e2e/shithead-simulation.spec.ts",
+        "!**/*.test.*",
+        "!**/*.stories.*"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/yaniv", "**/yaniv/**"],
+                    "message": "CI skips Yaniv's E2E tests for changes only to Shithead's files, so Shithead can't import Yaniv's code. Move what both games need out of the game's folders."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "vcs": {
     "clientKind": "git",
     "defaultBranch": "main",

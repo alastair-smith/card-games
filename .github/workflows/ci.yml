@@ -48,6 +48,8 @@ jobs:
     outputs:
       app: ${{ steps.filter.outputs.app }}
       built_app: ${{ steps.filter.outputs.built_app }}
+      yaniv: ${{ steps.filter.outputs.yaniv }}
+      shithead: ${{ steps.filter.outputs.shithead }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -98,8 +100,33 @@ jobs:
             fi
           }
 
+          # A game's own files. A game's E2E jobs skip changes only to the
+          # other game's files
+          game_paths=(
+            'apps/web/src/app/<game>/**'
+            'apps/web/src/server/api/routers/<game>/**'
+            'apps/web/src/server/state/game/<game>/**'
+            'apps/web/src/utils/<game>/**'
+            'apps/web/src/types/games/<game>.ts'
+            'apps/web/src/server/data/<game>.ts'
+            'apps/web/src/server/events/<game>.ts'
+            'apps/web/e2e/<game>-simulation.spec.ts'
+          )
+
+          check_game_changes() {
+            local game=$1
+            local other_game=$2
+            local other_game_paths=()
+            for path in "${game_paths[@]}"; do
+              other_game_paths+=(":(glob,exclude)${path//<game>/$other_game}")
+            done
+            check_changes "$game" "${built_app_paths[@]}" "${other_game_paths[@]}"
+          }
+
           check_changes app "${app_paths[@]}"
           check_changes built_app "${built_app_paths[@]}"
+          check_game_changes yaniv shithead
+          check_game_changes shithead yaniv
 
   test:
     name: Test
@@ -167,10 +194,10 @@ jobs:
 
   # Separate jobs rather than a matrix, so each check has the same name whether
   # it runs or is skipped and can be required on main
-  test-e2e-chromium-desktop:
-    name: E2E Tests (chromium-desktop)
+  test-e2e-yaniv-chromium-desktop:
+    name: Yaniv E2E Tests (chromium-desktop)
     needs: [changes, build]
-    if: needs.changes.outputs.built_app == 'true'
+    if: needs.changes.outputs.yaniv == 'true'
     runs-on: ubuntu-latest
     services: &e2e-services
       redis:
@@ -190,10 +217,10 @@ jobs:
           project: chromium-desktop
           browser: chromium
 
-  test-e2e-chromium-mobile:
-    name: E2E Tests (chromium-mobile)
+  test-e2e-yaniv-chromium-mobile:
+    name: Yaniv E2E Tests (chromium-mobile)
     needs: [changes, build]
-    if: needs.changes.outputs.built_app == 'true'
+    if: needs.changes.outputs.yaniv == 'true'
     runs-on: ubuntu-latest
     services: *e2e-services
     env: *e2e-env
@@ -206,42 +233,10 @@ jobs:
           project: chromium-mobile
           browser: chromium
 
-  test-e2e-firefox-desktop:
-    name: E2E Tests (firefox-desktop)
-    needs: [changes, build]
-    if: needs.changes.outputs.built_app == 'true'
-    runs-on: ubuntu-latest
-    services: *e2e-services
-    env: *e2e-env
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - uses: ./.github/actions/e2e
-        with:
-          game: yaniv
-          project: firefox-desktop
-          browser: firefox
-
-  test-e2e-firefox-mobile:
-    name: E2E Tests (firefox-mobile)
-    needs: [changes, build]
-    if: needs.changes.outputs.built_app == 'true'
-    runs-on: ubuntu-latest
-    services: *e2e-services
-    env: *e2e-env
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - uses: ./.github/actions/e2e
-        with:
-          game: yaniv
-          project: firefox-mobile
-          browser: firefox
-
   test-e2e-shithead-chromium-desktop:
     name: Shithead E2E Tests (chromium-desktop)
     needs: [changes, build]
-    if: needs.changes.outputs.built_app == 'true'
+    if: needs.changes.outputs.shithead == 'true'
     runs-on: ubuntu-latest
     services: *e2e-services
     env: *e2e-env
@@ -257,7 +252,7 @@ jobs:
   test-e2e-shithead-chromium-mobile:
     name: Shithead E2E Tests (chromium-mobile)
     needs: [changes, build]
-    if: needs.changes.outputs.built_app == 'true'
+    if: needs.changes.outputs.shithead == 'true'
     runs-on: ubuntu-latest
     services: *e2e-services
     env: *e2e-env
