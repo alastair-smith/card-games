@@ -100,7 +100,7 @@ jobs:
             fi
           }
 
-          # Keep in sync with the import rules in biome.json's overrides
+          # biome.json's import rules must cover each of these paths
           game_paths=(
             'apps/web/src/app/<game>/**'
             'apps/web/src/server/api/routers/<game>/**'

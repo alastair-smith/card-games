@@ -88,14 +88,9 @@
   "overrides": [
     {
       "includes": [
-        "apps/web/src/app/yaniv/**",
-        "apps/web/src/server/api/routers/yaniv/**",
-        "apps/web/src/server/state/game/yaniv/**",
-        "apps/web/src/utils/yaniv/**",
-        "apps/web/src/types/games/yaniv.ts",
-        "apps/web/src/server/data/yaniv.ts",
-        "apps/web/src/server/events/yaniv.ts",
-        "apps/web/e2e/yaniv-simulation.spec.ts",
+        "**/yaniv/**",
+        "**/yaniv.*",
+        "**/yaniv-*",
         "!**/*.test.*",
         "!**/*.stories.*"
       ],
@@ -119,14 +114,9 @@
     },
     {
       "includes": [
-        "apps/web/src/app/shithead/**",
-        "apps/web/src/server/api/routers/shithead/**",
-        "apps/web/src/server/state/game/shithead/**",
-        "apps/web/src/utils/shithead/**",
-        "apps/web/src/types/games/shithead.ts",
-        "apps/web/src/server/data/shithead.ts",
-        "apps/web/src/server/events/shithead.ts",
-        "apps/web/e2e/shithead-simulation.spec.ts",
+        "**/shithead/**",
+        "**/shithead.*",
+        "**/shithead-*",
         "!**/*.test.*",
         "!**/*.stories.*"
       ],
