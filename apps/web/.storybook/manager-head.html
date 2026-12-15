@@ -8,6 +8,11 @@
     font-weight: bold;
   }
 
+  .sidebar-header img {
+    /* biome-ignore lint/complexity/noImportantStyles: Storybook caps the logo at 150px wide with !important, too small for the title's text */
+    max-width: 210px !important;
+  }
+
   [role='row'].sidebar-item:not([data-selected='true']) svg {
     color: inherit;
     opacity: 0.6;
