@@ -85,7 +85,6 @@
     "@storybook/addon-docs": "^11.0.3",
     "@storybook/addon-mcp": "^11.0.3",
     "@storybook/addon-vitest": "^11.0.3",
-    "@storybook/icons": "^2.2.0",
     "@storybook/nextjs-vite": "^11.0.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
