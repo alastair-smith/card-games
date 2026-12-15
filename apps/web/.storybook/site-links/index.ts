@@ -32,12 +32,12 @@ const SITE_LINKS = [
     icon: () => siteIcon('./app-icon.svg'),
   },
   {
-    label: 'Docs.PlayCards',
+    label: 'Docs',
     href: 'https://docs.playcards.games',
     icon: () => siteIcon('./docs-icon.svg'),
   },
   {
-    label: 'GitHub',
+    label: 'Code',
     href: 'https://github.com/alastair-smith/card-games',
     icon: githubIcon,
   },
@@ -58,10 +58,14 @@ export const SiteLinks = () => [
         asChild: true,
         variant: 'ghost',
         size: 'small',
-        padding: 'small',
-        ariaLabel: siteLink.label,
+        ariaLabel: false,
       },
-      createElement('a', { href: siteLink.href }, siteLink.icon()),
+      createElement(
+        'a',
+        { href: siteLink.href },
+        siteLink.icon(),
+        siteLink.label,
+      ),
     ),
   ),
 ];
