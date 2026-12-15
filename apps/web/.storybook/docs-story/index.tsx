@@ -37,7 +37,7 @@ export const DocsStoryWithStoryViewAction = ({
           {
             title: (
               <>
-                <JumpToIcon /> Story view
+                <JumpToIcon /> View story
               </>
             ),
             onClick: () => channel.emit(SELECT_STORY, { storyId: story.id }),
