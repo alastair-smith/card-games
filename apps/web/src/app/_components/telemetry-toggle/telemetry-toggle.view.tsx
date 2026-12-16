@@ -4,7 +4,6 @@ import { cn } from '~/utils/cn';
 
 type TelemetryToggleViewProps = {
   className?: string | undefined;
-  /** Null until the saved choice has been read. */
   isTelemetryEnabled: boolean | null;
   onTelemetryChange: (isEnabled: boolean) => void;
 };

@@ -25,7 +25,6 @@ const joinSchema = z.object({
 
 type JoinGameProps = {
   className?: string;
-  /** Validated straight away, so an invalid one shows its error. */
   defaultCode?: string;
   onJoin: (code: GameCode) => void;
 };
