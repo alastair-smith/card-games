@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { protectedProcedure } from '~/server/api/trpc';
-import { removePlayer } from '~/server/state/game/high-card/remove-player';
+import { removePlayer } from '~/server/state/lobby/remove-player';
 import { gameCodeSchema } from '~/types/game';
 
 export const leaveGame = protectedProcedure

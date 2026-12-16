@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { protectedProcedure } from '~/server/api/trpc';
-import { makeHost as makeHostState } from '~/server/state/game/high-card/make-host';
+import { makeHost as makeHostState } from '~/server/state/lobby/make-host';
 import { userIdSchema } from '~/types/entities';
 import { gameCodeSchema } from '~/types/game';
 

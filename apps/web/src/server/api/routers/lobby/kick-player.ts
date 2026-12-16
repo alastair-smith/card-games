@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { protectedProcedure } from '~/server/api/trpc';
-import { removePlayer } from '~/server/state/game/high-card/remove-player';
+import { removePlayer } from '~/server/state/lobby/remove-player';
 import { userIdSchema } from '~/types/entities';
 import { gameCodeSchema } from '~/types/game';
 

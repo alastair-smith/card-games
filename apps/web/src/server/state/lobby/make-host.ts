@@ -4,7 +4,7 @@ import emitter from '~/server/events/emitter';
 import { getLobbyChannel } from '~/server/events/lobby';
 import { withLock } from '~/server/state/lib/locks';
 import type { UserId } from '~/types/entities';
-import { type GameCode, GameType } from '~/types/game';
+import type { GameCode } from '~/types/game';
 import { logger } from '~/utils/logger';
 
 export async function makeHost({
@@ -27,7 +27,7 @@ export async function makeHost({
       });
     }
 
-    if (lobby.type !== GameType.HIGH_CARD && lobby.isGameStarted) {
+    if (lobby.isGameStarted) {
       logger.warn(`Lobby ${gameCode} has already started.`);
       throw new TRPCError({
         code: 'CONFLICT',

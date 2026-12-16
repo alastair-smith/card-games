@@ -51,7 +51,7 @@ describe('yanivDeck', () => {
     it('clears an existing deck when created with no cards', async () => {
       await yanivDeck.createDeck(code, testCards);
       await yanivDeck.createDeck(code, []);
-      expect(await yanivDeck.deckExists(code)).toBe(false);
+      expect(await yanivDeck.getDeckSize(code)).toBe(0);
     });
 
     it('sets the deck to expire', async () => {
@@ -114,19 +114,6 @@ describe('yanivDeck', () => {
           await yanivDeck.drawCards(code, 3, { errorOnNoCards: false }),
         ).toEqual([]);
       });
-    });
-  });
-
-  describe('deckExists', () => {
-    it('returns true when cards remain', async () => {
-      await yanivDeck.createDeck(code, [aceOfSpades]);
-      expect(await yanivDeck.deckExists(code)).toBe(true);
-    });
-
-    it('returns false after all cards are drawn', async () => {
-      await yanivDeck.createDeck(code, [aceOfSpades]);
-      await yanivDeck.drawCard(code);
-      expect(await yanivDeck.deckExists(code)).toBe(false);
     });
   });
 });

@@ -1,7 +1,6 @@
 import { EventEmitter } from 'node:events';
 import { context, SpanStatusCode, trace } from '@opentelemetry/api';
 import type { z } from 'zod';
-import type { GameState as HighCardGameState } from '~/server/data/high-card';
 import type { lobbySchema } from '~/server/data/lobby';
 import { GAME_CODE_ATTR } from '~/telemetry/attributes';
 import type { EmojiReactionId, UserId } from '~/types/entities';
@@ -14,7 +13,6 @@ const tracer = trace.getTracer('card-games-events');
 
 type Events = {
   [key: `lobby:${string}`]: [z.infer<typeof lobbySchema>];
-  [key: `high-card:${string}`]: [HighCardGameState];
   [key: `yaniv:${string}`]: [YanivGameState];
   [key: `shithead:${string}`]: [ShitheadStateMessage];
   [key: `emoji:${string}`]: [

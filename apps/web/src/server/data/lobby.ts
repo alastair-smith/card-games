@@ -31,16 +31,10 @@ export const shitheadLobbySchema = z.object({
   isGameStarted: z.boolean(),
 });
 
-export const highCardLobbySchema = z.object({
-  ...lobbyFields,
-  type: z.literal(GameType.HIGH_CARD),
-});
-
 // A game brings its own settings, or none at all
 export const lobbySchema = z.discriminatedUnion('type', [
   yanivLobbySchema,
   shitheadLobbySchema,
-  highCardLobbySchema,
 ]);
 
 export type Lobby = z.infer<typeof lobbySchema>;

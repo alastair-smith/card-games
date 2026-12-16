@@ -96,11 +96,6 @@ const createDiscardStore = <T>(gamePrefix: string, cardSchema: ZodType<T>) => {
   };
 };
 
-export const highCardDiscard = createDiscardStore<StandardPlayingCard>(
-  'high-card',
-  standardPlayingCardSchema,
-);
-
 export const yanivDiscard = createDiscardStore<YanivPlayingCard>(
   'yaniv',
   yanivPlayingCardSchema,

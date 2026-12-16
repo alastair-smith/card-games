@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { protectedProcedure } from '~/server/api/trpc';
-import { updatePlayerState } from '~/server/state/game/high-card/update-player-state';
+import { updatePlayerState } from '~/server/state/lobby/update-player-state';
 import { playerNameSchema } from '~/types/entities';
 import { gameCodeSchema } from '~/types/game';
 import { playerColorSchema } from '~/utils/player-color';

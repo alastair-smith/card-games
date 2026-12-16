@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { protectedProcedure } from '~/server/api/trpc';
-import { triggerEmojiState } from '~/server/state/game/high-card/trigger-emoji';
+import { triggerEmojiState } from '~/server/state/lobby/trigger-emoji';
 import { gameCodeSchema, reactionEmojiSchema } from '~/types/game';
 
 export const triggerEmoji = protectedProcedure

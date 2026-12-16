@@ -30,7 +30,7 @@ export async function removePlayer({
       });
     }
 
-    if (lobby.type !== GameType.HIGH_CARD && lobby.isGameStarted) {
+    if (lobby.isGameStarted) {
       logger.warn(`Lobby ${gameCode} has already started.`);
       throw new TRPCError({
         code: 'CONFLICT',
