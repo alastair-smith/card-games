@@ -8,11 +8,11 @@ import {
   readStdin,
 } from '../../lib/script-helpers.ts';
 import {
-  callStorybookTool,
   getPreviewOrigin,
   getStoryUrl,
+  runStorybookTool,
   STORY_ID,
-} from './storybook-mcp.ts';
+} from './storybook-tools.ts';
 
 const usage =
   'Usage: story-url.ts --story <story id> [--pr <PR number>] [--props]';
@@ -78,8 +78,8 @@ const previewSchema = z.object({
 });
 
 const props = await readProps();
-const { stories } = await callStorybookTool(
-  'stories-preview',
+const { stories } = await runStorybookTool(
+  ['stories', 'preview'],
   { stories: [{ storyId: story, ...(props ? { props } : {}) }] },
   previewSchema,
 );

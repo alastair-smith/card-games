@@ -153,7 +153,8 @@ once it gets there rather than playing a whole E2E game.
 Use the `dev-servers` skill to start, wait for and stop the app (port 3000),
 Storybook (port 6006) or the docs site (port 5173).
 
-When linking the user to a story, use the `link-stories` skill.
+When linking the user to a story, use the `link-stories` skill, not
+Storybook's reviews (`/ui-review`), which a PR can't link to.
 
 ### CI logs
 

@@ -96,6 +96,29 @@ before changing anything, since the script doesn't run on `main`:
 | Full lobby, updated  | ![…](…/lobby-desktop.png)          | ![…](…/lobby-mobile.png)          |
 ```
 
+## Stories
+
+When the PR changes how the app looks, list the stories a reviewer should
+open under a `### Stories` heading, after the screenshots. Run the
+`link-stories` skill's `changed-stories.ts` with `--pr` and the PR's number
+(open the PR first if it has none yet, then add this with `update-pr.ts`).
+Group the stories from the changed component up to the screens that show it,
+with a line on what to look for in each group, and link each story on the
+PR's preview. Pick a few stories per group that show the change rather than
+every story the script lists:
+
+```md
+### Stories
+
+**Button:** the new corner radius on each variant.
+
+- [Primary](https://pr-123-card-games-stories.al-smith-dev.workers.dev/?path=/story/ui-components-button--primary)
+
+**Yaniv game:** the buttons in a turn, next to the cards.
+
+- [Your turn to play](https://pr-123-card-games-stories.al-smith-dev.workers.dev/?path=/story/yaniv-game--your-turn-to-play)
+```
+
 ## Check the description
 
 When the body has a Details section, have the `check-pr-description` agent

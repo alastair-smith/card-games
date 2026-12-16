@@ -272,7 +272,14 @@
       "retrosWithoutInLabels": 0
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "id": 1,
+      "note": "Reading Biome's docs (biomejs.dev) while writing a custom lint rule needed a permission prompt. Allow fetching biomejs.dev without one, as storybook.js.org already is.",
+      "date": "2026-12-15",
+      "session": "be40e44e-1c04-4ebb-aed2-509b735fc998"
+    }
+  ],
   "retros": [
     {
       "date": "2026-11-01",

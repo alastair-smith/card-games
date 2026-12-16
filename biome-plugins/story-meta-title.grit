@@ -1,0 +1,10 @@
+language js(typescript, jsx)
+
+or {
+  `const meta = { $properties }`,
+  `const meta = { $properties } satisfies $type`,
+  `const meta: $type = { $properties }`
+} as $meta where {
+  not $properties <: some `title: $_`,
+  register_diagnostic(span=$meta, message="Give the story file a title, such as 'Yaniv / Hand', so it sits with its game or the UI components in Storybook's sidebar.")
+}

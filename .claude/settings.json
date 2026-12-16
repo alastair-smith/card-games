@@ -4,6 +4,8 @@
       "Bash(./.claude/skills/check-css/scripts/show-compiled-css.ts *)",
       "Bash(./.claude/skills/check-urls/scripts/check-urls.ts *)",
       "Bash(./.claude/skills/dev-servers/scripts/wait-for-server.ts *)",
+      "Bash(./.claude/skills/link-stories/scripts/changed-stories.ts)",
+      "Bash(./.claude/skills/link-stories/scripts/changed-stories.ts *)",
       "Bash(./.claude/skills/link-stories/scripts/find-stories.ts *)",
       "Bash(./.claude/skills/link-stories/scripts/story-url.ts *)",
       "Bash(./.claude/skills/manage-branch/scripts/create-branch.ts *)",
@@ -88,10 +90,6 @@
       "mcp__playwright__browser_snapshot",
       "mcp__playwright__browser_take_screenshot",
       "mcp__playwright__browser_wait_for",
-      "mcp__storybook__docs-list",
-      "mcp__storybook__docs-show",
-      "mcp__storybook__get-storybook-story-instructions",
-      "mcp__storybook__stories-preview",
       "WebFetch(domain:code.claude.com)",
       "WebFetch(domain:developers.cloudflare.com)",
       "WebFetch(domain:docs.github.com)",
@@ -103,5 +101,5 @@
       "WebSearch"
     ]
   },
-  "enabledMcpjsonServers": ["jaeger", "storybook"]
+  "enabledMcpjsonServers": ["jaeger"]
 }
