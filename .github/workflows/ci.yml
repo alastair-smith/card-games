@@ -160,7 +160,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       redis:
-        image: redis:alpine
+        image: public.ecr.aws/docker/library/redis:alpine # Docker Hub rate-limits GitHub's runners
         ports:
           - 6379:6379
     env:
@@ -200,7 +200,7 @@ jobs:
     runs-on: ubuntu-latest
     services: &e2e-services
       redis:
-        image: redis:alpine
+        image: public.ecr.aws/docker/library/redis:alpine # Docker Hub rate-limits GitHub's runners
         ports:
           - 6379:6379
     env: &e2e-env
