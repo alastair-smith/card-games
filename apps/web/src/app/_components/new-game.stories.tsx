@@ -1,24 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect } from 'storybook/test';
-import { TRPCReactProvider } from '~/trpc/react';
+import { fn } from 'storybook/test';
+import { GameType } from '~/types/game';
 import { NewGame } from './new-game';
 
 const meta = {
   title: 'Home Page / New Game',
   component: NewGame,
-  parameters: {
-    containerSize: 'fullWidth',
-    nextjs: { appDirectory: true },
-  },
+  parameters: { containerSize: 'fullWidth' },
   decorators: [
     (Story) => (
-      <TRPCReactProvider>
-        <div className='not-prose'>
-          <Story />
-        </div>
-      </TRPCReactProvider>
+      <div className='not-prose'>
+        <Story />
+      </div>
     ),
   ],
+  args: { creatingGameTypes: [], onCreateGame: fn() },
 } satisfies Meta<typeof NewGame>;
 
 export default meta;
@@ -27,13 +23,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const CreatingGames: Story = {
-  play: async ({ canvas, userEvent }) => {
-    for (const button of canvas.getAllByRole('button', {
-      name: 'Create Game',
-    })) {
-      await userEvent.click(button);
-      await expect(button).toBeDisabled();
-    }
-  },
+export const CreatingGame: Story = {
+  args: { creatingGameTypes: [GameType.YANIV] },
 };

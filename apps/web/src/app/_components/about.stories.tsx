@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { useArgs } from 'storybook/preview-api';
+import { fn } from 'storybook/test';
 import { About } from './about';
 
 const meta = {
@@ -11,6 +13,20 @@ const meta = {
       </div>
     ),
   ],
+  args: { isTelemetryEnabled: false, onTelemetryChange: fn() },
+  render: function Render({ onTelemetryChange, ...args }) {
+    const [, updateArgs] = useArgs<{ isTelemetryEnabled: boolean }>();
+
+    return (
+      <About
+        {...args}
+        onTelemetryChange={(isTelemetryEnabled) => {
+          updateArgs({ isTelemetryEnabled });
+          onTelemetryChange(isTelemetryEnabled);
+        }}
+      />
+    );
+  },
 } satisfies Meta<typeof About>;
 
 export default meta;

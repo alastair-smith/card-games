@@ -6,9 +6,19 @@ import {
   CardTitle,
 } from '~/components/ui/card';
 import { cn } from '~/utils/cn';
-import { TelemetryToggle } from './telemetry-toggle';
+import { TelemetryToggleView } from './telemetry-toggle/telemetry-toggle.view';
 
-export function About({ className }: { className?: string }) {
+type AboutProps = {
+  className?: string;
+  isTelemetryEnabled: boolean | null;
+  onTelemetryChange: (isEnabled: boolean) => void;
+};
+
+export function About({
+  className,
+  isTelemetryEnabled,
+  onTelemetryChange,
+}: AboutProps) {
   return (
     <Card className={cn('sm:min-w-80', className)}>
       <CardHeader>
@@ -26,7 +36,10 @@ export function About({ className }: { className?: string }) {
       </CardContent>
 
       <CardFooter>
-        <TelemetryToggle />
+        <TelemetryToggleView
+          isTelemetryEnabled={isTelemetryEnabled}
+          onTelemetryChange={onTelemetryChange}
+        />
       </CardFooter>
     </Card>
   );

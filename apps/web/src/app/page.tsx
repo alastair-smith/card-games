@@ -1,8 +1,8 @@
 import { connection } from 'next/server';
-import { HomeView } from './_components/home-view';
+import { Home } from './_components/home';
 
-export default async function Home() {
+export default async function HomePage() {
   await connection();
 
-  return <HomeView />;
+  return <Home />;
 }
