@@ -1,4 +1,4 @@
-/** Reads the next update a subscription sends, failing the test if it has ended. */
+/** Fails the test if the subscription has ended. */
 export const readNextUpdate = async <Update>(
   updates: AsyncIterator<Update>,
 ): Promise<Update> => {
