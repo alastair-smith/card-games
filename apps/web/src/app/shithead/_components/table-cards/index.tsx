@@ -7,6 +7,7 @@ import { ShitheadPlayingCard } from '../shithead-playing-card';
 
 type TableCardsProps = {
   className?: string | undefined;
+  isAnimated?: boolean | undefined;
   slots: TableCardSlot[];
   selectableSlotIndexes?: number[] | undefined;
   selectedSlotIndexes?: number[] | undefined;
@@ -34,6 +35,7 @@ function describeTableCards(slots: TableCardSlot[]) {
 /** A player's face-down cards, each with its face-up card on top. */
 export function TableCards({
   className,
+  isAnimated = true,
   slots,
   selectableSlotIndexes = [],
   selectedSlotIndexes = [],
@@ -72,7 +74,9 @@ export function TableCards({
                   key={`${slot.faceUpCard.suit}-${slot.faceUpCard.rank}`}
                   card={slot.faceUpCard}
                   className={cn(
-                    'absolute top-[0.75em] left-[0.6em] motion-safe:transition-[translate,opacity] motion-safe:duration-300 motion-safe:starting:-translate-y-[1em] motion-safe:starting:opacity-0',
+                    'absolute top-[0.75em] left-[0.6em]',
+                    isAnimated &&
+                      'motion-safe:transition-[translate,opacity] motion-safe:duration-300 motion-safe:starting:-translate-y-[1em] motion-safe:starting:opacity-0',
                     slotIndex === leavingSlotIndex &&
                       '-translate-y-[1em] opacity-0',
                   )}
