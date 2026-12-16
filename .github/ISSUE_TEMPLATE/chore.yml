@@ -8,6 +8,7 @@ body:
       label: What does it relate to?
       options:
         - Yaniv
+        - Shithead
         - Lobby
         - Home page
         - Other

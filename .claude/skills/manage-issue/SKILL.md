@@ -24,6 +24,7 @@ Every issue has exactly one type label and one area label.
 | Area        | For                                                     |
 | ----------- | ------------------------------------------------------- |
 | `yaniv`     | The Yaniv game                                          |
+| `shithead`  | The Shithead game                                       |
 | `lobby`     | The game lobby                                          |
 | `home page` | The home page                                           |
 | `other`     | Anything else, including dev tooling and infrastructure |
