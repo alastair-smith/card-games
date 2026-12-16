@@ -5,7 +5,7 @@ import { HowToDialog, HowToSlide } from '.';
 
 // Each play function leaves the dialog open, to show it
 const meta = {
-  title: 'How To',
+  title: 'Game Components / How To',
   component: HowToDialog,
   args: {
     gameType: GameType.YANIV,
