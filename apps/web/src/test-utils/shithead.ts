@@ -3,15 +3,17 @@ import type {
   ClientFinishedPlayer,
   ClientPlayer,
 } from '~/server/state/game/shithead/lib/to-client-game-state';
-import { Rank, Suit } from '~/types/cards';
+import { Rank, type StandardPlayingCard, Suit } from '~/types/cards';
 import type { PlayerName, UserId } from '~/types/entities';
 import { type GameCode, GameType } from '~/types/game';
 import {
   type FinishedState,
   GameStage,
+  HAND_SIZE,
   type InProgressState,
   type Player,
   type SwappingState,
+  TABLE_SLOT_COUNT,
   type TableCardSlot,
   TurnStep,
 } from '~/types/games/shithead';
@@ -43,6 +45,24 @@ export const buildPlayer = (overrides: Partial<Player> = {}): Player => ({
   finishingPosition: null,
   ...overrides,
 });
+
+/** Mutates `undealtCards`, so no two players share a card. */
+export const dealPlayer = (
+  undealtCards: StandardPlayingCard[],
+  id: UserId,
+): Player => {
+  const hand = undealtCards.splice(0, HAND_SIZE);
+  const faceUpCards = undealtCards.splice(0, TABLE_SLOT_COUNT);
+  const faceDownCards = undealtCards.splice(0, TABLE_SLOT_COUNT);
+  return buildPlayer({
+    id,
+    hand,
+    tableCards: faceUpCards.map((faceUpCard, slotIndex) => ({
+      faceUpCard,
+      faceDownCard: faceDownCards[slotIndex] ?? null,
+    })),
+  });
+};
 
 export const buildClientPlayer = (
   overrides: Partial<ClientPlayer> = {},
