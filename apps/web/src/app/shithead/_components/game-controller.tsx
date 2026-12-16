@@ -82,6 +82,8 @@ export default function ShitheadGameController({
     confirmSwapMutation.mutateAsync({ code, arrangement });
 
   const handlePlayCards = (play: HandPlay) => {
+    if (playCardsMutation.isPending) return;
+
     const rejection = getPlayRejection({
       play,
       faceUpCards: user.tableCards.flatMap(({ faceUpCard }) =>
