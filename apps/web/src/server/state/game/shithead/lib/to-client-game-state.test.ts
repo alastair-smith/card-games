@@ -2,8 +2,8 @@ import { describe, expect, test } from 'vitest';
 import {
   buildFinishedState,
   buildInProgressState,
-  buildPlayer,
   buildSwappingState,
+  dealPlayer,
 } from '~/test-utils/shithead';
 import { Rank, Suit, standardDeck } from '~/types/cards';
 import type { UserId } from '~/types/entities';
@@ -14,24 +14,8 @@ const USER_1 = 'user-1' as UserId;
 const USER_2 = 'user-2' as UserId;
 
 const undealtCards = [...standardDeck];
-const takeCards = (count: number) => undealtCards.splice(0, count);
-
-const dealPlayer = (id: UserId) => {
-  const hand = takeCards(3);
-  const faceUpCards = takeCards(3);
-  const faceDownCards = takeCards(3);
-  return buildPlayer({
-    id,
-    hand,
-    tableCards: faceUpCards.map((faceUpCard, slotIndex) => ({
-      faceUpCard,
-      faceDownCard: faceDownCards[slotIndex] ?? null,
-    })),
-  });
-};
-
-const USER_1_DEALT = dealPlayer(USER_1);
-const USER_2_DEALT = dealPlayer(USER_2);
+const USER_1_DEALT = dealPlayer(undealtCards, USER_1);
+const USER_2_DEALT = dealPlayer(undealtCards, USER_2);
 
 const swappingState = buildSwappingState({
   players: [USER_1_DEALT, { ...USER_2_DEALT, isSwapConfirmed: true }],

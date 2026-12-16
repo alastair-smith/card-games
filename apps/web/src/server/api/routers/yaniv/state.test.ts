@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { buildPlayer as buildClientLobbyPlayer } from '~/test-utils/lobby';
 import { readNextUpdate } from '~/test-utils/subscription';
 import {
   buildFinishedState,
@@ -79,9 +80,16 @@ const inProgressState = buildInProgressState({
   topDiscardCard: TOP_DISCARD_CARD,
 });
 const opponentDrawnState = buildInProgressState({
-  players: [user, opponent],
+  players: [
+    user,
+    buildPlayer({
+      id: OPPONENT_ID,
+      hand: [OPPONENT_HAND_CARD, OPPONENT_DRAWN_CARD],
+    }),
+  ],
   currentPlayerId: OPPONENT_ID,
   gameStep: GameStep.PROCEED,
+  playedCards: [{ suit: Suit.SPADES, rank: Rank.KING }],
   drawnCard: OPPONENT_DRAWN_CARD,
   drawnFrom: 'deck',
   topDiscardCard: TOP_DISCARD_CARD,
@@ -95,7 +103,10 @@ const playersWithoutUser = [opponent, buildPlayer({ id: OTHER_PLAYER_ID })];
 
 const lobbyUpdate = {
   update: GameUpdate.LOBBY_UPDATE,
-  players: [],
+  players: [
+    buildClientLobbyPlayer({ id: OPPONENT_ID, isHost: true }),
+    buildClientLobbyPlayer({ id: USER_ID, isUser: true }),
+  ],
   settings: DEFAULT_SETTINGS,
 };
 
@@ -291,6 +302,18 @@ describe('yanivStateSubscription', () => {
         update: GameUpdate.KICKED,
       });
     });
+
+    test('sends the game once it starts', async () => {
+      const updates = await subscribe();
+      await readNextUpdate(updates);
+
+      emitState(inProgressState);
+
+      expect(await readNextUpdate(updates)).toEqual({
+        update: GameUpdate.GAME_STATE_UPDATE,
+        state: toClientGameState(inProgressState, USER_ID),
+      });
+    });
   });
 
   describe('live game updates', () => {
@@ -316,6 +339,21 @@ describe('yanivStateSubscription', () => {
             JSON.stringify(hiddenCard),
           );
         }
+      }
+    });
+
+    test('sends an update made while the first one loads', async () => {
+      mockGetGameState.mockImplementation(async () => {
+        emitState(opponentDrawnState);
+        return inProgressState;
+      });
+      const updates = await subscribe();
+
+      for (const state of [inProgressState, opponentDrawnState]) {
+        expect(await readNextUpdate(updates)).toEqual({
+          update: GameUpdate.GAME_STATE_UPDATE,
+          state: toClientGameState(state, USER_ID),
+        });
       }
     });
 
