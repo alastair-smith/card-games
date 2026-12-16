@@ -8,6 +8,15 @@ import ShitheadClient from './client';
 export const metadata: Metadata = {
   title: 'Shithead',
   description: `Join a game of Shithead! ${gameSummary[GameType.SHITHEAD]}`,
+  openGraph: {
+    images: [
+      {
+        url: 'https://playcards.games/images/shithead.rectangle.png',
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
 };
 
 export default async function ShitheadPage({

@@ -36,6 +36,7 @@ Hosted at **[https://playcards.games](https://playcards.games)**.
 | :------------ | :--------------------------------------------------------------------------------------------- |
 | **High Card** | (Test game) High Card is a simple luck-based game where the player with the highest card wins. |
 | **Yaniv**     | Win hands of 7 points or under and call Yaniv!                                                 |
+| **Shithead**  | Try to get rid of all your cards and avoid picking up.                                         |
 
 ## Tech Stack
 
