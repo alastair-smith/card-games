@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { ClubIcon, HeartIcon, SpadeIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { ShitheadThumbnail } from '~/app/_components/thumbnails/shithead';
+import { YanivThumbnail } from '~/app/_components/thumbnails/yaniv';
 import { TableCards } from '~/app/shithead/_components/table-cards';
 import { Card, CardContent, CardHeader } from '~/components/ui/card';
 import { PlayingCard } from '~/components/ui/playing-card';
@@ -141,23 +142,7 @@ export const GameImages: Story = {
 
       <ImageSizing
         title='Yaniv'
-        square={
-          <div className='flex items-center gap-2 bg-main-background w-fit text-dark-text scale-60'>
-            <PlayingCard
-              card={{ rank: Rank.TWO, suit: Suit.DIAMONDS }}
-              className='text-3xl'
-              design='default'
-            />
-            <span className='text-7xl'>+</span>
-            <PlayingCard
-              card={{ rank: Rank.THREE, suit: Suit.SPADES }}
-              className='text-3xl'
-              design='default'
-            />
-            <span className='text-7xl'>&lt;</span>
-            <span className='text-7xl'>7</span>
-          </div>
-        }
+        square={<YanivThumbnail />}
         og={
           <div className='flex items-center gap-3 bg-main-background w-fit text-dark-text'>
             <PlayingCard
@@ -171,7 +156,7 @@ export const GameImages: Story = {
               className='text-[5.625rem]'
               design='default'
             />
-            <span className='text-9xl'>&lt;</span>
+            <span className='text-9xl'>&le;</span>
             <span className='text-9xl'>7</span>
           </div>
         }
