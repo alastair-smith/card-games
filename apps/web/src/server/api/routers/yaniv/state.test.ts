@@ -212,6 +212,37 @@ describe('yanivStateSubscription', () => {
       },
     );
 
+    test('ignores lobby changes from before the user has joined', async () => {
+      mockJoinGame.mockImplementation(async () => {
+        emitter.emit(
+          getLobbyChannel(CODE),
+          buildYanivLobby({
+            code: CODE,
+            players: [buildLobbyPlayer({ id: OPPONENT_ID })],
+          }),
+        );
+        return lobbyUpdate;
+      });
+      const updates = await subscribe();
+      await readNextUpdate(updates);
+
+      emitter.emit(
+        getLobbyChannel(CODE),
+        buildYanivLobby({
+          code: CODE,
+          players: [
+            buildLobbyPlayer({ id: OPPONENT_ID }),
+            buildLobbyPlayer({ id: USER_ID }),
+          ],
+        }),
+      );
+
+      expect(await readNextUpdate(updates)).toMatchObject({
+        update: GameUpdate.LOBBY_UPDATE,
+        players: [{ id: OPPONENT_ID }, { id: USER_ID }],
+      });
+    });
+
     test('sends lobby changes with the settings, marking the host and user', async () => {
       const updates = await subscribe();
       await readNextUpdate(updates);
