@@ -59,24 +59,13 @@ const createDeckStore = <T>(gamePrefix: string, cardSchema: ZodType<T>) => {
     return cardJsons.map(parseCard);
   };
 
-  const deckExists = async (code: GameCode): Promise<boolean> => {
-    const key = getDeckKey(code);
-    const exists = await redis.exists(key);
-    return exists === 1;
-  };
-
   const getDeckSize = async (code: GameCode): Promise<number> => {
     const key = getDeckKey(code);
     return redis.llen(key);
   };
 
-  return { createDeck, drawCard, drawCards, deckExists, getDeckSize };
+  return { createDeck, drawCard, drawCards, getDeckSize };
 };
-
-export const highCardDeck = createDeckStore<StandardPlayingCard>(
-  'high-card',
-  standardPlayingCardSchema,
-);
 
 export const yanivDeck = createDeckStore<YanivPlayingCard>(
   'yaniv',
@@ -87,6 +76,3 @@ export const shitheadDeck = createDeckStore<StandardPlayingCard>(
   'shithead',
   standardPlayingCardSchema,
 );
-
-// Backward-compatible named exports for high-card
-export const { createDeck, drawCard, deckExists, getDeckSize } = highCardDeck;

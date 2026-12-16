@@ -107,40 +107,6 @@ export const GameImages: Story = {
       />
 
       <ImageSizing
-        title='High Card'
-        square={
-          <div className='flex items-center gap-3 w-fit text-dark-text scale-60'>
-            <PlayingCard
-              card={{ rank: Rank.FOUR, suit: Suit.DIAMONDS }}
-              className='text-4xl'
-              design='default'
-            />
-            <span className='text-9xl'>&lt;</span>
-            <PlayingCard
-              card={{ rank: Rank.ACE, suit: Suit.SPADES }}
-              className='text-4xl'
-              design='default'
-            />
-          </div>
-        }
-        og={
-          <div className='flex items-center gap-12 w-fit text-dark-text'>
-            <PlayingCard
-              card={{ rank: Rank.FOUR, suit: Suit.DIAMONDS }}
-              className='text-[5.625rem]'
-              design='default'
-            />
-            <span className='text-[30rem]'>&lt;</span>
-            <PlayingCard
-              card={{ rank: Rank.ACE, suit: Suit.SPADES }}
-              className='text-[5.625rem]'
-              design='default'
-            />
-          </div>
-        }
-      />
-
-      <ImageSizing
         title='Yaniv'
         square={<YanivThumbnail />}
         og={

@@ -1,11 +1,9 @@
 import { z } from 'zod';
 import type { PlayerColor } from '~/utils/player-color';
 import type { Branded } from './brand';
-import type { StandardPlayingCard } from './cards';
 import type { PlayerName, UserId } from './entities';
 
 export enum GameType {
-  HIGH_CARD = 'HIGH_CARD',
   BLOB = 'BLOB',
   SHITHEAD = 'SHITHEAD',
   FOOL = 'FOOL',
@@ -15,7 +13,6 @@ export enum GameType {
 export const gameTypeSchema = z.enum(GameType);
 
 export const gameURL = {
-  HIGH_CARD: '/high-card',
   BLOB: '/blob',
   SHITHEAD: '/shithead',
   FOOL: '/fool',
@@ -23,7 +20,6 @@ export const gameURL = {
 } as const satisfies Record<GameType, string>;
 
 export const gameDisplayName = {
-  HIGH_CARD: 'High Card',
   BLOB: 'Blob',
   SHITHEAD: 'Shithead',
   FOOL: 'Fool',
@@ -31,8 +27,6 @@ export const gameDisplayName = {
 } as const satisfies Record<GameType, string>;
 
 export const gameSummary = {
-  HIGH_CARD:
-    'High Card is a simple luck-based game where the player with the highest card wins.',
   BLOB: 'Predict how many hands you will win in this trumps-like game.',
   SHITHEAD:
     'Try to get rid of all your cards and avoid picking up the discard pile.',
@@ -86,20 +80,6 @@ export type Player = {
   isReady: boolean;
   isUser: boolean;
   isHost: boolean;
-};
-
-export type HighCardGameState = {
-  winnners: {
-    name: PlayerName;
-    isPlayer: boolean;
-    card: StandardPlayingCard;
-  }[];
-  hands: {
-    player: PlayerName;
-    playerId: UserId;
-    card: StandardPlayingCard | null;
-    isUser: boolean;
-  }[];
 };
 
 export const reactionEmojiSchema = z.enum([

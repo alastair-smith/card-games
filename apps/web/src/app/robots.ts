@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        disallow: ['/api/', '/high-card/', '/lobby/', '/shithead/', '/yaniv/'],
+        disallow: ['/api/', '/lobby/', '/shithead/', '/yaniv/'],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,

@@ -2,7 +2,7 @@ import { getLobby, setLobby } from '~/server/data/lobby';
 import { publishLobbyState } from '~/server/events/lobby';
 import { withLock } from '~/server/state/lib/locks';
 import type { UserId } from '~/types/entities';
-import { type GameCode, GameType } from '~/types/game';
+import type { GameCode } from '~/types/game';
 
 export const updatePlayerState = async ({
   code,
@@ -20,7 +20,7 @@ export const updatePlayerState = async ({
       throw new Error('lobby not found');
     }
 
-    if (lobby.type !== GameType.HIGH_CARD && lobby.isGameStarted) {
+    if (lobby.isGameStarted) {
       throw new Error('game has already started');
     }
 
