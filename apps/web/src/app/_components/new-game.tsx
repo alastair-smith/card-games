@@ -10,6 +10,7 @@ import { toast } from '~/components/ui/toast';
 import { useTRPC } from '~/trpc/react';
 import { GameType, gameDisplayName, gameSummary, gameURL } from '~/types/game';
 import { cn } from '~/utils/cn';
+import { ShitheadThumbnail } from './thumbnails/shithead';
 import { YanivThumbnail } from './thumbnails/yaniv';
 
 enum GameLength {
@@ -53,6 +54,16 @@ const games: GameProps[] = [
     length: GameLength.medium,
     summary: gameSummary[GameType.YANIV],
   },
+  {
+    gameType: GameType.SHITHEAD,
+    thumbnail: <ShitheadThumbnail />,
+    players: {
+      min: 2,
+      max: 5,
+    },
+    length: GameLength.short,
+    summary: gameSummary[GameType.SHITHEAD],
+  },
   // {
   //   gameType: GameType.BLOB,
   //   thumbnail: <BlobThumbnail />,
@@ -62,17 +73,6 @@ const games: GameProps[] = [
   //   },
   //   length: GameLength.long,
   //   summary: 'Predict how many hands you will win in this trumps-like game.',
-  //   disabled: true,
-  // },
-  // {
-  //   gameType: GameType.SHITHEAD,
-  //   thumbnail: <ShitheadThumbnail />,
-  //   players: {
-  //     min: 2,
-  //     max: 4,
-  //   },
-  //   length: GameLength.short,
-  //   summary: gameSummary[GameType.SHITHEAD],
   //   disabled: true,
   // },
   // {

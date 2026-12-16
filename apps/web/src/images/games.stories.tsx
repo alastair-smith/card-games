@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { ClubIcon, HeartIcon, SpadeIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { ShitheadThumbnail } from '~/app/_components/thumbnails/shithead';
+import { YanivThumbnail } from '~/app/_components/thumbnails/yaniv';
+import { TableCards } from '~/app/shithead/_components/table-cards';
 import { Card, CardContent, CardHeader } from '~/components/ui/card';
 import { PlayingCard } from '~/components/ui/playing-card';
 import {
@@ -139,23 +142,7 @@ export const GameImages: Story = {
 
       <ImageSizing
         title='Yaniv'
-        square={
-          <div className='flex items-center gap-2 bg-main-background w-fit text-dark-text scale-60'>
-            <PlayingCard
-              card={{ rank: Rank.TWO, suit: Suit.DIAMONDS }}
-              className='text-3xl'
-              design='default'
-            />
-            <span className='text-7xl'>+</span>
-            <PlayingCard
-              card={{ rank: Rank.THREE, suit: Suit.SPADES }}
-              className='text-3xl'
-              design='default'
-            />
-            <span className='text-7xl'>&lt;</span>
-            <span className='text-7xl'>7</span>
-          </div>
-        }
+        square={<YanivThumbnail />}
         og={
           <div className='flex items-center gap-3 bg-main-background w-fit text-dark-text'>
             <PlayingCard
@@ -169,7 +156,7 @@ export const GameImages: Story = {
               className='text-[5.625rem]'
               design='default'
             />
-            <span className='text-9xl'>&lt;</span>
+            <span className='text-9xl'>&le;</span>
             <span className='text-9xl'>7</span>
           </div>
         }
@@ -285,65 +272,22 @@ export const GameImages: Story = {
 
       <ImageSizing
         title='Shithead'
-        square={
-          <div className='flex items-start gap-4 w-fit text-dark-text scale-60'>
-            <div className='translate-y-20'>
-              <PlayingCard card={null} className='text-3xl' design='default' />
-              <PlayingCard
-                card={{ suit: Suit.SPADES, rank: Rank.ACE }}
-                className='-translate-y-45 translate-x-2 text-3xl'
-                design='default'
-              />
-            </div>
-            <div className='translate-y-20'>
-              <PlayingCard card={null} className='text-3xl' design='default' />
-            </div>
-            <div className='translate-y-20'>
-              <PlayingCard card={null} className='text-3xl' design='default' />
-
-              <PlayingCard
-                card={{ suit: Suit.HEARTS, rank: Rank.TEN }}
-                className='-translate-y-45 translate-x-2 text-3xl'
-                design='default'
-              />
-            </div>
-          </div>
-        }
+        square={<ShitheadThumbnail />}
         og={
-          <div className='flex items-start gap-11 w-fit text-dark-text'>
-            <div className='translate-y-65'>
-              <PlayingCard
-                card={null}
-                className='text-[5.625rem]'
-                design='default'
-              />
-              <PlayingCard
-                card={{ suit: Suit.SPADES, rank: Rank.ACE }}
-                className='-translate-y-135 translate-x-7 text-[5.625rem]'
-                design='default'
-              />
-            </div>
-            <div className='translate-y-65'>
-              <PlayingCard
-                card={null}
-                className='text-[5.625rem]'
-                design='default'
-              />
-            </div>
-            <div className='translate-y-65'>
-              <PlayingCard
-                card={null}
-                className='text-[5.625rem]'
-                design='default'
-              />
-
-              <PlayingCard
-                card={{ suit: Suit.HEARTS, rank: Rank.TEN }}
-                className='-translate-y-135 translate-x-7 text-[5.625rem]'
-                design='default'
-              />
-            </div>
-          </div>
+          <TableCards
+            className='text-[5rem] sm:text-[5rem] [&>div]:gap-6'
+            slots={[
+              {
+                hasFaceDownCard: true,
+                faceUpCard: { rank: Rank.ACE, suit: Suit.SPADES },
+              },
+              { hasFaceDownCard: true, faceUpCard: null },
+              {
+                hasFaceDownCard: true,
+                faceUpCard: { rank: Rank.TEN, suit: Suit.HEARTS },
+              },
+            ]}
+          />
         }
       />
 

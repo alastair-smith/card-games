@@ -278,6 +278,12 @@
       "note": "Reading Biome's docs (biomejs.dev) while writing a custom lint rule needed a permission prompt. Allow fetching biomejs.dev without one, as storybook.js.org already is.",
       "date": "2026-12-15",
       "session": "be40e44e-1c04-4ebb-aed2-509b735fc998"
+    },
+    {
+      "id": 2,
+      "note": "While launching Shithead on the home page (#440), Claude had to write custom Playwright scripts to capture images, such as the 1200x630 sharing image from the games story. We should have skills or scripts in place for this sort of thing.",
+      "date": "2026-12-16",
+      "session": "05e4ca71-6c00-4f67-964e-f5e1bbb431f5"
     }
   ],
   "retros": [
