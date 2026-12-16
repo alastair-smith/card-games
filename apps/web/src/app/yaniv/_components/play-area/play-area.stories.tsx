@@ -32,7 +32,6 @@ type Story = StoryObj<typeof meta>;
 
 export const AllAreasFull: Story = {};
 
-/** The player picks up from the deck or the discard pile. */
 export const PickingUp: Story = {
   args: { isActive: true, onDiscardClick: fn() },
   play: async ({ args, canvas, userEvent }) => {
