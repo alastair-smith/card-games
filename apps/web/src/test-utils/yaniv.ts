@@ -13,6 +13,8 @@ import {
 
 type InProgressState = Extract<GameState, { gameStage: GameStage.IN_PROGRESS }>;
 
+type FinishedState = Extract<GameState, { gameStage: GameStage.FINISHED }>;
+
 type Player = InProgressState['players'][number];
 
 export const buildRoundScore = (
@@ -96,5 +98,13 @@ export const buildInProgressState = (
     .map((player) => player.id),
   playedCards: [],
   drawnFrom: null,
+  ...overrides,
+});
+
+export const buildFinishedState = (
+  overrides: Partial<FinishedState> &
+    Pick<FinishedState, 'players' | 'winners'>,
+): FinishedState => ({
+  gameStage: GameStage.FINISHED,
   ...overrides,
 });
