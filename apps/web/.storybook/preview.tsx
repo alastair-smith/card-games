@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/nextjs-vite';
+import { sb } from 'storybook/test';
 import { MINIMAL_VIEWPORTS } from 'storybook/viewport';
 import '~/styles/globals.css';
 import { Toaster } from '~/components/ui/toast';
@@ -7,6 +8,8 @@ import { DocsStoryWithStoryViewAction } from './docs-story';
 import { PHONE_VIEWPORT, PHONE_VIEWPORT_KEY } from './phone-viewport';
 import { preventBrowserSearch } from './prevent-browser-search';
 import { getSystemTheme } from './theme';
+
+sb.mock('../src/trpc/otel-link.ts');
 
 window.addEventListener('keydown', preventBrowserSearch);
 
