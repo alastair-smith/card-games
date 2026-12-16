@@ -28,10 +28,12 @@ vi.mock('~/trpc/react', async () => {
 
 const mutate = vi.fn();
 const mutationOptions = new Map<string, StubMutationOptions>();
+const pendingMutations = new Set<string>();
 vi.mock('@tanstack/react-query', () => ({
   useMutation: (options: StubMutationOptions) => {
     mutationOptions.set(procedurePath(options), options);
     return {
+      isPending: pendingMutations.has(procedurePath(options)),
       mutate: (input: unknown) => mutate(procedurePath(options), input),
       mutateAsync: async (input: unknown) =>
         mutate(procedurePath(options), input),
@@ -136,6 +138,7 @@ describe('ShitheadGameController', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mutationOptions.clear();
+    pendingMutations.clear();
     capturedGameProps = null;
     capturedHandProps = null;
   });
@@ -259,6 +262,13 @@ describe('ShitheadGameController', () => {
         code: CODE,
         play: { source: 'faceDown', slotIndex: 1 },
       });
+    });
+
+    test('ignores another play while one is on its way to the server', () => {
+      pendingMutations.add('shithead.playCards');
+      renderController();
+      fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+      expect(mutate).not.toHaveBeenCalled();
     });
 
     test('says why a play can’t go on the pile without sending it', () => {
