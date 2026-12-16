@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { fn } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import { Rank, Suit } from '~/types/cards';
 import { PLAYER_COLOR_OPTIONS } from '~/utils/player-color';
 import PlayArea from '.';
@@ -31,6 +31,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const AllAreasFull: Story = {};
+
+export const PickingUp: Story = {
+  args: { isActive: true, onDiscardClick: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /of Clubs$/ }));
+    await expect(args.onDiscardClick).toHaveBeenCalledOnce();
+  },
+};
 
 export const NoDiscard: Story = { args: { discardCard: null } };
 

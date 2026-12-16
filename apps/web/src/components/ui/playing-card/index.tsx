@@ -128,6 +128,8 @@ export function PlayingCard({
         aria-pressed={isPressed}
         {...dataAttributes}
         className={cn(
+          // Buttons are inline-block, which adds line-height space under the card
+          'block',
           sharedClassName,
           'cursor-pointer rounded-[0.22em] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-offset-2',
         )}
