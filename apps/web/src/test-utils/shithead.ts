@@ -46,7 +46,7 @@ export const buildPlayer = (overrides: Partial<Player> = {}): Player => ({
   ...overrides,
 });
 
-/** Takes the player's cards out of `undealtCards`, so no two players share one. */
+/** Mutates `undealtCards`, so no two players share a card. */
 export const dealPlayer = (
   undealtCards: StandardPlayingCard[],
   id: UserId,
