@@ -10,6 +10,7 @@ export function ShitheadThumbnail() {
     >
       <TableCards
         className='text-base'
+        isAnimated={false}
         slots={[
           {
             hasFaceDownCard: true,
