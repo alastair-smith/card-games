@@ -70,7 +70,6 @@ function Tabs({
    * viewport.
    */
   staticQuery?: string | undefined;
-  /** Called when the panels start or stop swiping, as staticQuery matches. */
   onSwipeableChange?: ((isSwipeable: boolean) => void) | undefined;
 }) {
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);

@@ -8,9 +8,8 @@ type GameLayoutProps = {
   children: ReactNode;
   actions?: ReactNode;
   footer?: ReactNode;
-  /** Runs the content to the edges of smaller screens, so it sets its own spacing. */
+  /** On smaller screens, where the content sets its own side spacing. */
   isEdgeToEdge?: boolean | undefined;
-  /** Widens the page on extra large screens, for content in three columns. */
   isWide?: boolean | undefined;
   className?: string | undefined;
 };
@@ -38,7 +37,6 @@ export default function GameLayout({
       <main
         className={cn(
           'flex-auto w-full flex flex-col justify-center-safe',
-          // Undoes the page's px-3
           isEdgeToEdge && '-mx-3 w-auto lg:mx-0 lg:px-2',
           className,
         )}

@@ -17,7 +17,7 @@ type PageRootProps = {
   fullscreen?: boolean;
   /** Fits the page to the screen, for pages whose content scrolls inside it. */
   isScreenHeight?: boolean | undefined;
-  /** Widens the page on extra large screens, for content in three columns. */
+  /** On extra large screens, for content in three columns. */
   isWide?: boolean | undefined;
   /** Below the scrolling content, such as a `PageFooter` */
   footer?: ReactNode;

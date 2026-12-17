@@ -79,10 +79,7 @@ async function getHandTotal(page: Page): Promise<number> {
   return Number(text?.trim() ?? '0');
 }
 
-/**
- * Every player's tag. Larger screens hide the table while the Scores tab is
- * open.
- */
+/** Larger screens hide the table while the Scores tab is open. */
 function getPlayerList(page: Page) {
   return page.getByRole('list', { name: 'Players', includeHidden: true });
 }

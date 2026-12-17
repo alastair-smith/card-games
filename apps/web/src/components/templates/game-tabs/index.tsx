@@ -12,12 +12,8 @@ import { cn } from '~/utils/cn';
 import type { PlayerColor } from '~/utils/player-color';
 
 type GamePartProps = {
-  /** Names the part's tab. */
   title: string;
-  /**
-   * Marks the part as holding the player's next move: its tab pulses in this
-   * colour while another tab is open.
-   */
+  /** Pulses the tab when the player's next move is here and another tab is open. */
   actionColor?: PlayerColor | undefined;
   children: ReactNode;
 };
@@ -77,9 +73,7 @@ const getGameTab = (child: ReactNode) => {
 };
 
 /**
- * Container of the game. Smaller screens show each part in its own tab, larger
- * screens show the hand beside tabs for the table and scores, and extra large
- * screens show every part.
+ * Shows as many of the game's parts as fit the screen, with the rest in tabs.
  *
  * @example
  * <GameTabs activeTab={activeTab} onTabChange={setActiveTab}>
