@@ -12,6 +12,7 @@ addons.setConfig({
       'shithead',
       'ui-components',
       'yaniv',
+      'templates',
     ],
   },
 });
