@@ -49,7 +49,10 @@ export function PlayerArea({
       </PlayerTag>
       {isPlayersTurn && <span className='sr-only'>, their turn</span>}
       <div className='relative'>
-        <TableCards slots={tableCards} />
+        <TableCards
+          className='text-[0.65rem] min-[22.5rem]:text-xs'
+          slots={tableCards}
+        />
         {isFinished && <FinishedBadge position={finishingPosition} />}
       </div>
     </div>

@@ -31,9 +31,9 @@ export function PageRoot({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 px-3',
+        'flex flex-col gap-3',
         isScreenHeight ? 'h-dvh' : 'min-h-dvh',
-        fullscreen ? '' : 'items-center',
+        fullscreen ? 'px-3' : 'items-center',
         className,
       )}
     >
@@ -42,12 +42,11 @@ export function PageRoot({
       ) : (
         <div
           className={cn(
-            'w-7xl max-w-full flex flex-col gap-3',
+            'w-full max-w-[calc(theme(--container-7xl)+theme(spacing.6))] flex flex-col gap-3 px-3',
             // Scrolls the header with the content. Positioned, so sr-only text
-            // scrolls with it rather than stretching the page. The padding
-            // leaves room for focus rings at its edges
+            // scrolls with it rather than stretching the page
             isScreenHeight
-              ? 'relative -mx-1.5 box-content min-h-0 flex-1 overflow-y-auto px-1.5'
+              ? 'relative min-h-0 flex-1 overflow-y-auto'
               : 'min-h-dvh',
           )}
         >
@@ -70,7 +69,7 @@ export function PageFooter({
   return (
     <div
       className={cn(
-        '-mx-3 self-stretch border-t-2 border-white/30 bg-panel-background pb-[env(safe-area-inset-bottom)] text-dark-text',
+        'self-stretch border-t-2 border-white/30 bg-panel-background pb-[env(safe-area-inset-bottom)] text-dark-text',
         className,
       )}
     >

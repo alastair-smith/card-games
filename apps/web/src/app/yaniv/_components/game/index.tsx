@@ -1,15 +1,13 @@
 import { useMemo, useState } from 'react';
-import { PageEmojiRain } from '~/components/emoji-rain/page-emoji-rain';
 import { usePageReactions } from '~/components/emoji-rain/use-page-reactions';
 import { EmojiReactions } from '~/components/emoji-reactions';
-import GameLayout from '~/components/layout/game-layout';
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  TabsViewport,
-} from '~/components/ui/tabs';
+  GameHand,
+  GameScores,
+  type GameTab,
+  GameTable,
+  GameTabsLayout,
+} from '~/components/layout/game-tabs-layout';
 import type { EmojiReactionId, PlayerName, UserId } from '~/types/entities';
 import {
   GameType,
@@ -34,19 +32,10 @@ import PlayArea from '../play-area';
 import { PlayerStrip } from '../player-strip';
 import { RoundSummary } from '../round-summary';
 import { getRoundCount } from '../scoreboard';
-import { ScoresDialog } from '../scores-dialog';
 import { TurnActions } from '../turn-actions';
 import { TurnAnnouncement } from '../turn-status';
 import { useDrawnCardVisibility } from './use-drawn-card-visibility';
 import { useYanivCalledToast } from './use-yaniv-called-toast';
-
-type GameTab = 'table' | 'hand' | 'scores';
-
-const GAME_TABS = [
-  { value: 'table', label: 'Table' },
-  { value: 'hand', label: 'Your hand' },
-  { value: 'scores', label: 'Scores' },
-] as const satisfies { value: GameTab; label: string }[];
 
 /** The tab your next move happens in, on your turn. */
 const ACTION_TAB_BY_STAGE = {
@@ -157,7 +146,7 @@ export default function Game({
       ? 'table'
       : ACTION_TAB_BY_STAGE[stage]
     : null;
-  const [activeTab, setActiveTab] = useState<string>(
+  const [activeTab, setActiveTab] = useState<GameTab>(
     isShowingScores ? 'scores' : 'table',
   );
 
@@ -204,208 +193,124 @@ export default function Game({
     ? (userPlayer.roundScores.at(-1)?.original ?? 0)
     : sumYanivHand(cards);
 
-  const playArea = (
-    <PlayArea
-      color={userPlayer.color}
-      playedCards={playedCards}
-      discardCard={discardCard}
-      isActive={stage === GameViewStage.DRAWING_CARDS && isUserTakingTurn}
-      onDeckClick={onPickupFromDeck}
-      onDiscardClick={onPickupFromDiscard}
-      className='sm:text-lg md:text-2xl'
-      drawnCard={!isHandHidden && isShownInOverlay ? drawnCard : undefined}
-      canAutoPlay={canAutoPlay}
-      onAutoPlayDrawnCard={onAutoPlayDrawnCard}
-      onDrawnCardDismissed={onOverlayDismissed}
+  const getActionColor = (tab: GameTab) =>
+    actionTab === tab ? userPlayer.color : undefined;
+
+  const turnActions = (
+    <TurnActions
+      // Face-down cards can't be played, so Play Cards hides with them
+      className={cn(
+        isHandHidden && stage === GameViewStage.PICKING_CARDS && 'invisible',
+      )}
+      stage={stage}
+      isRunSelected={isRunSelected}
+      handTotal={isHandHidden ? undefined : handTotal}
+      isDealer={isDealer}
+      isHandSizeChoicePending={isHandSizeChoicePending}
+      onChooseHandSize={onChooseHandSize}
+      onEndTurnClick={onEndTurnClick}
+      onYanivClick={onYanivClick}
+      onPlayCards={onPlayCards}
+      onStartNewRoundClick={() => onPlayCards()}
     />
   );
 
-  const turnActionsProps = {
-    stage,
-    isRunSelected,
-    handTotal: isHandHidden ? undefined : handTotal,
-    isDealer,
-    isHandSizeChoicePending,
-    onChooseHandSize,
-    onEndTurnClick,
-    onYanivClick,
-    onPlayCards,
-    onStartNewRoundClick: () => onPlayCards(),
-  };
-
-  // On smaller screens each tab's turn buttons are pinned to its bottom, so
-  // they slide with it rather than taking space on every tab
-  const panelTurnActions = (tab: GameTab) =>
-    actionTab === tab && (
-      <TurnActions className='pt-3 lg:hidden' {...turnActionsProps} />
-    );
-
   return (
-    <GameLayout
+    <GameTabsLayout
       gameType={GameType.YANIV}
-      actions={
-        <div className='flex gap-2'>
-          {/* Smaller screens have a Scores tab instead */}
-          <ScoresDialog
-            className='hidden lg:flex'
-            players={players}
-            userId={userId}
-          />
-          <HowToDialog />
-        </div>
+      actions={<HowToDialog />}
+      announcement={
+        <TurnAnnouncement
+          players={players}
+          userId={userId}
+          step={step}
+          drawnFrom={drawnFrom}
+        />
       }
-      className='not-prose w-full overflow-hidden px-2 pb-2'
+      pageReactions={pageReactions}
+      activeTab={activeTab}
+      onTabChange={setActiveTab}
     >
-      <TurnAnnouncement
-        players={players}
-        userId={userId}
-        step={step}
-        drawnFrom={drawnFrom}
-      />
-
-      <PageEmojiRain
-        reactions={pageReactions}
-        className='flex min-h-0 flex-1 flex-col'
-      >
-        {/* Larger screens show the table and hand together, with no tabs */}
-        <Tabs
-          value={activeTab}
-          onValueChange={setActiveTab}
-          // Matches the lg: classes, where the table and hand show together
-          staticQuery='(min-width: 1024px)'
-          className='min-h-0 flex-1 gap-3'
-        >
-          <TabsViewport
-            // Leave a gap between tabs
-            className='-mx-5 lg:contents'
-            trackClassName='lg:contents'
-          >
-            <TabsContent
-              value='table'
-              className='flex flex-col px-5 lg:h-auto lg:min-h-0 lg:flex-1 lg:px-0'
-            >
-              <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto'>
-                <PlayerStrip
-                  players={players}
-                  userId={userId}
-                  step={step}
-                  drawnFrom={drawnFrom}
-                />
-                <div className='grid flex-1 place-items-center'>
-                  {isShowingScores ? (
-                    <>
-                      {/* Smaller screens show the round summary in the
-                          Scores tab */}
-                      <div className='lg:hidden'>{playArea}</div>
-                      <div className='hidden w-full lg:flex lg:justify-center'>
-                        <RoundSummary
-                          players={players}
-                          userId={userId}
-                          isRoundOver
-                        />
-                      </div>
-                    </>
-                  ) : (
-                    playArea
-                  )}
-                </div>
-              </div>
-              {/* Smaller screens keep the turn buttons' space on the table,
-                  so the play area doesn't shift as they come and go */}
-              <div className='mt-3 h-10 shrink-0 lg:hidden'>
-                {actionTab === 'table' && <TurnActions {...turnActionsProps} />}
-              </div>
-              <EmojiReactions
-                emojis={reactionEmojis}
-                onEmojiClick={onEmojiClick}
-                className='mt-3 shrink-0 self-center lg:hidden'
-              />
-            </TabsContent>
-
-            <TabsContent
-              value='hand'
-              className='flex flex-col px-5 lg:order-last lg:h-auto lg:flex-none lg:px-0'
-            >
-              <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
-                <Hand
-                  // Fills the tab on smaller screens rather than floating in
-                  // the middle
-                  className='flex-1 lg:flex-none'
-                  color={userPlayer.color}
-                  cards={cardsWithSelection}
-                  handTotal={handTotal}
-                  isFiftyScoreHalved={userPlayer.isFiftyScoreHalved}
-                  totalScore={userPlayer.score}
-                  onCardClick={onCardToggle}
-                  isActive={
-                    stage === GameViewStage.PICKING_CARDS && isUserTakingTurn
-                  }
-                  isHandHidden={isHandHidden}
-                  onVisibilityToggle={() =>
-                    setIsHandHidden((previous) => !previous)
-                  }
-                />
-              </div>
-              {panelTurnActions('hand')}
-            </TabsContent>
-
-            <TabsContent
-              value='scores'
-              className='flex flex-col px-5 lg:hidden'
-            >
-              <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
-                <RoundSummary
-                  className='self-center'
-                  players={players}
-                  userId={userId}
-                  isRoundOver={isRoundOver}
-                />
-              </div>
-              {panelTurnActions('scores')}
-            </TabsContent>
-          </TabsViewport>
-
-          {/* Larger screens share this row between the table and hand. It
-              keeps the turn buttons' height when they're gone, so the play
-              area above doesn't shift as you play and pick up */}
-          <div className='hidden lg:grid lg:h-10 lg:grid-cols-2 lg:items-center lg:gap-2'>
-            <EmojiReactions
-              emojis={reactionEmojis}
-              onEmojiClick={onEmojiClick}
+      <GameTable title='Table' actionColor={getActionColor('table')}>
+        <div className='flex h-full flex-col pb-3 lg:pb-2'>
+          <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 lg:px-0'>
+            <PlayerStrip
+              players={players}
+              userId={userId}
+              step={step}
+              drawnFrom={drawnFrom}
             />
-            {actionTab && (
-              <TurnActions
-                // Face-down cards can't be played, so Play Cards hides with them
-                className={cn(
-                  'justify-end',
-                  isHandHidden &&
-                    stage === GameViewStage.PICKING_CARDS &&
-                    'invisible',
-                )}
-                {...turnActionsProps}
-              />
-            )}
-          </div>
-
-          <TabsList className='mb-[env(safe-area-inset-bottom)] h-11 w-full shrink-0 lg:hidden'>
-            {GAME_TABS.map((tab) => (
-              <TabsTrigger
-                key={tab.value}
-                value={tab.value}
-                // Marks where your next move is when you're on another tab
-                actionColor={
-                  actionTab === tab.value && activeTab !== tab.value
-                    ? userPlayer.color
-                    : undefined
+            <div className='grid flex-1 place-items-center'>
+              <PlayArea
+                color={userPlayer.color}
+                playedCards={playedCards}
+                discardCard={discardCard}
+                isActive={
+                  stage === GameViewStage.DRAWING_CARDS && isUserTakingTurn
                 }
-                className='h-full'
-              >
-                {tab.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      </PageEmojiRain>
-    </GameLayout>
+                onDeckClick={onPickupFromDeck}
+                onDiscardClick={onPickupFromDiscard}
+                className='sm:text-lg md:text-2xl'
+                drawnCard={
+                  !isHandHidden && isShownInOverlay ? drawnCard : undefined
+                }
+                canAutoPlay={canAutoPlay}
+                onAutoPlayDrawnCard={onAutoPlayDrawnCard}
+                onDrawnCardDismissed={onOverlayDismissed}
+              />
+            </div>
+          </div>
+          {/* Keeps the buttons' height, so the play area doesn't shift */}
+          <div className='mt-3 h-10 shrink-0 px-3'>
+            {actionTab === 'table' && turnActions}
+          </div>
+          <EmojiReactions
+            emojis={reactionEmojis}
+            onEmojiClick={onEmojiClick}
+            className='mt-3 shrink-0 self-center'
+          />
+        </div>
+      </GameTable>
+
+      <GameHand title='Your hand' actionColor={getActionColor('hand')}>
+        <div className='flex h-full flex-col gap-3 px-3 pb-3 lg:px-0 lg:pb-2'>
+          <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+            <Hand
+              className='flex-1'
+              color={userPlayer.color}
+              cards={cardsWithSelection}
+              handTotal={handTotal}
+              isFiftyScoreHalved={userPlayer.isFiftyScoreHalved}
+              totalScore={userPlayer.score}
+              onCardClick={onCardToggle}
+              isActive={
+                stage === GameViewStage.PICKING_CARDS && isUserTakingTurn
+              }
+              isHandHidden={isHandHidden}
+              onVisibilityToggle={() =>
+                setIsHandHidden((previous) => !previous)
+              }
+            />
+          </div>
+          <div className='h-10 shrink-0'>
+            {actionTab === 'hand' && turnActions}
+          </div>
+        </div>
+      </GameHand>
+
+      <GameScores title='Scores' actionColor={getActionColor('scores')}>
+        <div className='flex h-full flex-col gap-3 px-3 pb-3 lg:px-0 lg:pb-2'>
+          <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
+            <RoundSummary
+              className='self-center'
+              players={players}
+              userId={userId}
+              isRoundOver={isRoundOver}
+            />
+          </div>
+          {actionTab === 'scores' && turnActions}
+        </div>
+      </GameScores>
+    </GameTabsLayout>
   );
 }

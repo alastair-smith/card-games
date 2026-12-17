@@ -178,7 +178,7 @@ export const TenCardHand: Story = {
       { suit: Suit.HEARTS, rank: Rank.FOUR },
     ],
   },
-  // Smaller screens show the hand in its own tab; larger screens have no tabs
+  // Smaller screens show the hand in its own tab; larger screens always show it
   play: async ({ canvasElement }) => {
     const handTab = within(canvasElement).queryByRole('tab', {
       name: /Your hand/,
