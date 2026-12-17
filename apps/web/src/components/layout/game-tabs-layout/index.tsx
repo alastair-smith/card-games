@@ -27,7 +27,7 @@ type GamePartProps = {
   children: ReactNode;
 };
 
-/** The publicly available information in the game, like what you'd see on the table in an in-person game. */
+/** What every player can see, like the table in an in-person game. */
 const GameTable = ({ children }: GamePartProps) => (
   <TabsContent
     value='table'

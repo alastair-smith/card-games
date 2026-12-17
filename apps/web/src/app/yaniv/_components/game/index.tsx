@@ -260,8 +260,7 @@ export default function Game({
               />
             </div>
           </div>
-          {/* Keeps the turn buttons' height when they're gone, so the
-                  play area doesn't shift */}
+          {/* Keeps the buttons' height, so the play area doesn't shift */}
           <div className='mt-3 h-10 shrink-0 px-3'>
             {actionTab === 'table' && turnActions}
           </div>
