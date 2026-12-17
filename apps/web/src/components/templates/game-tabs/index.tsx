@@ -129,7 +129,7 @@ const GameTabs = ({
       </TabsViewport>
       <div
         className={cn(
-          'shrink-0 px-3 pb-[env(safe-area-inset-bottom)] lg:col-start-1 lg:row-start-2',
+          'shrink-0 px-3 pb-[calc(env(safe-area-inset-bottom)+theme(spacing.2))] lg:col-start-1 lg:row-start-2',
           hasScores ? '2xl:hidden' : 'lg:hidden',
         )}
       >

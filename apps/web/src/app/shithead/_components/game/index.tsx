@@ -4,12 +4,11 @@ import { usePageReactions } from '~/components/emoji-rain/use-page-reactions';
 import { EmojiReactions } from '~/components/emoji-reactions';
 import GameLayout from '~/components/layout/game-layout';
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  TabsViewport,
-} from '~/components/ui/tabs';
+  GameHand,
+  type GameTab,
+  GameTable,
+  GameTabs,
+} from '~/components/templates/game-tabs';
 import type { ClientPlayer } from '~/server/state/game/shithead/lib/to-client-game-state';
 import type { StandardPlayingCard } from '~/types/cards';
 import type { EmojiReactionId } from '~/types/entities';
@@ -27,13 +26,6 @@ import { PlayerArea } from '../player-area';
 import { TurnAnnouncement, TurnStatus } from '../turn-status';
 import { useDeckEmptyReaction } from './use-deck-empty-reaction';
 import { useTableEventReaction } from './use-table-event-reaction';
-
-type GameTab = 'table' | 'hand';
-
-const GAME_TABS = [
-  { value: 'table', label: 'Table' },
-  { value: 'hand', label: 'Hand' },
-] as const satisfies { value: GameTab; label: string }[];
 
 type GameProps = {
   gameStage: GameStage.SWAPPING | GameStage.IN_PROGRESS;
@@ -96,7 +88,7 @@ export default function Game({
       ? 'table'
       : null;
 
-  const [activeTab, setActiveTab] = useState<string>('table');
+  const [activeTab, setActiveTab] = useState<GameTab>('table');
 
   // Players pick their own tab, except that taking from the deck or pile, their turn
   // passing, or confirming their swaps moves them to the table
@@ -114,7 +106,8 @@ export default function Game({
     <GameLayout
       gameType={GameType.SHITHEAD}
       actions={<HowToDialog />}
-      className='not-prose w-full overflow-hidden px-2 pb-2'
+      isEdgeToEdge
+      className='not-prose overflow-hidden'
     >
       <TurnAnnouncement
         gameStage={gameStage}
@@ -127,23 +120,15 @@ export default function Game({
         reactions={pageReactions}
         className='flex min-h-0 flex-1 flex-col'
       >
-        <Tabs
-          value={activeTab}
-          onValueChange={setActiveTab}
-          // Matches the lg: classes, where the table and hand show together
-          staticQuery='(min-width: 1024px)'
-          className='min-h-0 flex-1 gap-3 lg:grid lg:grid-cols-[3fr_2fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-6'
-        >
-          <TabsViewport
-            className='-mx-5 lg:contents'
-            trackClassName='lg:contents'
+        <GameTabs activeTab={activeTab} onTabChange={setActiveTab}>
+          <GameTable
+            title='Table'
+            actionColor={userMoveTab === 'table' ? userPlayer.color : undefined}
           >
-            <TabsContent
-              value='table'
-              className='flex flex-col px-3 sm:px-5 lg:h-auto lg:min-h-0 lg:px-0'
-            >
-              <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto'>
+            <div className='flex h-full flex-col pb-3 lg:pb-2'>
+              <div className='flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 lg:px-1.5'>
                 <TurnStatus
+                  className='shrink-0'
                   gameStage={gameStage}
                   turnStep={turnStep}
                   drawLocation={drawLocation}
@@ -151,7 +136,7 @@ export default function Game({
                 />
                 <ol
                   aria-label='Players'
-                  className='m-0 flex list-none flex-wrap items-end justify-evenly gap-x-2 gap-y-4 p-1.5 sm:gap-x-4'
+                  className='m-0 flex list-none flex-wrap items-end justify-evenly gap-x-2 gap-y-4 px-0 py-1.5 sm:gap-x-4'
                 >
                   {players.map((player) => (
                     <li
@@ -173,7 +158,7 @@ export default function Game({
                 </ol>
                 <div className='grid flex-1 place-items-center'>
                   <PlayArea
-                    className='sm:text-lg'
+                    className='text-[0.85rem] min-[22.5rem]:text-[1rem] sm:text-lg'
                     color={userPlayer.color}
                     deckSize={deckSize}
                     discardSize={discardSize}
@@ -189,36 +174,18 @@ export default function Game({
                 onEmojiClick={onEmojiClick}
                 className='mt-3 shrink-0 self-center'
               />
-            </TabsContent>
+            </div>
+          </GameTable>
 
-            <TabsContent
-              value='hand'
-              className='flex flex-col px-5 lg:h-auto lg:min-h-0 lg:px-0'
-            >
-              <div className='-mb-1.5 flex min-h-0 flex-1 flex-col overflow-y-auto pb-1.5'>
-                {hand}
-              </div>
-            </TabsContent>
-          </TabsViewport>
-
-          <TabsList className='mb-[env(safe-area-inset-bottom)] h-11 w-full shrink-0 lg:hidden'>
-            {GAME_TABS.map((tab) => (
-              <TabsTrigger
-                key={tab.value}
-                value={tab.value}
-                // Marks where your next move is when you're on another tab
-                actionColor={
-                  tab.value === userMoveTab && activeTab !== tab.value
-                    ? userPlayer.color
-                    : undefined
-                }
-                className='h-full'
-              >
-                {tab.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+          <GameHand
+            title='Hand'
+            actionColor={userMoveTab === 'hand' ? userPlayer.color : undefined}
+          >
+            <div className='flex h-full flex-col px-3 pb-3 lg:px-0 lg:pb-2'>
+              {hand}
+            </div>
+          </GameHand>
+        </GameTabs>
       </PageEmojiRain>
     </GameLayout>
   );
