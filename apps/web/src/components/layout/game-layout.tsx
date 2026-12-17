@@ -10,6 +10,8 @@ type GameLayoutProps = {
   footer?: ReactNode;
   /** Runs the content to the edges of smaller screens, so it sets its own spacing. */
   isEdgeToEdge?: boolean | undefined;
+  /** Widens the page on extra large screens, for content in three columns. */
+  isWide?: boolean | undefined;
   className?: string | undefined;
 };
 
@@ -19,10 +21,11 @@ export default function GameLayout({
   actions,
   footer,
   isEdgeToEdge = false,
+  isWide,
   className,
 }: GameLayoutProps) {
   return (
-    <PageRoot isScreenHeight footer={footer}>
+    <PageRoot isScreenHeight isWide={isWide} footer={footer}>
       <PageHeader
         breadcrumbs={[
           { text: 'PlayCards.Games', href: '/' },
