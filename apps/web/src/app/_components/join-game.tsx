@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -16,25 +16,41 @@ import {
   FormMessage,
 } from '~/components/ui/form';
 import { Input } from '~/components/ui/input';
-import { gameCodeSchema } from '~/types/game';
+import { type GameCode, gameCodeSchema } from '~/types/game';
 import { cn } from '~/utils/cn';
 
 const joinSchema = z.object({
   code: gameCodeSchema,
 });
 
+type JoinGameProps = {
+  className?: string;
+  defaultCode?: string;
+  onJoin: (code: GameCode) => void;
+};
+
 // fix button location on smaller screens
-export function JoinGame({ className }: { className?: string }) {
-  const router = useRouter();
+export function JoinGame({
+  className,
+  defaultCode = '',
+  onJoin,
+}: JoinGameProps) {
   const form = useForm({
     resolver: zodResolver(joinSchema),
     defaultValues: {
-      code: '',
+      code: defaultCode,
     },
   });
+  const { trigger } = form;
+
+  useEffect(() => {
+    if (defaultCode) {
+      void trigger('code');
+    }
+  }, [defaultCode, trigger]);
 
   const onSubmit = (values: z.infer<typeof joinSchema>) => {
-    router.push(`/lobby/${values.code}`);
+    onJoin(values.code);
   };
 
   return (

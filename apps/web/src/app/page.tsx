@@ -1,27 +1,8 @@
 import { connection } from 'next/server';
-import { PageHeader, PageRoot } from '~/components/layout/page';
-import { About } from './_components/about';
-import { HomeFooter } from './_components/home-footer';
-import { JoinGame } from './_components/join-game';
-import { NewGame } from './_components/new-game';
+import { Home } from './_components/home';
 
-export default async function Home() {
+export default async function HomePage() {
   await connection();
 
-  return (
-    <PageRoot>
-      <PageHeader breadcrumbs={[{ text: 'PlayCards.Games' }]} />
-
-      <main className='flex-1 w-full flex flex-col gap-6'>
-        <div className='flex w-full flex-wrap gap-6'>
-          <About className='shrink-0 grow-2 basis-0' />
-          <JoinGame className='shrink grow basis-0' />
-        </div>
-
-        <NewGame />
-      </main>
-
-      <HomeFooter />
-    </PageRoot>
-  );
+  return <Home />;
 }

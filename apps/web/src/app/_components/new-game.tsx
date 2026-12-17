@@ -1,14 +1,8 @@
-'use client';
-
-import { useMutation } from '@tanstack/react-query';
 import { ClockIcon, UsersIcon } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Button } from '~/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card';
-import { toast } from '~/components/ui/toast';
-import { useTRPC } from '~/trpc/react';
-import { GameType, gameDisplayName, gameSummary, gameURL } from '~/types/game';
+import { GameType, gameDisplayName, gameSummary } from '~/types/game';
 import { cn } from '~/utils/cn';
 import { ShitheadThumbnail } from './thumbnails/shithead';
 import { YanivThumbnail } from './thumbnails/yaniv';
@@ -85,21 +79,13 @@ function Game({
   length,
   summary,
   disabled = false,
-}: GameProps & { className?: string }) {
-  const router = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
-  const trpc = useTRPC();
-  const { mutate: createGame } = useMutation(
-    trpc.lobby.create.mutationOptions({
-      onSuccess: ({ code }) => {
-        router.push(`${gameURL[gameType]}/${code}`);
-      },
-      onError: (err) => {
-        setIsLoading(false);
-        toast.error(err.message);
-      },
-    }),
-  );
+  isCreating,
+  onCreate,
+}: GameProps & {
+  className?: string;
+  isCreating: boolean;
+  onCreate: () => void;
+}) {
   const name = gameDisplayName[gameType];
 
   return (
@@ -121,16 +107,7 @@ function Game({
 
           <p className='flex-1'>{summary}</p>
 
-          <Button
-            isLoading={isLoading}
-            onClick={() => {
-              setIsLoading(true);
-              createGame({
-                gameType,
-              });
-            }}
-            disabled={disabled}
-          >
+          <Button isLoading={isCreating} onClick={onCreate} disabled={disabled}>
             {disabled ? 'Coming Soon!' : 'Create Game'}
           </Button>
         </div>
@@ -169,7 +146,17 @@ function GameStats({
   );
 }
 
-export function NewGame({ className }: { className?: string }) {
+type NewGameProps = {
+  className?: string;
+  creatingGameTypes: GameType[];
+  onCreateGame: (gameType: GameType) => void;
+};
+
+export function NewGame({
+  className,
+  creatingGameTypes,
+  onCreateGame,
+}: NewGameProps) {
   return (
     <div
       className={cn(
@@ -178,7 +165,13 @@ export function NewGame({ className }: { className?: string }) {
       )}
     >
       {games.map((game) => (
-        <Game className='max-w-2xl' key={game.gameType} {...game} />
+        <Game
+          className='max-w-2xl'
+          key={game.gameType}
+          isCreating={creatingGameTypes.includes(game.gameType)}
+          onCreate={() => onCreateGame(game.gameType)}
+          {...game}
+        />
       ))}
     </div>
   );

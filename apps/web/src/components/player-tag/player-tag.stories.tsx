@@ -52,7 +52,7 @@ function PlayerTagStory({
 }
 
 const meta = {
-  title: 'Player Tag',
+  title: 'Game Components / Player Tag',
   component: PlayerTagStory,
   // Storybook doesn't infer these from PlayerTagStory's props
   argTypes: {
