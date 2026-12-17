@@ -8,11 +8,11 @@ addons.setConfig({
     collapsedRoots: [
       'game-components',
       'home-page',
+      'layout',
       'lobby',
       'shithead',
       'ui-components',
       'yaniv',
-      'templates',
     ],
   },
 });

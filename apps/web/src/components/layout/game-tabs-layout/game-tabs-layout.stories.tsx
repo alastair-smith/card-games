@@ -1,8 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useArgs } from 'storybook/preview-api';
 import { fn } from 'storybook/test';
+import { GameType } from '~/types/game';
 import { cn } from '~/utils/cn';
-import { GameHand, GameScores, type GameTab, GameTable, GameTabs } from '.';
+import {
+  GameHand,
+  GameScores,
+  type GameTab,
+  GameTable,
+  GameTabsLayout,
+} from '.';
 
 const PlaceholderBox = ({
   title,
@@ -17,17 +24,12 @@ const PlaceholderBox = ({
 );
 
 const meta = {
-  title: 'Templates / Game Tabs',
-  component: GameTabs,
+  title: 'Layout / Game Tabs Layout',
+  component: GameTabsLayout,
   parameters: { containerSize: 'fullScreen' },
-  decorators: [
-    (Story) => (
-      <div className='flex h-dvh flex-col'>
-        <Story />
-      </div>
-    ),
-  ],
   args: {
+    gameType: GameType.YANIV,
+    pageReactions: [],
     activeTab: 'table',
     onTabChange: fn(),
     children: [
@@ -45,7 +47,7 @@ const meta = {
   render: function Render({ onTabChange, ...args }) {
     const [, updateArgs] = useArgs<{ activeTab: GameTab }>();
     return (
-      <GameTabs
+      <GameTabsLayout
         {...args}
         onTabChange={(activeTab) => {
           onTabChange(activeTab);
@@ -54,7 +56,7 @@ const meta = {
       />
     );
   },
-} satisfies Meta<typeof GameTabs>;
+} satisfies Meta<typeof GameTabsLayout>;
 
 export default meta;
 

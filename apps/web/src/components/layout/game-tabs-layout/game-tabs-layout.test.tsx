@@ -1,11 +1,20 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { stubBrowserApis } from '~/test-utils/browser';
-import { GameHand, GameScores, GameTable, GameTabs } from '.';
+import { GameType } from '~/types/game';
+import { GameHand, GameScores, GameTable, GameTabsLayout } from '.';
 
 const noop = vi.fn();
 
-describe('GameTabs', () => {
+const baseProps = {
+  gameType: GameType.YANIV,
+  pageReactions: [],
+  activeTab: 'table',
+  onTabChange: noop,
+} satisfies Partial<ComponentProps<typeof GameTabsLayout>>;
+
+describe('GameTabsLayout', () => {
   beforeEach(() => stubBrowserApis());
   afterEach(() => {
     vi.restoreAllMocks();
@@ -15,11 +24,11 @@ describe('GameTabs', () => {
   describe('parts', () => {
     it('shows a tab for each part, named by its title', () => {
       render(
-        <GameTabs activeTab='table' onTabChange={noop}>
+        <GameTabsLayout {...baseProps}>
           <GameTable title='Table'>cards</GameTable>
           <GameHand title='Your hand'>cards</GameHand>
           <GameScores title='Scores'>points</GameScores>
-        </GameTabs>,
+        </GameTabsLayout>,
       );
 
       expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
@@ -32,11 +41,11 @@ describe('GameTabs', () => {
     it('leaves out the tab for a part that is not rendered', () => {
       const hasScores = false;
       render(
-        <GameTabs activeTab='table' onTabChange={noop}>
+        <GameTabsLayout {...baseProps}>
           <GameTable title='Table'>cards</GameTable>
           <GameHand title='Hand'>cards</GameHand>
           {hasScores && <GameScores title='Scores'>points</GameScores>}
-        </GameTabs>,
+        </GameTabsLayout>,
       );
 
       expect(
@@ -49,12 +58,31 @@ describe('GameTabs', () => {
 
       expect(() =>
         render(
-          <GameTabs activeTab='table' onTabChange={noop}>
+          <GameTabsLayout {...baseProps}>
             <GameTable title='Table'>cards</GameTable>
             <div>Something else</div>
-          </GameTabs>,
+          </GameTabsLayout>,
         ),
-      ).toThrow('GameTabs only accepts');
+      ).toThrow('GameTabsLayout only accepts');
+    });
+  });
+
+  describe('announcement', () => {
+    it('stays available to screen readers whichever tab is open', () => {
+      render(
+        <GameTabsLayout
+          {...baseProps}
+          activeTab='hand'
+          announcement={<div role='status'>Your turn</div>}
+        >
+          <GameTable title='Table'>cards</GameTable>
+          <GameHand title='Hand'>cards</GameHand>
+        </GameTabsLayout>,
+      );
+
+      const announcement = screen.getByRole('status');
+      expect(announcement).toHaveTextContent('Your turn');
+      expect(announcement.closest('[role="tabpanel"]')).toBeNull();
     });
   });
 
@@ -69,11 +97,7 @@ describe('GameTabs', () => {
     ];
 
     it('marks the tab holding the next move while another tab is open', () => {
-      render(
-        <GameTabs activeTab='table' onTabChange={noop}>
-          {parts}
-        </GameTabs>,
-      );
+      render(<GameTabsLayout {...baseProps}>{parts}</GameTabsLayout>);
 
       expect(
         screen.getByRole('tab', { name: /^Hand.*your move/ }),
@@ -83,9 +107,9 @@ describe('GameTabs', () => {
 
     it('leaves the tab unmarked once it is open', () => {
       render(
-        <GameTabs activeTab='hand' onTabChange={noop}>
+        <GameTabsLayout {...baseProps} activeTab='hand'>
           {parts}
-        </GameTabs>,
+        </GameTabsLayout>,
       );
 
       expect(screen.getByRole('tab', { name: 'Hand' })).toBeInTheDocument();
@@ -96,10 +120,10 @@ describe('GameTabs', () => {
     it('reports the tab the player picks', () => {
       const handleTabChange = vi.fn();
       render(
-        <GameTabs activeTab='table' onTabChange={handleTabChange}>
+        <GameTabsLayout {...baseProps} onTabChange={handleTabChange}>
           <GameTable title='Table'>cards</GameTable>
           <GameHand title='Hand'>cards</GameHand>
-        </GameTabs>,
+        </GameTabsLayout>,
       );
 
       // Radix changes tab on mouse down, which fireEvent.click doesn't send
@@ -118,15 +142,13 @@ describe('GameTabs', () => {
         </GameScores>,
       ];
       const { rerender } = render(
-        <GameTabs activeTab='table' onTabChange={noop}>
-          {parts}
-        </GameTabs>,
+        <GameTabsLayout {...baseProps}>{parts}</GameTabsLayout>,
       );
 
       rerender(
-        <GameTabs activeTab='scores' onTabChange={noop}>
+        <GameTabsLayout {...baseProps} activeTab='scores'>
           {parts}
-        </GameTabs>,
+        </GameTabsLayout>,
       );
 
       expect(

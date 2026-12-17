@@ -17,8 +17,6 @@ type PageRootProps = {
   fullscreen?: boolean;
   /** Fits the page to the screen, for pages whose content scrolls inside it. */
   isScreenHeight?: boolean | undefined;
-  /** On extra large screens, for content in three columns. */
-  isWide?: boolean | undefined;
   /** Below the scrolling content, such as a `PageFooter` */
   footer?: ReactNode;
 };
@@ -28,7 +26,6 @@ export function PageRoot({
   className,
   fullscreen,
   isScreenHeight,
-  isWide,
   footer,
 }: PageRootProps) {
   return (
@@ -46,7 +43,6 @@ export function PageRoot({
         <div
           className={cn(
             'w-full max-w-[calc(theme(--container-7xl)+theme(spacing.6))] flex flex-col gap-3 px-3',
-            isWide && '2xl:max-w-[theme(--breakpoint-2xl)]',
             // Scrolls the header with the content. Positioned, so sr-only text
             // scrolls with it rather than stretching the page
             isScreenHeight
@@ -93,7 +89,7 @@ type PageHeaderProps = {
 
 export function PageHeader({ breadcrumbs, children }: PageHeaderProps) {
   return (
-    <header className='w-full min-h-14 pt-1 flex flex-wrap gap-2 justify-between items-center self-center'>
+    <header className='w-7xl max-w-full min-h-14 pt-1 flex flex-wrap gap-2 justify-between items-center self-center'>
       <Breadcrumb>
         <BreadcrumbList>
           {breadcrumbs.map(({ text, href }, index) => (
