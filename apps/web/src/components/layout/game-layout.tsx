@@ -34,7 +34,7 @@ export default function GameLayout({
 
       <main
         className={cn(
-          '-mt-2 flex-auto w-full flex flex-col justify-center-safe sm:mt-0',
+          'flex-auto w-full flex flex-col justify-center-safe',
           isEdgeToEdge && '-mx-3 w-auto lg:mx-0 lg:px-2',
           className,
         )}
