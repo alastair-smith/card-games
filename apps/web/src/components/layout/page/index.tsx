@@ -89,7 +89,7 @@ type PageHeaderProps = {
 
 export function PageHeader({ breadcrumbs, children }: PageHeaderProps) {
   return (
-    <header className='w-7xl max-w-full min-h-14 pt-1 flex flex-wrap gap-2 justify-between items-center self-center'>
+    <header className='w-7xl max-w-full min-h-11 sm:min-h-14 sm:pt-1 flex flex-wrap gap-2 justify-between items-center self-center'>
       <Breadcrumb>
         <BreadcrumbList>
           {breadcrumbs.map(({ text, href }, index) => (
