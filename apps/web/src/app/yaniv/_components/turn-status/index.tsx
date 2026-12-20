@@ -83,25 +83,24 @@ export function TurnStatus({ className, ...props }: TurnStatusProps) {
   return (
     <div
       aria-hidden='true'
-      className={cn('flex flex-col items-center text-center', className)}
-    >
-      {status.yanivText ? (
-        <span className='flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-dark-text-disabled'>
-          <MegaphoneIcon size={12} />
-          {status.yanivText}
-        </span>
-      ) : (
-        // Keeps the Yaniv line's space, so the table doesn't shift when it
-        // appears
-        <span className='text-xs'>&nbsp;</span>
+      // Fits the longest status and the Yaniv line, so the table doesn't shift
+      className={cn(
+        'flex min-h-16 flex-col items-center text-center sm:min-h-10',
+        className,
       )}
-      {/* Keeps the height of the longest status, so the table doesn't shift */}
-      <span className='flex min-h-12 items-center justify-center gap-x-2 font-semibold text-balance sm:min-h-6'>
+    >
+      <span className='flex items-center justify-center gap-x-2 font-semibold text-balance'>
         {status.turnText}
         {!status.isUserTakingTurn && (
           <BrainIcon size={20} className='shrink-0 motion-safe:animate-pulse' />
         )}
       </span>
+      {status.yanivText && (
+        <span className='flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-dark-text-disabled'>
+          <MegaphoneIcon size={12} />
+          {status.yanivText}
+        </span>
+      )}
     </div>
   );
 }
