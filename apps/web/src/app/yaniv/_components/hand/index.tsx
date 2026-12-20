@@ -24,7 +24,7 @@ type HandProps = {
 
 /**
  * Your cards and where you stand. Smaller screens show it in its own tab,
- * which keeps it private; larger screens show it under the table, with a
+ * which keeps it private; larger screens show it beside the table, with a
  * button to turn the cards face down.
  */
 export function Hand({
@@ -52,20 +52,17 @@ export function Hand({
         className,
       )}
     >
-      <div className='flex items-center justify-between gap-2'>
-        <HandSummary
-          className='flex-1'
-          handTotal={handTotal}
-          isHandTotalHidden={isHandHidden}
-          totalScore={totalScore}
-          isFiftyScoreHalved={isFiftyScoreHalved}
-        />
-        <ToggleVisibilityButton
-          className='hidden lg:flex'
-          isHandHidden={isHandHidden}
-          onClick={onVisibilityToggle}
-        />
-      </div>
+      <HandSummary
+        handTotal={handTotal}
+        isHandTotalHidden={isHandHidden}
+        totalScore={totalScore}
+        isFiftyScoreHalved={isFiftyScoreHalved}
+      />
+      <ToggleVisibilityButton
+        className='hidden self-center lg:flex'
+        isHandHidden={isHandHidden}
+        onClick={onVisibilityToggle}
+      />
       <ol
         aria-label='Your hand'
         // Placeholder space for the hand when there are no cards

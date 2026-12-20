@@ -95,10 +95,11 @@ export function TurnStatus({ className, ...props }: TurnStatusProps) {
         // appears
         <span className='text-xs'>&nbsp;</span>
       )}
-      <span className='flex flex-wrap items-center justify-center gap-x-2 font-semibold text-balance'>
+      {/* Keeps the height of the longest status, so the table doesn't shift */}
+      <span className='flex min-h-12 items-center justify-center gap-x-2 font-semibold text-balance sm:min-h-6'>
         {status.turnText}
         {!status.isUserTakingTurn && (
-          <BrainIcon size={20} className='motion-safe:animate-pulse' />
+          <BrainIcon size={20} className='shrink-0 motion-safe:animate-pulse' />
         )}
       </span>
     </div>

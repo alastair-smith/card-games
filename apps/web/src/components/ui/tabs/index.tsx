@@ -61,6 +61,7 @@ function Tabs({
   defaultValue,
   onValueChange,
   staticQuery = NO_MEDIA_QUERY,
+  onSwipeableChange,
   ...props
 }: ComponentProps<typeof TabsPrimitive.Root> & {
   /**
@@ -69,6 +70,7 @@ function Tabs({
    * viewport.
    */
   staticQuery?: string | undefined;
+  onSwipeableChange?: ((isSwipeable: boolean) => void) | undefined;
 }) {
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
   const currentValue = value ?? uncontrolledValue;
@@ -107,6 +109,10 @@ function Tabs({
       carouselApi.off('reInit', handleInit);
     };
   }, [carouselApi]);
+
+  useEffect(() => {
+    onSwipeableChange?.(isSwipeable);
+  }, [isSwipeable, onSwipeableChange]);
 
   useEffect(() => {
     if (!carouselApi) return;

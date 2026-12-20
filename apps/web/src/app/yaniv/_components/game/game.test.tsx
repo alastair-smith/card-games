@@ -68,10 +68,6 @@ vi.mock('../how-to', () => ({
   HowToDialog: () => null,
 }));
 
-vi.mock('../scores-dialog', () => ({
-  ScoresDialog: () => null,
-}));
-
 vi.mock('../round-summary', () => ({
   RoundSummary: ({ isRoundOver }: { isRoundOver: boolean }) => (
     <div data-testid={isRoundOver ? 'round-summary' : 'scores'} />
@@ -163,13 +159,6 @@ describe('Game', () => {
       render(<Game {...baseProps} stage={GameViewStage.END_OF_ROUND} />);
       expect(
         within(getPanel('Scores')).getByTestId('round-summary'),
-      ).toBeInTheDocument();
-    });
-
-    test('shows the round summary in place of the play area on larger screens', () => {
-      render(<Game {...baseProps} stage={GameViewStage.END_OF_ROUND} />);
-      expect(
-        within(getPanel('Table')).getByTestId('round-summary'),
       ).toBeInTheDocument();
     });
 
@@ -515,12 +504,9 @@ describe('Game', () => {
     test('hides Play Cards while your cards are face down', () => {
       render(<Game {...baseProps} />);
       turnFaceDown();
-      // Smaller screens' copy sits in the hand tab; larger screens' is beside
-      // the hand
-      const largeScreenPlayCards = screen
-        .getAllByRole('button', { name: /Play Cards/ })
-        .find((button) => !getPanel(/Your hand/).contains(button));
-      expect(largeScreenPlayCards?.parentElement).toHaveClass('invisible');
+      expect(
+        screen.getByRole('button', { name: /Play Cards/ }).parentElement,
+      ).toHaveClass('invisible');
     });
 
     test('hides the card you picked up from the deck', () => {
@@ -550,11 +536,9 @@ describe('Game', () => {
         />,
       );
       turnFaceDown();
-      for (const yanivButton of screen.getAllByRole('button', {
-        name: /Yaniv!/,
-      })) {
-        expect(yanivButton).not.toHaveTextContent(/\d/);
-      }
+      expect(
+        screen.getByRole('button', { name: /Yaniv!/ }),
+      ).not.toHaveTextContent(/\d/);
     });
   });
 

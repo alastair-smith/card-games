@@ -79,11 +79,14 @@ async function getHandTotal(page: Page): Promise<number> {
   return Number(text?.trim() ?? '0');
 }
 
+/** Larger screens hide the table while the Scores tab is open. */
+function getPlayerList(page: Page) {
+  return page.getByRole('list', { name: 'Players', includeHidden: true });
+}
+
 /** The tag of the player whose turn it is. */
 function getCurrentPlayerTag(page: Page) {
-  return page
-    .getByRole('list', { name: 'Players' })
-    .locator('[aria-current="step"]');
+  return getPlayerList(page).locator('[aria-current="step"]');
 }
 
 /** Collects a diagnostic snapshot of the game state visible to a single player. */
@@ -132,9 +135,8 @@ async function getPlayerSnapshot(page: Page, label: string): Promise<string> {
   lines.push(`    Visible buttons: [${visibleButtons.join(', ')}]`);
 
   // Every player's name and card count from their tags
-  const playerTags = await page
-    .getByRole('list', { name: 'Players' })
-    .getByRole('listitem')
+  const playerTags = await getPlayerList(page)
+    .getByRole('listitem', { includeHidden: true })
     .allTextContents();
   if (playerTags.length > 0) {
     lines.push(
