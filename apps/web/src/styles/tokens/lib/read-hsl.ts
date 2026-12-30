@@ -57,3 +57,18 @@ export const readHsl = (value: string): string | undefined => {
     alpha: alpha ?? base.alpha,
   });
 };
+
+/** How colourful a colour is, from 0 for grey, white or black to 1 */
+export const readHueAndChroma = (
+  value: string,
+): { hue: number; chroma: number } | undefined => {
+  const hsl = parseHsl(readHsl(value) ?? '');
+  if (!hsl) return undefined;
+
+  const saturation = Number.parseFloat(hsl.saturation) / 100;
+  const lightness = Number.parseFloat(hsl.lightness) / 100;
+  return {
+    hue: Number(hsl.hue),
+    chroma: saturation * (1 - Math.abs(2 * lightness - 1)),
+  };
+};

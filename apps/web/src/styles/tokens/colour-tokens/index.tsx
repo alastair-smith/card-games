@@ -11,6 +11,7 @@ import {
   type TokenGroup,
 } from '~/styles/tokens/lib/read-tokens';
 import { cn } from '~/utils/cn';
+import { ColourWheel } from './colour-wheel';
 
 const TokenCard = ({
   token,
@@ -51,7 +52,15 @@ const TokenCard = ({
         ref={swatchRef}
         aria-hidden
         className='col-start-1 row-span-3 row-start-1 flex h-12 w-18 items-center justify-center rounded-tr-full rounded-bl-full border-2 border-white font-bold text-lg'
-        style={{ background: `var(${token.name})` }}
+        style={{
+          background: `var(${token.name})`,
+          ...(token.borderColour && {
+            borderTopColor: `var(${token.borderColour})`,
+            borderRightColor: `var(${token.borderColour})`,
+            borderBottomColor: `var(${token.mutedBorderColour})`,
+            borderLeftColor: `var(${token.dangerBorderColour})`,
+          }),
+        }}
       >
         {token.textColour && (
           <span style={{ color: `var(${token.textColour})` }}>A</span>
@@ -114,7 +123,7 @@ export const ColourTokens = ({
     <div className='flex flex-col gap-6 rounded-md bg-main p-4'>
       <div className='flex flex-col gap-2'>
         <Label htmlFor={searchId}>Search colours</Label>
-        <div className='flex gap-2'>
+        <div className='flex max-w-md gap-2'>
           <Input
             ref={searchInputRef}
             id={searchId}
@@ -152,6 +161,13 @@ export const ColourTokens = ({
             {group.name}
           </h2>
           {group.description && <p>{group.description}</p>}
+          {group.kind === 'palette' && (
+            <ColourWheel
+              tokens={group.tokens}
+              onColourClick={setSearch}
+              onClear={() => setSearch('')}
+            />
+          )}
           <dl className='grid gap-3 sm:grid-cols-2'>
             {group.tokens.map((token) => (
               <TokenCard

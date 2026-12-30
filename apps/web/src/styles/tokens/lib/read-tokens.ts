@@ -9,6 +9,9 @@ export type Token = {
   textColour: string | undefined;
   mutedTextColour: string | undefined;
   dangerTextColour: string | undefined;
+  borderColour: string | undefined;
+  mutedBorderColour: string | undefined;
+  dangerBorderColour: string | undefined;
 };
 
 export type TokenKind = 'palette' | 'semantic';
@@ -50,8 +53,8 @@ export const TOKEN_FILES = [
   {
     name: 'border',
     kind: 'semantic',
-    namespace: '--border-color-',
-    utility: 'border-',
+    namespace: '--border-',
+    utility: undefined,
   },
   {
     name: 'ring',
@@ -66,10 +69,6 @@ export const TOKEN_FILES = [
     utility: 'text-',
   },
 ] as const satisfies TokenFile[];
-
-const TEXT_ON_BACKGROUND = '--foreground-normal';
-const MUTED_TEXT_ON_BACKGROUND = '--foreground-muted';
-const DANGER_TEXT_ON_BACKGROUND = '--foreground-danger';
 
 const inheritedVariable = (value: string) =>
   value.match(/^var\((--[\w-]+)\)$/)?.[1];
@@ -112,6 +111,9 @@ export const parseTokenFile = (
         tokenFile.utility && node.prop.startsWith(tokenFile.namespace)
           ? `${tokenFile.utility}${node.prop.slice(tokenFile.namespace.length)}`
           : undefined;
+      const variablesSetByClass = className
+        ? utilityVariables.get(className)
+        : undefined;
       tokens.push({
         name: node.prop,
         className,
@@ -121,14 +123,12 @@ export const parseTokenFile = (
             ? commentText(previousNode)
             : undefined,
         inheritsFrom: inheritedVariable(node.value),
-        textColour:
-          className && utilityVariables.get(className)?.get(TEXT_ON_BACKGROUND),
-        mutedTextColour:
-          className &&
-          utilityVariables.get(className)?.get(MUTED_TEXT_ON_BACKGROUND),
-        dangerTextColour:
-          className &&
-          utilityVariables.get(className)?.get(DANGER_TEXT_ON_BACKGROUND),
+        textColour: variablesSetByClass?.get('--foreground-normal'),
+        mutedTextColour: variablesSetByClass?.get('--foreground-muted'),
+        dangerTextColour: variablesSetByClass?.get('--foreground-danger'),
+        borderColour: variablesSetByClass?.get('--border-normal'),
+        mutedBorderColour: variablesSetByClass?.get('--border-muted'),
+        dangerBorderColour: variablesSetByClass?.get('--border-danger'),
       });
     });
   });

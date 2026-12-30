@@ -37,6 +37,9 @@ describe('reading the tokens', () => {
         textColour: undefined,
         mutedTextColour: undefined,
         dangerTextColour: undefined,
+        borderColour: undefined,
+        mutedBorderColour: undefined,
+        dangerBorderColour: undefined,
       },
       {
         name: '--background-color-panel',
@@ -47,17 +50,23 @@ describe('reading the tokens', () => {
         textColour: undefined,
         mutedTextColour: undefined,
         dangerTextColour: undefined,
+        borderColour: undefined,
+        mutedBorderColour: undefined,
+        dangerBorderColour: undefined,
       },
     ]);
   });
 
-  it('reads the text colours each background sets', () => {
+  it('reads the text and border colours each background sets', () => {
     const { tokens } = parseTokenFile(
       `@theme { --background-color-main: var(--color-dark-green); }
       @utility bg-main {
         --foreground-normal: var(--foreground-light);
         --foreground-muted: var(--foreground-light-muted);
         --foreground-danger: var(--foreground-light-danger);
+        --border-normal: var(--border-light);
+        --border-muted: var(--border-light-muted);
+        --border-danger: var(--border-light-danger);
       }`,
       backgroundFile,
     );
@@ -67,12 +76,18 @@ describe('reading the tokens', () => {
         token.textColour,
         token.mutedTextColour,
         token.dangerTextColour,
+        token.borderColour,
+        token.mutedBorderColour,
+        token.dangerBorderColour,
       ]),
     ).toEqual([
       [
         '--foreground-light',
         '--foreground-light-muted',
         '--foreground-light-danger',
+        '--border-light',
+        '--border-light-muted',
+        '--border-light-danger',
       ],
     ]);
   });
@@ -105,7 +120,7 @@ describe('reading the tokens', () => {
     const groups = readTokenGroups({
       './suit.css': '@theme { --text-color-spades: red; }',
       './ring.css': '@theme { --ring-color-focus: red; }',
-      './border.css': '@theme { --border-color-default: red; }',
+      './border.css': '@theme { --border-light: red; }',
       './text.css': '@theme { --foreground-light: red; }',
       './background.css': '@theme { --background-color-main: red; }',
       './palette.css': '@theme { --color-red: red; }',
@@ -166,14 +181,37 @@ describe('reading the tokens', () => {
       expect(tokensWithoutUsage).toEqual([]);
     });
 
-    it('give the text colours no classes of their own', () => {
-      const textColoursWithClasses = (
-        groups.find((group) => group.name === 'text')?.tokens ?? []
-      )
+    it('give the text and border colours no classes of their own', () => {
+      const coloursWithClasses = groups
+        .filter((group) => group.name === 'text' || group.name === 'border')
+        .flatMap((group) => group.tokens)
         .filter((token) => token.className)
         .map((token) => token.name);
 
-      expect(textColoursWithClasses).toEqual([]);
+      expect(coloursWithClasses).toEqual([]);
+    });
+
+    it('have every background set a border colour and its muted and danger versions', () => {
+      const borderColourNames = new Set(
+        groups
+          .find((group) => group.name === 'border')
+          ?.tokens.map((token) => token.name),
+      );
+      const backgroundsWithoutBorderColours = (
+        groups.find((group) => group.name === 'background')?.tokens ?? []
+      )
+        .filter(
+          (token) =>
+            !token.borderColour ||
+            !borderColourNames.has(token.borderColour) ||
+            token.mutedBorderColour !== `${token.borderColour}-muted` ||
+            !borderColourNames.has(token.mutedBorderColour) ||
+            token.dangerBorderColour !== `${token.borderColour}-danger` ||
+            !borderColourNames.has(token.dangerBorderColour),
+        )
+        .map((token) => token.name);
+
+      expect(backgroundsWithoutBorderColours).toEqual([]);
     });
 
     it('have every background set a text colour and its muted and danger versions', () => {

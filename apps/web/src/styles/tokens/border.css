@@ -1,11 +1,38 @@
 /**
- * Semantic colours for borders, used through the border-* classes. Each one
+ * The colours borders can be. Like text colours, these have no classes of
+ * their own: each bg-* class picks the light or dark versions that show up on
+ * it: border-normal gives that colour, border-muted its quieter version, such
+ * as for a disabled control, and border-danger the colour for errors. Each one
  * must be constructed by inheriting a palette colour.
  */
 @theme static {
-  /** Borders around cards, inputs, buttons, dialogs and tables. */
-  --border-color-default: var(--color-slate);
+  /** Borders on dark backgrounds, such as player tags and tabs. */
+  --border-light: var(--color-white);
 
-  /** The border of an input with an error. */
-  --border-color-danger: var(--color-red);
+  /** Borders on light backgrounds, such as cards, inputs, buttons and dialogs. */
+  --border-dark: var(--color-slate);
+
+  /** Quieter borders on dark backgrounds, such as around the page panel and hands. */
+  --border-light-muted: var(--color-faint-white);
+
+  /** Quieter borders on light backgrounds, such as a disabled button. */
+  --border-dark-muted: var(--color-light-slate);
+
+  /** Error borders on dark backgrounds. */
+  --border-light-danger: var(--color-red);
+
+  /** Error borders on light backgrounds, such as an input with an error. */
+  --border-dark-danger: var(--color-red);
+}
+
+@utility border-normal {
+  border-color: var(--border-normal, var(--border-dark));
+}
+
+@utility border-muted {
+  border-color: var(--border-muted, var(--border-dark-muted));
+}
+
+@utility border-danger {
+  border-color: var(--border-danger, var(--border-dark-danger));
 }

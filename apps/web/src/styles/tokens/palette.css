@@ -25,4 +25,5 @@
   --color-dark-white: hsl(199 8% 75%);
   --color-lifted-green: hsl(from var(--color-dark-green) h 41% 21%);
   --color-highlight: hsl(from var(--color-blue) h s l / 30%);
+  --color-faint-white: hsl(from var(--color-white) h s l / 30%);
 }

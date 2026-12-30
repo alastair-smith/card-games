@@ -99,6 +99,41 @@ describe('colour tokens', () => {
     expect(screen.getByRole('button', { name: 'Clear' })).toBeDisabled();
   });
 
+  it('searches for a palette colour when its wedge on the wheel is selected', () => {
+    render(<ColourTokens groups={groups} />);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Search for --color-white' }),
+    );
+
+    expect(screen.getByLabelText('Search colours')).toHaveValue(
+      '--color-white',
+    );
+  });
+
+  it('searches for a palette colour when Enter is pressed on its wedge', () => {
+    render(<ColourTokens groups={groups} />);
+
+    fireEvent.keyDown(
+      screen.getByRole('button', { name: 'Search for --color-dark-green' }),
+      { key: 'Enter' },
+    );
+
+    expect(screen.getByLabelText('Search colours')).toHaveValue(
+      '--color-dark-green',
+    );
+  });
+
+  it('clears the search when the only colour left on the wheel is selected', () => {
+    render(<ColourTokens groups={groups} />);
+    const searchInput = screen.getByLabelText('Search colours');
+
+    fireEvent.change(searchInput, { target: { value: '--color-white' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Clear the search' }));
+
+    expect(searchInput).toHaveValue('');
+  });
+
   it('names palette colours by their variable and background colours by their class', () => {
     render(<ColourTokens groups={groups} />);
 
