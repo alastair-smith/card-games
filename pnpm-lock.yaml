@@ -437,6 +437,9 @@ importers:
       playwright:
         specifier: ^1.65.2
         version: 1.65.2
+      postcss:
+        specifier: ^8.5.34
+        version: 8.5.34
       react-docgen:
         specifier: ^8.0.2
         version: 8.0.4(supports-color@10.2.2)

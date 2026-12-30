@@ -16,6 +16,7 @@ const buttonVariants = cva(
         danger:
           'bg-danger text-dark-text disabled:bg-danger-disabled disabled:text-light-text-disabled border-border disabled:border-light-text-disabled',
         raw: '',
+        link: 'underline',
       },
       size: {
         default:

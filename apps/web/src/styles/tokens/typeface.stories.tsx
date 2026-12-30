@@ -58,7 +58,12 @@ export const SinglePhrase = {
 /** We use the standard font sizes from tailwind */
 export const AllSizes: Story = {
   render: ({ fontFamily, text }) => (
-    <dl className={cn('grid grid-cols-[auto_1fr] gap-2 justify-center items-center w-full', fontFamily)}>
+    <dl
+      className={cn(
+        'grid grid-cols-[auto_1fr] gap-2 justify-center items-center w-full',
+        fontFamily,
+      )}
+    >
       {fontSizes.map((size) => {
         return (
           <React.Fragment key={size}>

@@ -1,0 +1,73 @@
+/**
+ * Semantic colours for backgrounds, used through the bg-* classes. Each class
+ * also sets the text colour inside it, light or dark to be readable on that
+ * background, so text needs no colour class: use text-muted for quieter text
+ * and text-normal to switch back. Each one must inherit a palette colour with
+ * var(), so it changes with the palette.
+ */
+@theme static {
+  /** The felt behind the game table and the home page's game picker. */
+  --background-color-main: var(--color-dark-green);
+
+  /** Surfaces raised above the felt: cards, dialogs, menus, popovers and tooltips. */
+  --background-color-card: var(--color-white);
+
+  /** The focused item in a dropdown menu. */
+  --background-color-highlighted-card: var(--color-dark-white);
+
+  /** A playing card that's highlighted or pressed, face up or face down. */
+  --background-color-highlighted-playing-card: var(--color-pale-yellow);
+
+  /** Quieter fills: tab lists, switch tracks, skeletons and emoji reactions. */
+  --background-color-alt: var(--color-grey-lily-white);
+
+  /** Panels a shade lighter than the felt, such as the page panel. */
+  --background-color-panel: var(--color-lifted-green);
+
+  /** Text inputs and choice groups. */
+  --background-color-input: var(--color-lily-white);
+}
+
+/* Each background sets its normal text colour, and the colours text-normal
+   and text-muted use inside it, from the ones in text.css */
+@utility bg-main {
+  --foreground-normal: var(--foreground-light);
+  --foreground-muted: var(--foreground-light-muted);
+  color: var(--foreground-normal);
+}
+
+@utility bg-card {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  color: var(--foreground-normal);
+}
+
+@utility bg-highlighted-card {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  color: var(--foreground-normal);
+}
+
+@utility bg-highlighted-playing-card {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  color: var(--foreground-normal);
+}
+
+@utility bg-alt {
+  --foreground-normal: var(--foreground-light);
+  --foreground-muted: var(--foreground-light-muted);
+  color: var(--foreground-normal);
+}
+
+@utility bg-panel {
+  --foreground-normal: var(--foreground-light);
+  --foreground-muted: var(--foreground-light-muted);
+  color: var(--foreground-normal);
+}
+
+@utility bg-input {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  color: var(--foreground-normal);
+}

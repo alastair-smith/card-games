@@ -1,0 +1,29 @@
+/**
+ * The colours text can be. These have no classes of their own, so they can't
+ * be used directly. Instead, each bg-* class picks the light or dark versions
+ * that are readable on it: text inside a background is its normal colour
+ * without a class, text-muted gives the quieter colour for secondary text,
+ * and text-normal switches back. Each one must inherit a palette colour with
+ * var().
+ */
+@theme static {
+  /** Text on dark backgrounds. */
+  --foreground-light: var(--color-white);
+
+  /** Text on light backgrounds. */
+  --foreground-dark: var(--color-slate);
+
+  /** Quieter secondary text on dark backgrounds, such as labels and captions. */
+  --foreground-light-muted: var(--color-dark-white);
+
+  /** Quieter secondary text on light backgrounds, such as labels and captions. */
+  --foreground-dark-muted: var(--color-light-slate);
+}
+
+@utility text-normal {
+  color: var(--foreground-normal, var(--foreground-dark));
+}
+
+@utility text-muted {
+  color: var(--foreground-muted, var(--foreground-dark-muted));
+}

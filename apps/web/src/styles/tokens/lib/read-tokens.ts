@@ -1,0 +1,136 @@
+import postcss, { type Comment } from 'postcss';
+
+export type Token = {
+  name: string;
+  className: string | undefined;
+  value: string;
+  usage: string | undefined;
+  inheritsFrom: string | undefined;
+  textColour: string | undefined;
+  mutedTextColour: string | undefined;
+};
+
+export type TokenKind = 'palette' | 'semantic';
+
+export type TokenGroup = {
+  name: string;
+  kind: TokenKind;
+  description: string | undefined;
+  tokens: Token[];
+};
+
+type TokenFile = {
+  name: string;
+  kind: TokenKind;
+  namespace: string;
+  utility: string | undefined;
+};
+
+/** In the order the docs show them */
+export const TOKEN_FILES = [
+  {
+    name: 'palette',
+    kind: 'palette',
+    namespace: '--color-',
+    utility: undefined,
+  },
+  {
+    name: 'background',
+    kind: 'semantic',
+    namespace: '--background-color-',
+    utility: 'bg-',
+  },
+  {
+    name: 'text',
+    kind: 'semantic',
+    namespace: '--foreground-',
+    utility: undefined,
+  },
+] as const satisfies TokenFile[];
+
+const TEXT_ON_BACKGROUND = '--foreground-normal';
+const MUTED_TEXT_ON_BACKGROUND = '--foreground-muted';
+
+const inheritedVariable = (value: string) =>
+  value.match(/^var\((--[\w-]+)\)$/)?.[1];
+
+const tokenFileSources = import.meta.glob<string>('../*.css', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+const commentText = (comment: Comment) =>
+  comment.text
+    .split('\n')
+    .map((line) => line.replace(/^\s*\*\s?/, ''))
+    .join(' ')
+    .trim();
+
+export const parseTokenFile = (
+  source: string,
+  tokenFile: TokenFile,
+): Omit<TokenGroup, 'name' | 'kind'> => {
+  const root = postcss.parse(source);
+  const tokens: Token[] = [];
+
+  const utilityVariables = new Map<string, Map<string, string | undefined>>();
+  root.walkAtRules('utility', (utilityRule) => {
+    const variables = new Map<string, string | undefined>();
+    utilityRule.walkDecls((declaration) => {
+      variables.set(declaration.prop, inheritedVariable(declaration.value));
+    });
+    utilityVariables.set(utilityRule.params, variables);
+  });
+
+  root.walkAtRules('theme', (themeRule) => {
+    themeRule.each((node) => {
+      if (node.type !== 'decl') return;
+
+      const previousNode = node.prev();
+      const className =
+        tokenFile.utility && node.prop.startsWith(tokenFile.namespace)
+          ? `${tokenFile.utility}${node.prop.slice(tokenFile.namespace.length)}`
+          : undefined;
+      tokens.push({
+        name: node.prop,
+        className,
+        value: node.value,
+        usage:
+          previousNode?.type === 'comment'
+            ? commentText(previousNode)
+            : undefined,
+        inheritsFrom: inheritedVariable(node.value),
+        textColour:
+          className && utilityVariables.get(className)?.get(TEXT_ON_BACKGROUND),
+        mutedTextColour:
+          className &&
+          utilityVariables.get(className)?.get(MUTED_TEXT_ON_BACKGROUND),
+      });
+    });
+  });
+
+  const firstNode = root.first;
+  return {
+    description:
+      firstNode?.type === 'comment' ? commentText(firstNode) : undefined,
+    tokens,
+  };
+};
+
+export const readTokenGroups = (
+  sources: Record<string, string> = tokenFileSources,
+): TokenGroup[] =>
+  TOKEN_FILES.map((tokenFile) => {
+    const source = Object.entries(sources).find(([path]) =>
+      path.endsWith(`/${tokenFile.name}.css`),
+    )?.[1];
+    if (source === undefined) {
+      throw new Error(`No token file named ${tokenFile.name}.css`);
+    }
+    return {
+      name: tokenFile.name,
+      kind: tokenFile.kind,
+      ...parseTokenFile(source, tokenFile),
+    };
+  });

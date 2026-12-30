@@ -2,35 +2,21 @@
 
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./tokens/palette.css";
+@import "./tokens/background.css";
+@import "./tokens/text.css";
 
 @theme {
-  /* base colors */
-  --color-true-white: hsl(0, 100%, 100%);
-  --color-white: hsl(290 25% 95%);
-  --color-slate: hsl(210 33% 18%);
-  --color-dark-green: hsl(157 96% 10%);
-  --color-red: hsl(3 85% 57%);
-  --color-lily-white: hsl(186, 71%, 94%);
-  --color-yellow: hsl(49 90% 62%);
-  --color-blue: hsl(210 70% 60%);
-
-  /* variant colors */
-  --color-light-slate: hsl(from var(--color-slate) h s 40%);
-  --color-lighter-slate: hsl(from var(--color-slate) h s 80%);
-  --color-grey-lily-white: hsl(from var(--color-lily-white) h 20% 30%);
-  --color-dark-yellow: hsl(from var(--color-yellow) h s 50%);
-  --color-dark-white: hsl(199 8% 75%);
-  --color-lifted-green: hsl(from var(--color-dark-green) h 41% 21%);
-  --color-highlight: hsl(from var(--color-blue) h s l / 30%);
-
-  /* background colors*/
-  --color-main-background: var(--color-dark-green);
-  --color-card-background: var(--color-white);
-  --color-highlighted-card-background: var(--color-dark-white);
-  --color-highlighted-playing-card-background: hsl(48 80% 85%);
-  --color-alt-background: var(--color-grey-lily-white);
-  --color-panel-background: var(--color-lifted-green);
-  --color-input-background: var(--color-lily-white);
+  /* old background names, until components use the bg-* classes from tokens/background.css (#598) */
+  --color-main-background: var(--background-color-main);
+  --color-card-background: var(--background-color-card);
+  --color-highlighted-card-background: var(--background-color-highlighted-card);
+  --color-highlighted-playing-card-background: var(
+    --background-color-highlighted-playing-card
+  );
+  --color-alt-background: var(--background-color-alt);
+  --color-panel-background: var(--background-color-panel);
+  --color-input-background: var(--background-color-input);
 
   /* text colors*/
   --color-light-text: var(--color-slate);
