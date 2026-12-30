@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readHsl, readHueAndChroma } from './read-hsl';
+import { readHsl, readHue } from './read-hsl';
 
 describe('reading a colour as hsl', () => {
   it('reads an hsl colour as written', () => {
@@ -33,28 +33,16 @@ describe('reading a colour as hsl', () => {
   });
 });
 
-describe('reading a colour’s hue and chroma', () => {
-  it('gives a fully saturated mid colour the most chroma', () => {
-    expect(readHueAndChroma('hsl(120 100% 50%)')).toEqual({
-      hue: 120,
-      chroma: 1,
-    });
+describe('reading a colour’s hue', () => {
+  it('reads the hue of an hsl colour', () => {
+    expect(readHue('hsl(120 100% 50%)')).toBe(120);
   });
 
-  it('gives white no chroma, whatever its saturation', () => {
-    expect(readHueAndChroma('hsl(0, 100%, 100%)')).toEqual({
-      hue: 0,
-      chroma: 0,
-    });
-  });
-
-  it('works out the chroma of a colour made from another', () => {
-    expect(
-      readHueAndChroma('hsl(from hsl(210 70% 60%) h s 25%)')?.chroma,
-    ).toBeCloseTo(0.35);
+  it('reads the hue of a colour made from another', () => {
+    expect(readHue('hsl(from hsl(210 70% 60%) h s 25%)')).toBe(210);
   });
 
   it('gives nothing for a colour that is not hsl', () => {
-    expect(readHueAndChroma('#ff0000')).toBeUndefined();
+    expect(readHue('#ff0000')).toBeUndefined();
   });
 });

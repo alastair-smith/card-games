@@ -1,5 +1,5 @@
 import { type KeyboardEvent, useEffect, useState } from 'react';
-import { readHueAndChroma } from '~/styles/tokens/lib/read-hsl';
+import { readHue } from '~/styles/tokens/lib/read-hsl';
 import type { Token } from '~/styles/tokens/lib/read-tokens';
 
 /** A point on the wheel's edge, clockwise from the top */
@@ -29,7 +29,7 @@ export const ColourWheel = ({
         .split(' ')
         .map((name) => [
           name,
-          readHueAndChroma(rootStyle.getPropertyValue(name).trim())?.hue ?? 0,
+          readHue(rootStyle.getPropertyValue(name).trim()) ?? 0,
         ]),
     );
     setNames(
