@@ -102,18 +102,13 @@ export function TurnStatus({ className, ...props }: TurnStatusProps) {
   const status = getTurnStatus(props);
 
   return (
-    <div
-      aria-hidden='true'
-      // Keeps the height of the longest status, so the table doesn't shift
-      className={cn(
-        'flex min-h-12 items-center justify-center gap-x-2 text-center font-semibold text-balance sm:min-h-6',
-        className,
-      )}
-    >
-      {status?.turnText}
-      {status && !status.isUserActing && (
-        <BrainIcon size={20} className='shrink-0 motion-safe:animate-pulse' />
-      )}
+    <div aria-hidden='true' className={cn('min-h-12 sm:min-h-6', className)}>
+      <div className='flex items-center justify-center gap-x-2 text-center font-semibold text-balance'>
+        {status?.turnText}
+        {status && !status.isUserActing && (
+          <BrainIcon size={20} className='shrink-0 motion-safe:animate-pulse' />
+        )}
+      </div>
     </div>
   );
 }
