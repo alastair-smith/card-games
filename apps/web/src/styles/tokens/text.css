@@ -3,8 +3,8 @@
  * be used directly. Instead, each bg-* class picks the light or dark versions
  * that are readable on it: text inside a background is its normal colour
  * without a class, text-muted gives the quieter colour for secondary text,
- * and text-normal switches back. Each one must inherit a palette colour with
- * var().
+ * text-danger the colour for errors, and text-normal switches back. Each one
+ * must be constructed by inheriting a palette colour.
  */
 @theme static {
   /** Text on dark backgrounds. */
@@ -18,6 +18,12 @@
 
   /** Quieter secondary text on light backgrounds, such as labels and captions. */
   --foreground-dark-muted: var(--color-light-slate);
+
+  /** Errors on dark backgrounds, such as a form field's error message. */
+  --foreground-light-danger: var(--color-red);
+
+  /** Errors on light backgrounds, such as destructive menu items. */
+  --foreground-dark-danger: var(--color-red);
 }
 
 @utility text-normal {
@@ -26,4 +32,8 @@
 
 @utility text-muted {
   color: var(--foreground-muted, var(--foreground-dark-muted));
+}
+
+@utility text-danger {
+  color: var(--foreground-danger, var(--foreground-dark-danger));
 }

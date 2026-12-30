@@ -4,6 +4,9 @@ import { readTokenGroups } from './read-tokens';
 
 const groups = readTokenGroups({
   './text.css': '@theme {}',
+  './border.css': '@theme {}',
+  './ring.css': '@theme {}',
+  './suit.css': '@theme {}',
   './palette.css': `@theme {
     --color-dark-green: hsl(157 96% 10%);
     --color-lifted-green: hsl(from var(--color-dark-green) h 41% 21%);

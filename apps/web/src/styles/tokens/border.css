@@ -1,0 +1,11 @@
+/**
+ * Semantic colours for borders, used through the border-* classes. Each one
+ * must be constructed by inheriting a palette colour.
+ */
+@theme static {
+  /** Borders around cards, inputs, buttons, dialogs and tables. */
+  --border-color-default: var(--color-slate);
+
+  /** The border of an input with an error. */
+  --border-color-danger: var(--color-red);
+}

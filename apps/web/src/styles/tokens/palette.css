@@ -13,11 +13,15 @@
   --color-yellow: hsl(49 90% 62%);
   --color-pale-yellow: hsl(48 80% 85%);
   --color-blue: hsl(210 70% 60%);
+  --color-ink: hsl(207.86 43.75% 12.55%);
+  --color-pure-red: hsl(0 100% 50%);
 
   --color-light-slate: hsl(from var(--color-slate) h s 40%);
   --color-lighter-slate: hsl(from var(--color-slate) h s 80%);
   --color-grey-lily-white: hsl(from var(--color-lily-white) h 20% 30%);
   --color-dark-yellow: hsl(from var(--color-yellow) h s 50%);
+  --color-faded-yellow: hsl(from var(--color-yellow) h s 90%);
+  --color-faded-red: hsl(from var(--color-red) h s 90%);
   --color-dark-white: hsl(199 8% 75%);
   --color-lifted-green: hsl(from var(--color-dark-green) h 41% 21%);
   --color-highlight: hsl(from var(--color-blue) h s l / 30%);

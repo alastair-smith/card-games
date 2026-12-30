@@ -8,6 +8,7 @@ export type Token = {
   inheritsFrom: string | undefined;
   textColour: string | undefined;
   mutedTextColour: string | undefined;
+  dangerTextColour: string | undefined;
 };
 
 export type TokenKind = 'palette' | 'semantic';
@@ -46,10 +47,29 @@ export const TOKEN_FILES = [
     namespace: '--foreground-',
     utility: undefined,
   },
+  {
+    name: 'border',
+    kind: 'semantic',
+    namespace: '--border-color-',
+    utility: 'border-',
+  },
+  {
+    name: 'ring',
+    kind: 'semantic',
+    namespace: '--ring-color-',
+    utility: 'ring-',
+  },
+  {
+    name: 'suit',
+    kind: 'semantic',
+    namespace: '--text-color-',
+    utility: 'text-',
+  },
 ] as const satisfies TokenFile[];
 
 const TEXT_ON_BACKGROUND = '--foreground-normal';
 const MUTED_TEXT_ON_BACKGROUND = '--foreground-muted';
+const DANGER_TEXT_ON_BACKGROUND = '--foreground-danger';
 
 const inheritedVariable = (value: string) =>
   value.match(/^var\((--[\w-]+)\)$/)?.[1];
@@ -106,6 +126,9 @@ export const parseTokenFile = (
         mutedTextColour:
           className &&
           utilityVariables.get(className)?.get(MUTED_TEXT_ON_BACKGROUND),
+        dangerTextColour:
+          className &&
+          utilityVariables.get(className)?.get(DANGER_TEXT_ON_BACKGROUND),
       });
     });
   });

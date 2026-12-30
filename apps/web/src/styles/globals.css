@@ -5,9 +5,12 @@
 @import "./tokens/palette.css";
 @import "./tokens/background.css";
 @import "./tokens/text.css";
+@import "./tokens/border.css";
+@import "./tokens/ring.css";
+@import "./tokens/suit.css";
 
 @theme {
-  /* old background names, until components use the bg-* classes from tokens/background.css (#598) */
+  /* old names, until components use the classes from tokens/ (#598) */
   --color-main-background: var(--background-color-main);
   --color-card-background: var(--background-color-card);
   --color-highlighted-card-background: var(--background-color-highlighted-card);
@@ -18,32 +21,18 @@
   --color-panel-background: var(--background-color-panel);
   --color-input-background: var(--background-color-input);
 
-  /* text colors*/
-  --color-light-text: var(--color-slate);
-  --color-light-text-disabled: var(--color-light-slate);
-  --color-dark-text: var(--color-white);
-  --color-dark-text-disabled: var(--color-dark-white);
+  --color-light-text: var(--foreground-dark);
+  --color-light-text-disabled: var(--foreground-dark-muted);
+  --color-dark-text: var(--foreground-light);
+  --color-dark-text-disabled: var(--foreground-light-muted);
 
-  /* border colors*/
-  --color-border: var(--color-slate);
-  --color-ring: var(--color-dark-yellow);
+  --color-border: var(--border-color-default);
+  --color-ring: var(--ring-color-focus);
 
-  /* interaction colors  */
-  --color-primary: var(--color-yellow);
-  --color-primary-disabled: hsl(from var(--color-yellow) h s 90%);
-  --color-secondary: var(--color-lily-white);
-  --color-secondary-disabled: hsl(from var(--color-lily-white) h s 100%);
-  --color-danger: var(--color-red);
-  --color-danger-disabled: hsl(from var(--color-red) h s 90%);
-
-  /* suit colors */
-  --color-spades: hsl(207.86, 43.75%, 12.55%);
-  --color-hearts: hsl(0, 100%, 50%);
-  --color-diamonds: var(--color-hearts);
-  --color-clubs: var(--color-spades);
-  --color-joker-black: var(--color-spades);
-  --color-joker-red: var(--color-hearts);
-
+  --color-primary: var(--background-color-primary);
+  --color-primary-disabled: var(--background-color-primary-disabled);
+  --color-secondary: var(--background-color-secondary);
+  --color-secondary-disabled: var(--background-color-secondary-disabled);
   --animate-rain: rain 10s linear forwards;
   --animate-celebration-rain: celebration-rain 6s linear forwards;
   --animate-reaction-emoji: reaction-emoji 5s ease-out forwards;

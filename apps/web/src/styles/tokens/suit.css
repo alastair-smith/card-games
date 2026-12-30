@@ -1,0 +1,24 @@
+/**
+ * The colour of each suit's symbol and rank on a face-up playing card, used
+ * through the text-* classes. Only for playing cards or suit symbols: other text takes its
+ * colour from its background. Each one must be constructed by inheriting a palette colour.
+ */
+@theme static {
+  /** Spades on a playing card. */
+  --text-color-spades: var(--color-ink);
+
+  /** Hearts on a playing card. */
+  --text-color-hearts: var(--color-pure-red);
+
+  /** Diamonds on a playing card. */
+  --text-color-diamonds: var(--color-pure-red);
+
+  /** Clubs on a playing card. */
+  --text-color-clubs: var(--color-ink);
+
+  /** The black joker. */
+  --text-color-joker-black: var(--color-ink);
+
+  /** The red joker. */
+  --text-color-joker-red: var(--color-pure-red);
+}

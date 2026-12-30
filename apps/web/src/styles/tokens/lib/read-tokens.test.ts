@@ -36,6 +36,7 @@ describe('reading the tokens', () => {
         inheritsFrom: '--color-dark-green',
         textColour: undefined,
         mutedTextColour: undefined,
+        dangerTextColour: undefined,
       },
       {
         name: '--background-color-panel',
@@ -45,6 +46,7 @@ describe('reading the tokens', () => {
         inheritsFrom: undefined,
         textColour: undefined,
         mutedTextColour: undefined,
+        dangerTextColour: undefined,
       },
     ]);
   });
@@ -55,13 +57,24 @@ describe('reading the tokens', () => {
       @utility bg-main {
         --foreground-normal: var(--foreground-light);
         --foreground-muted: var(--foreground-light-muted);
+        --foreground-danger: var(--foreground-light-danger);
       }`,
       backgroundFile,
     );
 
     expect(
-      tokens.map((token) => [token.textColour, token.mutedTextColour]),
-    ).toEqual([['--foreground-light', '--foreground-light-muted']]);
+      tokens.map((token) => [
+        token.textColour,
+        token.mutedTextColour,
+        token.dangerTextColour,
+      ]),
+    ).toEqual([
+      [
+        '--foreground-light',
+        '--foreground-light-muted',
+        '--foreground-light-danger',
+      ],
+    ]);
   });
 
   it('gives palette colours no class', () => {
@@ -90,6 +103,9 @@ describe('reading the tokens', () => {
 
   it('lists the token files in order', () => {
     const groups = readTokenGroups({
+      './suit.css': '@theme { --text-color-spades: red; }',
+      './ring.css': '@theme { --ring-color-focus: red; }',
+      './border.css': '@theme { --border-color-default: red; }',
       './text.css': '@theme { --foreground-light: red; }',
       './background.css': '@theme { --background-color-main: red; }',
       './palette.css': '@theme { --color-red: red; }',
@@ -99,6 +115,9 @@ describe('reading the tokens', () => {
       ['palette', 'palette'],
       ['background', 'semantic'],
       ['text', 'semantic'],
+      ['border', 'semantic'],
+      ['ring', 'semantic'],
+      ['suit', 'semantic'],
     ]);
   });
 
@@ -147,7 +166,7 @@ describe('reading the tokens', () => {
       expect(tokensWithoutUsage).toEqual([]);
     });
 
-    it('give the text colours no classes, so only text-normal and text-muted use them', () => {
+    it('give the text colours no classes of their own', () => {
       const textColoursWithClasses = (
         groups.find((group) => group.name === 'text')?.tokens ?? []
       )
@@ -157,7 +176,7 @@ describe('reading the tokens', () => {
       expect(textColoursWithClasses).toEqual([]);
     });
 
-    it('have every background set a text colour and its muted version', () => {
+    it('have every background set a text colour and its muted and danger versions', () => {
       const textColourNames = new Set(
         groups
           .find((group) => group.name === 'text')
@@ -171,7 +190,9 @@ describe('reading the tokens', () => {
             !token.textColour ||
             !textColourNames.has(token.textColour) ||
             token.mutedTextColour !== `${token.textColour}-muted` ||
-            !textColourNames.has(token.mutedTextColour),
+            !textColourNames.has(token.mutedTextColour) ||
+            token.dangerTextColour !== `${token.textColour}-danger` ||
+            !textColourNames.has(token.dangerTextColour),
         )
         .map((token) => token.name);
 

@@ -1,9 +1,9 @@
 /**
  * Semantic colours for backgrounds, used through the bg-* classes. Each class
  * also sets the text colour inside it, light or dark to be readable on that
- * background, so text needs no colour class: use text-muted for quieter text
- * and text-normal to switch back. Each one must inherit a palette colour with
- * var(), so it changes with the palette.
+ * background, so text needs no colour class: use text-muted for quieter text,
+ * text-danger for errors and text-normal to switch back. Each one must be
+ * constructed by inheriting a palette colour.
  */
 @theme static {
   /** The felt behind the game table and the home page's game picker. */
@@ -26,48 +26,115 @@
 
   /** Text inputs and choice groups. */
   --background-color-input: var(--color-lily-white);
+
+  /** The main action: default buttons, toast actions, checked switches and the checked option in a button group. */
+  --background-color-primary: var(--color-yellow);
+
+  /** A disabled default button, or a checked button group option that's disabled. */
+  --background-color-primary-disabled: var(--color-faded-yellow);
+
+  /** Secondary buttons. */
+  --background-color-secondary: var(--color-lily-white);
+
+  /** A disabled secondary button or button group option. */
+  --background-color-secondary-disabled: var(--color-true-white);
+
+  /** Danger buttons. */
+  --background-color-danger: var(--color-red);
+
+  /** A disabled danger button. */
+  --background-color-danger-disabled: var(--color-faded-red);
 }
 
-/* Each background sets its normal text colour, and the colours text-normal
-   and text-muted use inside it, from the ones in text.css */
+/* Each background sets its normal text colour, and the colours text-normal,
+   text-muted and text-danger use inside it, from the ones in text.css */
 @utility bg-main {
   --foreground-normal: var(--foreground-light);
   --foreground-muted: var(--foreground-light-muted);
+  --foreground-danger: var(--foreground-light-danger);
   color: var(--foreground-normal);
 }
 
 @utility bg-card {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
   color: var(--foreground-normal);
 }
 
 @utility bg-highlighted-card {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
   color: var(--foreground-normal);
 }
 
 @utility bg-highlighted-playing-card {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
   color: var(--foreground-normal);
 }
 
 @utility bg-alt {
   --foreground-normal: var(--foreground-light);
   --foreground-muted: var(--foreground-light-muted);
+  --foreground-danger: var(--foreground-light-danger);
   color: var(--foreground-normal);
 }
 
 @utility bg-panel {
   --foreground-normal: var(--foreground-light);
   --foreground-muted: var(--foreground-light-muted);
+  --foreground-danger: var(--foreground-light-danger);
   color: var(--foreground-normal);
 }
 
 @utility bg-input {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
+  color: var(--foreground-normal);
+}
+
+@utility bg-primary {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
+  color: var(--foreground-normal);
+}
+
+@utility bg-primary-disabled {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
+  color: var(--foreground-normal);
+}
+
+@utility bg-secondary {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
+  color: var(--foreground-normal);
+}
+
+@utility bg-secondary-disabled {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
+  color: var(--foreground-normal);
+}
+
+@utility bg-danger {
+  --foreground-normal: var(--foreground-light);
+  --foreground-muted: var(--foreground-light-muted);
+  --foreground-danger: var(--foreground-light-danger);
+  color: var(--foreground-normal);
+}
+
+@utility bg-danger-disabled {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
   color: var(--foreground-normal);
 }

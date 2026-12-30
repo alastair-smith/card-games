@@ -5,6 +5,9 @@ import { ColourTokens } from '.';
 
 const groups = readTokenGroups({
   './text.css': '@theme {}',
+  './border.css': '@theme {}',
+  './ring.css': '@theme {}',
+  './suit.css': '@theme {}',
   './palette.css': `/** Primitives, not for components. */
   @theme {
     --color-dark-green: hsl(157 96% 10%);

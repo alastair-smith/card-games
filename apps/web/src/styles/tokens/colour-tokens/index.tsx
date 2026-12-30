@@ -59,6 +59,9 @@ const TokenCard = ({
         {token.mutedTextColour && (
           <span style={{ color: `var(${token.mutedTextColour})` }}>a</span>
         )}
+        {token.dangerTextColour && (
+          <span style={{ color: `var(${token.dangerTextColour})` }}>!</span>
+        )}
       </dd>
       {token.usage && <dd className='col-start-2'>{token.usage}</dd>}
       <dd
