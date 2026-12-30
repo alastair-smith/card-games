@@ -102,10 +102,7 @@ export function TurnStatus({ className, ...props }: TurnStatusProps) {
   const status = getTurnStatus(props);
 
   return (
-    <div
-      aria-hidden='true'
-      className={cn('min-h-12 sm:min-h-6', className)}
-    >
+    <div aria-hidden='true' className={cn('min-h-12 sm:min-h-6', className)}>
       <div className='flex items-center justify-center gap-x-2 text-center font-semibold text-balance'>
         {status?.turnText}
         {status && !status.isUserActing && (
