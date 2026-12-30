@@ -42,10 +42,7 @@ export function PageRoot({
       ) : (
         <div
           className={cn(
-            'w-full max-w-[calc(theme(--container-7xl)+theme(spacing.6))] flex flex-col px-3',
-            // Scrolls the header with the content. Positioned, so sr-only text
-            // scrolls with it rather than stretching the page. A smaller gap
-            // leaves more of the screen for the content
+            'w-full max-w-[calc(theme(--container-7xl)+(--spacing(6)))] flex flex-col px-3',
             isScreenHeight
               ? 'relative min-h-0 flex-1 gap-1 overflow-y-auto sm:gap-3'
               : 'min-h-dvh gap-3',

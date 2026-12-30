@@ -83,7 +83,6 @@ export function TurnStatus({ className, ...props }: TurnStatusProps) {
   return (
     <div
       aria-hidden='true'
-      // Fits the longest status and the Yaniv line, so the table doesn't shift
       className={cn(
         'flex min-h-16 flex-col items-center text-center sm:min-h-10',
         className,

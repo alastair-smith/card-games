@@ -104,7 +104,6 @@ export function TurnStatus({ className, ...props }: TurnStatusProps) {
   return (
     <div
       aria-hidden='true'
-      // Keeps the height of the longest status, so the table doesn't shift
       className={cn('min-h-12 sm:min-h-6', className)}
     >
       <div className='flex items-center justify-center gap-x-2 text-center font-semibold text-balance'>
