@@ -102,6 +102,24 @@ describe('reading the tokens', () => {
     ]);
   });
 
+  it('reads the text and border colours a background takes from a utility it applies', () => {
+    const { tokens } = parseTokenFile(
+      `@theme { --background-color-main: var(--color-dark-green); }
+      @utility on-dark {
+        --foreground-normal: var(--foreground-light);
+        --border-danger: var(--border-light-danger);
+      }
+      @utility bg-main {
+        @apply on-dark;
+      }`,
+      backgroundFile,
+    );
+
+    expect(
+      tokens.map((token) => [token.textColour, token.dangerBorderColour]),
+    ).toEqual([['--foreground-light', '--border-light-danger']]);
+  });
+
   it('gives palette colours no class', () => {
     const { tokens } = parseTokenFile(
       '@theme { --color-slate: hsl(210 33% 18%); }',

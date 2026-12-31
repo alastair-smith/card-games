@@ -1,4 +1,4 @@
-import postcss from 'postcss';
+import postcss, { type AtRule } from 'postcss';
 import { commentText } from './comment-text';
 
 export type Token = {
@@ -90,14 +90,26 @@ export const parseTokenFile = (
   const root = postcss.parse(source);
   const tokens: Token[] = [];
 
-  const utilityVariables = new Map<string, Map<string, string | undefined>>();
+  const utilityRules = new Map<string, AtRule>();
   root.walkAtRules('utility', (utilityRule) => {
-    const variables = new Map<string, string | undefined>();
-    utilityRule.walkDecls((declaration) => {
-      variables.set(declaration.prop, inheritedVariable(declaration.value));
-    });
-    utilityVariables.set(utilityRule.params, variables);
+    utilityRules.set(utilityRule.params, utilityRule);
   });
+  // Includes the variables of each utility it @applies
+  const variablesOf = (utilityName: string) => {
+    const variables = new Map<string, string | undefined>();
+    utilityRules.get(utilityName)?.each((node) => {
+      if (node.type === 'atrule' && node.name === 'apply') {
+        for (const appliedName of node.params.split(/\s+/)) {
+          for (const [name, value] of variablesOf(appliedName)) {
+            variables.set(name, value);
+          }
+        }
+      } else if (node.type === 'decl') {
+        variables.set(node.prop, inheritedVariable(node.value));
+      }
+    });
+    return variables;
+  };
 
   root.walkAtRules('theme', (themeRule) => {
     themeRule.each((node) => {
@@ -109,7 +121,7 @@ export const parseTokenFile = (
           ? `${tokenFile.utility}${node.prop.slice(tokenFile.namespace.length)}`
           : undefined;
       const variablesSetByClass = className
-        ? utilityVariables.get(className)
+        ? variablesOf(className)
         : undefined;
       tokens.push({
         name: node.prop,

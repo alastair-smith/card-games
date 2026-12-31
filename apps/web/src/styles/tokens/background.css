@@ -48,8 +48,8 @@
   --background-color-action-danger-disabled: var(--color-faded-red);
 }
 
-/* Each background sets the text and border colours used inside it */
-@utility bg-main {
+/* The text and border colours readable on a dark or a light background */
+@utility on-dark {
   --foreground-normal: var(--foreground-light);
   --foreground-muted: var(--foreground-light-muted);
   --foreground-danger: var(--foreground-light-danger);
@@ -57,124 +57,67 @@
   --border-muted: var(--border-light-muted);
   --border-danger: var(--border-light-danger);
   color: var(--foreground-normal);
+}
+
+@utility on-light {
+  --foreground-normal: var(--foreground-dark);
+  --foreground-muted: var(--foreground-dark-muted);
+  --foreground-danger: var(--foreground-dark-danger);
+  --border-normal: var(--border-dark);
+  --border-muted: var(--border-dark-muted);
+  --border-danger: var(--border-dark-danger);
+  color: var(--foreground-normal);
+}
+
+/* Each background sets the text and border colours used inside it */
+@utility bg-main {
+  @apply on-dark;
 }
 
 @utility bg-surface {
-  --foreground-normal: var(--foreground-dark);
-  --foreground-muted: var(--foreground-dark-muted);
-  --foreground-danger: var(--foreground-dark-danger);
-  --border-normal: var(--border-dark);
-  --border-muted: var(--border-dark-muted);
-  --border-danger: var(--border-dark-danger);
-  color: var(--foreground-normal);
+  @apply on-light;
 }
 
 @utility bg-surface-hover {
-  --foreground-normal: var(--foreground-dark);
-  --foreground-muted: var(--foreground-dark-muted);
-  --foreground-danger: var(--foreground-dark-danger);
-  --border-normal: var(--border-dark);
-  --border-muted: var(--border-dark-muted);
-  --border-danger: var(--border-dark-danger);
-  color: var(--foreground-normal);
+  @apply on-light;
 }
 
 @utility bg-picked {
-  --foreground-normal: var(--foreground-dark);
-  --foreground-muted: var(--foreground-dark-muted);
-  --foreground-danger: var(--foreground-dark-danger);
-  --border-normal: var(--border-dark);
-  --border-muted: var(--border-dark-muted);
-  --border-danger: var(--border-dark-danger);
-  color: var(--foreground-normal);
+  @apply on-light;
 }
 
 @utility bg-muted {
-  --foreground-normal: var(--foreground-light);
-  --foreground-muted: var(--foreground-light-muted);
-  --foreground-danger: var(--foreground-light-danger);
-  --border-normal: var(--border-light);
-  --border-muted: var(--border-light-muted);
-  --border-danger: var(--border-light-danger);
-  color: var(--foreground-normal);
+  @apply on-dark;
 }
 
 @utility bg-panel {
-  --foreground-normal: var(--foreground-light);
-  --foreground-muted: var(--foreground-light-muted);
-  --foreground-danger: var(--foreground-light-danger);
-  --border-normal: var(--border-light);
-  --border-muted: var(--border-light-muted);
-  --border-danger: var(--border-light-danger);
-  color: var(--foreground-normal);
+  @apply on-dark;
 }
 
 @utility bg-input {
-  --foreground-normal: var(--foreground-dark);
-  --foreground-muted: var(--foreground-dark-muted);
-  --foreground-danger: var(--foreground-dark-danger);
-  --border-normal: var(--border-dark);
-  --border-muted: var(--border-dark-muted);
-  --border-danger: var(--border-dark-danger);
-  color: var(--foreground-normal);
+  @apply on-light;
 }
 
 @utility bg-action-primary {
-  --foreground-normal: var(--foreground-dark);
-  --foreground-muted: var(--foreground-dark-muted);
-  --foreground-danger: var(--foreground-dark-danger);
-  --border-normal: var(--border-dark);
-  --border-muted: var(--border-dark-muted);
-  --border-danger: var(--border-dark-danger);
-  color: var(--foreground-normal);
+  @apply on-light;
 }
 
 @utility bg-action-primary-disabled {
-  --foreground-normal: var(--foreground-dark);
-  --foreground-muted: var(--foreground-dark-muted);
-  --foreground-danger: var(--foreground-dark-danger);
-  --border-normal: var(--border-dark);
-  --border-muted: var(--border-dark-muted);
-  --border-danger: var(--border-dark-danger);
-  color: var(--foreground-normal);
+  @apply on-light;
 }
 
 @utility bg-action-secondary {
-  --foreground-normal: var(--foreground-dark);
-  --foreground-muted: var(--foreground-dark-muted);
-  --foreground-danger: var(--foreground-dark-danger);
-  --border-normal: var(--border-dark);
-  --border-muted: var(--border-dark-muted);
-  --border-danger: var(--border-dark-danger);
-  color: var(--foreground-normal);
+  @apply on-light;
 }
 
 @utility bg-action-secondary-disabled {
-  --foreground-normal: var(--foreground-dark);
-  --foreground-muted: var(--foreground-dark-muted);
-  --foreground-danger: var(--foreground-dark-danger);
-  --border-normal: var(--border-dark);
-  --border-muted: var(--border-dark-muted);
-  --border-danger: var(--border-dark-danger);
-  color: var(--foreground-normal);
+  @apply on-light;
 }
 
 @utility bg-action-danger {
-  --foreground-normal: var(--foreground-light);
-  --foreground-muted: var(--foreground-light-muted);
-  --foreground-danger: var(--foreground-light-danger);
-  --border-normal: var(--border-light);
-  --border-muted: var(--border-light-muted);
-  --border-danger: var(--border-light-danger);
-  color: var(--foreground-normal);
+  @apply on-dark;
 }
 
 @utility bg-action-danger-disabled {
-  --foreground-normal: var(--foreground-dark);
-  --foreground-muted: var(--foreground-dark-muted);
-  --foreground-danger: var(--foreground-dark-danger);
-  --border-normal: var(--border-dark);
-  --border-muted: var(--border-dark-muted);
-  --border-danger: var(--border-dark-danger);
-  color: var(--foreground-normal);
+  @apply on-light;
 }
