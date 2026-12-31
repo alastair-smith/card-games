@@ -16,8 +16,6 @@
   /** Short text with personality, such as a code, a score or a shout. */
   --font-accent: var(--font-permanent-marker), var(--font-sans);
 
-  --default-font-family: var(--font-body);
-
   /** Small print beside other text, such as a hint or a count. */
   --text-caption: 0.75rem;
   --text-caption--line-height: calc(1 / 0.75);
