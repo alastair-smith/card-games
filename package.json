@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
-    "turbo": "^2.11.14"
+    "turbo": "^2.11.17"
   },
   "packageManager": "pnpm@12.18.0",
   "devEngines": {
