@@ -6,13 +6,12 @@ addons.setConfig({
   theme: getSystemTheme(),
   sidebar: {
     collapsedRoots: [
-      'game-components',
-      'home-page',
+      'games',
       'layout',
       'lobby',
-      'shithead',
+      'non-game-pages',
+      'tokens',
       'ui-components',
-      'yaniv',
     ],
   },
 });
