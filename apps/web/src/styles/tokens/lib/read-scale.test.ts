@@ -16,7 +16,7 @@ const scaleSources = Object.fromEntries(
 
 const scaleFile = {
   name: 'spacing',
-  namespaces: [{ namespace: '--spacing-', classPrefixes: ['gap-', 'p-'] }],
+  namespaces: [{ namespace: '--spacing-', classNames: ['gap-*', 'p-*'] }],
   isLength: true,
   isBuiltFromVariables: true,
 };

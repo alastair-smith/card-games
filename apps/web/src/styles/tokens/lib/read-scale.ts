@@ -19,7 +19,8 @@ export type Scale = {
 
 type ScaleNamespace = {
   namespace: string;
-  classPrefixes: string[];
+  /** Each class a token makes, with * for the name after the namespace */
+  classNames: string[];
 };
 
 type ScaleFile = {
@@ -35,22 +36,22 @@ export const SCALE_FILES: ScaleFile[] = [
   {
     name: 'spacing',
     namespaces: [
-      { namespace: '--spacing-', classPrefixes: ['gap-', 'p-', 'm-'] },
+      { namespace: '--spacing-', classNames: ['gap-*', 'p-*', 'm-*'] },
     ],
     isLength: true,
     isBuiltFromVariables: true,
   },
   {
     name: 'radius',
-    namespaces: [{ namespace: '--radius-', classPrefixes: ['rounded-'] }],
+    namespaces: [{ namespace: '--radius-', classNames: ['rounded-*'] }],
     isLength: true,
     isBuiltFromVariables: true,
   },
   {
     name: 'shadow',
     namespaces: [
-      { namespace: '--shadow-', classPrefixes: ['shadow-'] },
-      { namespace: '--drop-shadow-', classPrefixes: ['drop-shadow-'] },
+      { namespace: '--shadow-', classNames: ['shadow-*'] },
+      { namespace: '--drop-shadow-', classNames: ['drop-shadow-*'] },
     ],
     isLength: false,
     isBuiltFromVariables: true,
@@ -58,26 +59,32 @@ export const SCALE_FILES: ScaleFile[] = [
   {
     name: 'border-width',
     namespaces: [
-      { namespace: '--border-width-', classPrefixes: ['border-'] },
+      { namespace: '--border-width-', classNames: ['border-*'] },
       // Both feed the one focus-ring class
-      { namespace: '--focus-ring-', classPrefixes: [] },
+      { namespace: '--focus-ring-', classNames: [] },
     ],
     isLength: true,
     isBuiltFromVariables: false,
   },
   {
     name: 'layer',
-    namespaces: [{ namespace: '--layer-', classPrefixes: ['z-'] }],
+    namespaces: [{ namespace: '--layer-', classNames: ['z-*'] }],
     isLength: false,
     isBuiltFromVariables: false,
   },
   {
     name: 'animation',
     namespaces: [
-      { namespace: '--transition-duration-', classPrefixes: ['duration-'] },
-      { namespace: '--animate-', classPrefixes: ['animate-'] },
+      { namespace: '--transition-duration-', classNames: ['duration-*'] },
+      { namespace: '--animate-', classNames: ['animate-*'] },
     ],
     isLength: false,
+    isBuiltFromVariables: false,
+  },
+  {
+    name: 'breakpoint',
+    namespaces: [{ namespace: '--breakpoint-', classNames: ['*:'] }],
+    isLength: true,
     isBuiltFromVariables: false,
   },
 ];
@@ -111,8 +118,9 @@ export const parseScale = (
       tokens.push({
         name: node.prop,
         classNames:
-          scaleNamespace?.classPrefixes.map((prefix) => `${prefix}${key}`) ??
-          [],
+          scaleNamespace?.classNames.map((className) =>
+            className.replace('*', key ?? ''),
+          ) ?? [],
         value: node.value,
         usage:
           previousNode?.type === 'comment'

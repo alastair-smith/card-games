@@ -15,6 +15,7 @@
 @import "./tokens/border-width.css";
 @import "./tokens/layer.css";
 @import "./tokens/animation.css";
+@import "./tokens/breakpoint.css";
 
 @theme {
   /* old names, until components use the classes from tokens/ (#598) */

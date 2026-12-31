@@ -1,0 +1,23 @@
+/**
+ * The screen widths where layouts change, used as prefixes such as sm:, which
+ * applies from its width up. Classes without a prefix are for the smallest
+ * screens. Build each component to fit the space it's given first, with
+ * flex-wrap, grid's auto-fit, or a container query (@container on the
+ * parent, then Tailwind's @sm: and so on inside it), so it works wherever
+ * it's placed. Keep these breakpoints for where a layout swaps one component
+ * for another, such as panels side by side instead of tabs. These are the
+ * widths the app uses now, and may change.
+ */
+@theme static {
+  /** All but the narrowest screens, where something sized to the screen, such as a row of cards, can grow a step. */
+  --breakpoint-xs: 22.5rem;
+
+  /** Room to put things side by side, such as a row of buttons instead of a stack. */
+  --breakpoint-sm: 40rem;
+
+  /** A step between, for growing things sized to the screen. */
+  --breakpoint-md: 48rem;
+
+  /** Room for the larger-screen layout, such as panels side by side instead of tabs. */
+  --breakpoint-lg: 64rem;
+}
