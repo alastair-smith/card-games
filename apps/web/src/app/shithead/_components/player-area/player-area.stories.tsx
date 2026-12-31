@@ -11,7 +11,7 @@ const emptyTableCards = buildTableCards().map(() => ({
 }));
 
 const meta = {
-  title: 'Shithead / Player Area',
+  title: 'Games / Shithead / Player Area',
   component: PlayerArea,
   args: {
     name: 'Kevin' as PlayerName,

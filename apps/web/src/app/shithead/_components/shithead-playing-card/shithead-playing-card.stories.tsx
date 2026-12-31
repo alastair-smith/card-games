@@ -11,7 +11,7 @@ const MAGIC_CARDS: StandardPlayingCard[] = [
 ];
 
 const meta = {
-  title: 'Shithead / Playing Card',
+  title: 'Games / Shithead / Playing Card',
   component: ShitheadPlayingCard,
   args: {
     className: 'text-2xl',

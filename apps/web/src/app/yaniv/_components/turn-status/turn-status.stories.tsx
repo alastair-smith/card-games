@@ -23,7 +23,7 @@ const playersWithTurnFor = (name: PlayerName) => [
 ];
 
 const meta = {
-  title: 'Yaniv / Turn Status',
+  title: 'Games / Yaniv / Turn Status',
   component: TurnStatus,
   args: {
     players: playersWithTurnFor('Kevin' as PlayerName),

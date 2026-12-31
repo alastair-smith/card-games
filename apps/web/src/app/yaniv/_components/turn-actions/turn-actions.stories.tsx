@@ -4,7 +4,7 @@ import { GameViewStage } from '~/types/games/yaniv';
 import { TurnActions } from '.';
 
 const meta = {
-  title: 'Yaniv / Turn Actions',
+  title: 'Games / Yaniv / Turn Actions',
   component: TurnActions,
   parameters: { containerSize: 'fullWidth' },
   args: {

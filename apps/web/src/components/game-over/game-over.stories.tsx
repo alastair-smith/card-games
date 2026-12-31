@@ -3,7 +3,7 @@ import { GameType } from '~/types/game';
 import { GameOver } from '.';
 
 const meta = {
-  title: 'Game Components / Game Over',
+  title: 'Games / Shared / Game Over',
   component: GameOver,
   parameters: { containerSize: 'fullScreen' },
   args: {

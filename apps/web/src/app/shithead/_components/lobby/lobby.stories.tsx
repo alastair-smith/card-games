@@ -18,7 +18,7 @@ const host = buildPlayer({
 });
 
 const meta = {
-  title: 'Shithead / Lobby',
+  title: 'Games / Shithead / Lobby',
   component: ShitheadLobbyView,
   parameters: { containerSize: 'fullScreen' },
   decorators: [

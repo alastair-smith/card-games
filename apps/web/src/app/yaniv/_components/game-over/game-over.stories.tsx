@@ -44,7 +44,7 @@ const tiedWinner = (id: string, name: string) =>
   player(id, name, 20, rounds(8, 0, 6, 0, 6, 0), true);
 
 const meta = {
-  title: 'Yaniv / Game Over',
+  title: 'Games / Yaniv / Game Over',
   component: GameOver,
   parameters: { containerSize: 'fullScreen' },
   args: {

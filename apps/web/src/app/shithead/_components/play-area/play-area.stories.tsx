@@ -15,7 +15,7 @@ const longestVisiblePile: StandardPlayingCard[] = [
 ];
 
 const meta = {
-  title: 'Shithead / Play Area',
+  title: 'Games / Shithead / Play Area',
   component: PlayArea,
   args: {
     color: 'plum',

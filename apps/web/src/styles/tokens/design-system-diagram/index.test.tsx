@@ -24,7 +24,7 @@ describe('DesignSystemDiagram', () => {
     expect(screen.getAllByRole('link', { name: 'Spacing' })).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'Spacing' })).toHaveAttribute(
       'href',
-      '/?path=/docs/spacing--docs',
+      '/?path=/docs/tokens-spacing--docs',
     );
   });
 });

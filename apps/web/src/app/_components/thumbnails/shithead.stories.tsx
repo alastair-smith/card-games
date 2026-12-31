@@ -3,7 +3,7 @@ import { expect } from 'storybook/test';
 import { ShitheadThumbnail } from './shithead';
 
 const meta = {
-  title: 'Home Page / Shithead Thumbnail',
+  title: 'Non-game pages / Home / Shithead Thumbnail',
   component: ShitheadThumbnail,
 } satisfies Meta<typeof ShitheadThumbnail>;
 

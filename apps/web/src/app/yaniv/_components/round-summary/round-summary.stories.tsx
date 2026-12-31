@@ -8,7 +8,7 @@ import {
 import { RoundSummary } from '.';
 
 const meta = {
-  title: 'Yaniv / Round Summary',
+  title: 'Games / Yaniv / Round Summary',
   component: RoundSummary,
   args: {
     userId: '2' as UserId,

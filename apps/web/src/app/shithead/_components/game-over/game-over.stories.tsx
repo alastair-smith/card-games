@@ -22,7 +22,7 @@ const player = (
   });
 
 const meta = {
-  title: 'Shithead / Game Over',
+  title: 'Games / Shithead / Game Over',
   component: GameOver,
   parameters: { containerSize: 'fullScreen' },
   args: {

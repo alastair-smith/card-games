@@ -1196,7 +1196,7 @@ const userCards: YanivPlayingCard[] = [
 ];
 
 const meta = {
-  title: 'Yaniv / Mockups / Layout redesign',
+  title: 'Games / Yaniv / Mockups / Layout redesign',
   component: MockGame,
   tags: ['!autodocs'],
   parameters: { containerSize: 'fullScreen' },

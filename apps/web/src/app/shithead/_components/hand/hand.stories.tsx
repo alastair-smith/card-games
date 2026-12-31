@@ -26,7 +26,7 @@ const FACE_DOWN_ONLY: TableCardSlot[] = buildTableCards().map((slot) => ({
 const BIGGEST_HAND = standardDeck.slice(2);
 
 const meta = {
-  title: 'Shithead / Hand',
+  title: 'Games / Shithead / Hand',
   component: Hand,
   parameters: { containerSize: 'fullWidth' },
   // Fills the hand's tab, as in the game

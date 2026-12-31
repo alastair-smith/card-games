@@ -13,9 +13,9 @@ Storybook (port 6006) or the docs site (port 5173).
 ./.claude/skills/take-screenshots/scripts/take-screenshots.ts --path / --name home
 ./.claude/skills/take-screenshots/scripts/take-screenshots.ts --path / --name home-footer --scroll-to-bottom
 ./.claude/skills/take-screenshots/scripts/take-screenshots.ts --path / --name home-page --full-page
-./.claude/skills/take-screenshots/scripts/take-screenshots.ts --story yaniv-scorecard--start --name scorecard
-./.claude/skills/take-screenshots/scripts/take-screenshots.ts --story yaniv-hand-size-dialog--dealer --dialog --name hand-size-dialog
-./.claude/skills/take-screenshots/scripts/take-screenshots.ts --storybook-docs yaniv-hand--docs --name hand-docs
+./.claude/skills/take-screenshots/scripts/take-screenshots.ts --story games-yaniv-scoreboard--first-round --name scoreboard
+./.claude/skills/take-screenshots/scripts/take-screenshots.ts --story games-yaniv-hand-size-dialog--dealer --dialog --name hand-size-dialog
+./.claude/skills/take-screenshots/scripts/take-screenshots.ts --storybook-docs games-yaniv-hand--docs --name hand-docs
 ./.claude/skills/take-screenshots/scripts/take-screenshots.ts --docs /games/lobby --name docs-lobby --theme dark
 ```
 
@@ -62,7 +62,7 @@ nothing scrolls. Use it to check a layout fits a screen:
 
 ```bash
 ./.claude/skills/take-screenshots/scripts/measure-stories.ts \
-  --story yaniv-lobby--full-with-longest-names \
+  --story games-yaniv-lobby--full-with-longest-names \
   --size ipad-landscape --size small-desktop --size 1180x764
 ```
 
@@ -97,8 +97,8 @@ showing those states and a CSS selector for the elements to compare:
 
 ```bash
 ./.claude/skills/take-screenshots/scripts/measure-stories.ts \
-  --story shithead-player-area--five-players-longest-names \
-  --story shithead-player-area--five-players-all-finished \
+  --story games-shithead-player-area--five-players-longest-names \
+  --story games-shithead-player-area--five-players-all-finished \
   --selector '.rounded.border-2, [class*="pb-[0.75em]"]'
 ```
 

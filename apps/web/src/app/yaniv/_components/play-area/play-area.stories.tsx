@@ -5,7 +5,7 @@ import { PLAYER_COLOR_OPTIONS } from '~/utils/player-color';
 import PlayArea from '.';
 
 const meta = {
-  title: 'Yaniv / Play Area',
+  title: 'Games / Yaniv / Play Area',
   component: PlayArea,
   args: {
     color: 'cyan',

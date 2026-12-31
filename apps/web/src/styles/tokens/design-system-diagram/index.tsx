@@ -12,14 +12,14 @@ type DesignSystemLayer = {
 };
 
 const TOKEN_PAGES: DocsPage[] = [
-  { title: 'Colours', id: 'colours--docs' },
-  { title: 'Typeface', id: 'typeface--docs' },
-  { title: 'Spacing', id: 'spacing--docs' },
-  { title: 'Corners and shadows', id: 'corners-and-shadows--docs' },
-  { title: 'Borders and layers', id: 'borders-and-layers--docs' },
-  { title: 'Animations', id: 'animations--docs' },
-  { title: 'Breakpoints', id: 'breakpoints--docs' },
-  { title: 'Icons', id: 'icons--docs' },
+  { title: 'Colours', id: 'tokens-colours--docs' },
+  { title: 'Typeface', id: 'tokens-typeface--docs' },
+  { title: 'Spacing', id: 'tokens-spacing--docs' },
+  { title: 'Corners and shadows', id: 'tokens-corners-and-shadows--docs' },
+  { title: 'Borders and layers', id: 'tokens-borders-and-layers--docs' },
+  { title: 'Animations', id: 'tokens-animations--docs' },
+  { title: 'Breakpoints', id: 'tokens-breakpoints--docs' },
+  { title: 'Icons', id: 'tokens-icons--docs' },
 ];
 
 const LAYERS: DesignSystemLayer[] = [
@@ -52,7 +52,7 @@ const LAYERS: DesignSystemLayer[] = [
     description:
       'Raw values with no meaning of their own, which only semantic tokens use.',
     examples: 'The palette, and Tailwind’s spacing step, radii and shadows',
-    pages: [{ title: 'Colours', id: 'colours--docs' }],
+    pages: [{ title: 'Colours', id: 'tokens-colours--docs' }],
     paddingClassName: 'px-[13%] sm:px-[23%]',
   },
 ];
