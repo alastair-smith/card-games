@@ -40,6 +40,21 @@ export const SCALE_FILES: ScaleFile[] = [
     isLength: true,
     isBuiltFromVariables: true,
   },
+  {
+    name: 'radius',
+    namespaces: [{ namespace: '--radius-', classPrefixes: ['rounded-'] }],
+    isLength: true,
+    isBuiltFromVariables: true,
+  },
+  {
+    name: 'shadow',
+    namespaces: [
+      { namespace: '--shadow-', classPrefixes: ['shadow-'] },
+      { namespace: '--drop-shadow-', classPrefixes: ['drop-shadow-'] },
+    ],
+    isLength: false,
+    isBuiltFromVariables: true,
+  },
 ];
 
 const scaleSources = import.meta.glob<string>('../*.css', {

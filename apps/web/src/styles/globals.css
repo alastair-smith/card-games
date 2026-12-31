@@ -10,6 +10,8 @@
 @import "./tokens/suit.css";
 @import "./tokens/typography.css";
 @import "./tokens/spacing.css";
+@import "./tokens/radius.css";
+@import "./tokens/shadow.css";
 
 @theme {
   /* old names, until components use the classes from tokens/ (#598) */

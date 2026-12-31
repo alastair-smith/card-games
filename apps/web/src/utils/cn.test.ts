@@ -22,4 +22,13 @@ describe('cn', () => {
     expect(cn('p-4', 'p-panel')).toBe('p-panel');
     expect(cn('gap-related', 'gap-2')).toBe('gap-2');
   });
+
+  it('keeps the later of two corner radii', () => {
+    expect(cn('rounded-md', 'rounded-control')).toBe('rounded-control');
+  });
+
+  it('keeps the later of two shadows', () => {
+    expect(cn('shadow-lg', 'shadow-floating')).toBe('shadow-floating');
+    expect(cn('drop-shadow', 'drop-shadow-hard')).toBe('drop-shadow-hard');
+  });
 });
