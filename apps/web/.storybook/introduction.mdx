@@ -1,4 +1,5 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { DesignSystemDiagram } from './tokens/design-system-diagram';
 
 <Meta title="Introduction" />
 
@@ -12,6 +13,14 @@ The components of Play Cards, the app for playing multiplayer card games online 
 - **Checking screen sizes:** the viewport menu in the toolbar sets the screen size of a story. A component's Docs page shows its stories at the page's width, without running their `play` functions
 - **Testing:** in CI, each story runs as a test in a real browser. A story's `play` function clicks or types through it and checks the result, and the accessibility addon warns about problems it finds
 - **Previewing pull requests:** each pull request that changes the app gets its own copy of this Storybook
+
+## How the design system fits together
+
+The design system is built in layers, so a change to a lower layer reaches everything above it. Pick the semantic token for what something is, rather than a value that looks right, and add a token when nothing fits.
+
+<Unstyled>
+  <DesignSystemDiagram />
+</Unstyled>
 
 ## Writing stories
 

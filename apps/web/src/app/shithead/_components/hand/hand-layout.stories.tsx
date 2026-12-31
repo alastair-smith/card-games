@@ -5,7 +5,7 @@ import { Rank, Suit, standardDeck } from '~/types/cards';
 import { HandBox, HandLayout } from './hand-layout';
 
 const meta = {
-  title: 'Shithead / Hand Box',
+  title: 'Games / Shithead / Hand Box',
   component: HandBox,
   parameters: { containerSize: 'fullWidth' },
   args: {

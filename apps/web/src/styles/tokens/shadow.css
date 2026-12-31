@@ -1,0 +1,17 @@
+/**
+ * The shadows that lift things off the page, used through the shadow-* and
+ * drop-shadow-* classes. Pick one by how far the thing sits above what's
+ * behind it. Each one is built from one of Tailwind's shadows, or from a
+ * border colour.
+ */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
+@theme static {
+  /** Something lifted a little off the surface it's on, such as the chosen tab or a switch's thumb. */
+  --shadow-raised: var(--shadow-sm);
+
+  /** Something floating above the page, such as a dialog, a menu, a toast or an item being dragged. */
+  --shadow-floating: var(--shadow-lg);
+
+  /** A solid shadow straight below, in the border colour, for a shape a box shadow can't follow, such as a tooltip's arrow. */
+  --drop-shadow-hard: 0 3px 0 var(--border-dark);
+}

@@ -4,7 +4,7 @@ import { GameType } from '~/types/game';
 import { NewGame } from './new-game';
 
 const meta = {
-  title: 'Home Page / New Game',
+  title: 'Non-Game Pages / Home / New Game',
   component: NewGame,
   parameters: { containerSize: 'fullWidth' },
   decorators: [

@@ -1,0 +1,25 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { ColourTokens } from './colour-tokens';
+import { PlayerColours } from './player-colours';
+
+<Meta title="Tokens / Colours" />
+
+# Colours
+
+Each colour is read from the files in `apps/web/src/styles/tokens/`, one section per file, described by the comment at the top of the file. Search for a colour to see it and every colour that inherits it, or select a colour's name or the colour it inherits to search for it.
+
+<Unstyled>
+  <ColourTokens />
+</Unstyled>
+
+## Player colours
+
+Players pick one of these as their colour. Player colours identify players and are for nothing else. Use one only to show which player something belongs to: the [player tag](?path=/docs/games-shared-player-tag--docs) is filled with the player's colour, and its highlight, a lighter see-through version, marks that player's hand and the cards they're playing. For anything else, use a semantic colour from above.
+
+Wherever a player colour fills something, it has extra-bold white text outlined in black and a 2px white border, as on the player tag, so it reads over any background. This is why player colours stay the same when the theme changes: a theme changes every other colour and leaves these as they are. Each card below shows the colour that way, then its highlight.
+
+Player colours are read from `PLAYER_COLOR_OPTIONS` in `apps/web/src/utils/player-color.ts` rather than CSS, as the server checks a player's choice against the same list.
+
+<Unstyled>
+  <PlayerColours />
+</Unstyled>

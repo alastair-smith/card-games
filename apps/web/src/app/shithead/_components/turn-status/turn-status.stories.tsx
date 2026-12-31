@@ -32,7 +32,7 @@ const buildPlayers = ({
   }));
 
 const meta = {
-  title: 'Shithead / Turn Status',
+  title: 'Games / Shithead / Turn Status',
   component: TurnStatus,
   args: {
     gameStage: GameStage.IN_PROGRESS,

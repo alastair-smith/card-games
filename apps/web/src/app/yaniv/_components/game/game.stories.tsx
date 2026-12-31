@@ -106,7 +106,7 @@ const userCards: YanivPlayingCard[] = [
 ];
 
 const meta = {
-  title: 'Yaniv / Game',
+  title: 'Games / Yaniv / Game',
   component: Game,
   parameters: { containerSize: 'fullScreen' },
   args: {

@@ -19,7 +19,7 @@ const host = buildPlayer({
 });
 
 const meta = {
-  title: 'Yaniv / Lobby',
+  title: 'Games / Yaniv / Lobby',
   component: YanivLobbyView,
   parameters: { containerSize: 'fullScreen' },
   decorators: [

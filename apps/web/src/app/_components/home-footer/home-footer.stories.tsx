@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { HomeFooter } from '.';
 
 const meta = {
-  title: 'Home Page / Footer',
+  title: 'Non-Game Pages / Home / Footer',
   component: HomeFooter,
   decorators: [
     (Story) => (

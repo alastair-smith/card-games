@@ -31,7 +31,7 @@ const longGamePlayers = [
 ];
 
 const meta = {
-  title: 'Yaniv / Scoreboard',
+  title: 'Games / Yaniv / Scoreboard',
   component: Scoreboard,
   parameters: { containerSize: 'fullWidth' },
   args: {

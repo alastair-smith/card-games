@@ -16,7 +16,7 @@
     "checkJs": true,
     /* Bundled projects */
     "lib": ["dom", "ES2022"],
-    "types": ["node"],
+    "types": ["node", "vite/client"],
     "noEmit": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",

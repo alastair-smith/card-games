@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/nextjs-vite';
 import { MINIMAL_VIEWPORTS } from 'storybook/viewport';
 import '~/styles/globals.css';
 import { Toaster } from '~/components/ui/toast';
+import { fontVariables } from '~/styles/fonts';
 import { cn } from '~/utils/cn';
 import { DocsStoryWithStoryViewAction } from './docs-story';
 import { PHONE_VIEWPORT, PHONE_VIEWPORT_KEY } from './phone-viewport';
@@ -9,6 +10,8 @@ import { preventBrowserSearch } from './prevent-browser-search';
 import { getSystemTheme } from './theme';
 
 window.addEventListener('keydown', preventBrowserSearch);
+// The app puts these on <html> in its root layout, which stories don't render
+document.documentElement.classList.add(...fontVariables.split(' '));
 
 const CONTAINER_SIZES = ['fit', 'fullWidth', 'fullScreen'];
 

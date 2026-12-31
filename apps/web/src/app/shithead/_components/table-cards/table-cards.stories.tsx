@@ -4,7 +4,7 @@ import { buildTableCards } from '~/test-utils/shithead';
 import { TableCards } from '.';
 
 const meta = {
-  title: 'Shithead / Table Cards',
+  title: 'Games / Shithead / Table Cards',
   component: TableCards,
   args: { slots: buildTableCards() },
 } satisfies Meta<typeof TableCards>;

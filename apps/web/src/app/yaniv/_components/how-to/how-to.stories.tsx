@@ -4,7 +4,7 @@ import { HowToDialog } from '.';
 
 // The play function leaves the dialog open, to show it
 const meta = {
-  title: 'Yaniv / How To',
+  title: 'Games / Yaniv / How To',
   component: HowToDialog,
 } satisfies Meta<typeof HowToDialog>;
 

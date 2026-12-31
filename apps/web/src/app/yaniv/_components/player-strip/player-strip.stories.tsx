@@ -39,7 +39,7 @@ const withTurn = (turnIndex: number, yanivCallerIndex?: number) =>
   }));
 
 const meta = {
-  title: 'Yaniv / Player Strip',
+  title: 'Games / Yaniv / Player Strip',
   component: PlayerStrip,
   parameters: { containerSize: 'fullWidth' },
   args: {

@@ -284,6 +284,12 @@
       "note": "While launching Shithead on the home page (#440), Claude had to write custom Playwright scripts to capture images, such as the 1200x630 sharing image from the games story. We should have skills or scripts in place for this sort of thing.",
       "date": "2026-12-16",
       "session": "05e4ca71-6c00-4f67-964e-f5e1bbb431f5"
+    },
+    {
+      "id": 3,
+      "note": "After I committed on the issue branch, the user had to ask separately to push (\"push after commits\"). They'd like pushing straight after each commit on an issue branch to be the default, e.g. in CLAUDE.md's Commits section or the manage-branch skill, since CLAUDE.md currently says to commit or push only when asked.",
+      "date": "2026-12-31",
+      "session": "fb729bec-20b3-4307-9164-71e5116a013b"
     }
   ],
   "retros": [

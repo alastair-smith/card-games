@@ -4,7 +4,7 @@ import { HandSizeDialog } from '.';
 
 // Each play function leaves the dialog open, to show it
 const meta = {
-  title: 'Yaniv / Hand Size Dialog',
+  title: 'Games / Yaniv / Hand Size Dialog',
   component: HandSizeDialog,
   args: {
     className: 'm-4',

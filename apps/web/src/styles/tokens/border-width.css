@@ -1,0 +1,33 @@
+/**
+ * How thick borders and focus rings are. Use border-thin or border-thick for a
+ * border, with a colour from border-normal, border-muted or border-danger.
+ * Use focus-visible:focus-ring for the ring around the control that has
+ * keyboard focus, so every control shows focus the same way. Lines drawn as
+ * part of a game, such as a playing card's edge, scale with the card instead.
+ */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
+@theme static {
+  /** Quiet lines, such as a divider or the edge of a section. */
+  --border-width-thin: 1px;
+
+  /** The edges of things to press, pick or type in, and of cards and panels. */
+  --border-width-thick: 2px;
+
+  /** How thick the focus ring is. */
+  --focus-ring-width: 4px;
+
+  /** The gap between a control and its focus ring, so the ring shows on any background. */
+  --focus-ring-offset: 2px;
+}
+
+@utility border-thin {
+  @apply border-(length:--border-width-thin);
+}
+
+@utility border-thick {
+  @apply border-(length:--border-width-thick);
+}
+
+@utility focus-ring {
+  @apply outline-hidden ring-(length:--focus-ring-width) ring-focus ring-offset-(length:--focus-ring-offset);
+}

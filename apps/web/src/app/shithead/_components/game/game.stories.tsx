@@ -90,7 +90,7 @@ const handProps = {
 } satisfies ComponentProps<typeof Hand>;
 
 const meta = {
-  title: 'Shithead / Game',
+  title: 'Games / Shithead / Game',
   component: Game,
   parameters: { containerSize: 'fullScreen' },
   args: {

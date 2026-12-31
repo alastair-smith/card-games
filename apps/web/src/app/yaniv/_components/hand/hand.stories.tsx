@@ -7,7 +7,7 @@ import { PLAYER_COLOR_OPTIONS } from '~/utils/player-color';
 import { Hand } from '.';
 
 const meta = {
-  title: 'Yaniv / Hand',
+  title: 'Games / Yaniv / Hand',
   component: Hand,
   parameters: { containerSize: 'fullWidth' },
   args: {

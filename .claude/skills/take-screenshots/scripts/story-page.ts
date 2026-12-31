@@ -55,7 +55,7 @@ export function getStoryUrl(
 ): URL {
   if (!STORY_ID.test(story)) {
     exitWithError(
-      `--story must be a Storybook story ID such as 'yaniv-scorecard--start', not '${story}'.`,
+      `--story must be a Storybook story ID such as 'games-yaniv-scoreboard--first-round', not '${story}'.`,
     );
   }
   const url = new URL('/iframe.html', origin);

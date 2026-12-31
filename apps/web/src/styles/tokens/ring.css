@@ -1,0 +1,8 @@
+/**
+ * Semantic colours for focus rings, used through the ring-* classes. Each one
+ * must be constructed by inheriting a palette colour.
+ */
+@theme static {
+  /** The ring around the control that has keyboard focus. */
+  --ring-color-focus: var(--color-dark-yellow);
+}

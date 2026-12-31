@@ -116,7 +116,7 @@ every story the script lists:
 
 **Yaniv game:** the buttons in a turn, next to the cards.
 
-- [Your turn to play](https://pr-123-card-games-stories.al-smith-dev.workers.dev/?path=/story/yaniv-game--your-turn-to-play)
+- [Your turn to play](https://pr-123-card-games-stories.al-smith-dev.workers.dev/?path=/story/games-yaniv-game--your-turn-to-play)
 ```
 
 ## Check the description

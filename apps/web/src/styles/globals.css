@@ -2,127 +2,44 @@
 
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./tokens/palette.css";
+@import "./tokens/background.css";
+@import "./tokens/text.css";
+@import "./tokens/border.css";
+@import "./tokens/ring.css";
+@import "./tokens/suit.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./tokens/radius.css";
+@import "./tokens/shadow.css";
+@import "./tokens/border-width.css";
+@import "./tokens/layer.css";
+@import "./tokens/animation.css";
+@import "./tokens/breakpoint.css";
+@import "./tokens/icon.css";
 
 @theme {
-  /* base colors */
-  --color-true-white: hsl(0, 100%, 100%);
-  --color-white: hsl(290 25% 95%);
-  --color-slate: hsl(210 33% 18%);
-  --color-dark-green: hsl(157 96% 10%);
-  --color-red: hsl(3 85% 57%);
-  --color-lily-white: hsl(186, 71%, 94%);
-  --color-yellow: hsl(49 90% 62%);
-  --color-blue: hsl(210 70% 60%);
+  /* old names, until components use the classes from tokens/ */
+  --color-main-background: var(--background-color-main);
+  --color-card-background: var(--background-color-surface);
+  --color-highlighted-card-background: var(--background-color-surface-hover);
+  --color-highlighted-playing-card-background: var(--background-color-picked);
+  --color-alt-background: var(--background-color-muted);
+  --color-panel-background: var(--background-color-panel);
+  --color-input-background: var(--background-color-input);
 
-  /* variant colors */
-  --color-light-slate: hsl(from var(--color-slate) h s 40%);
-  --color-lighter-slate: hsl(from var(--color-slate) h s 80%);
-  --color-grey-lily-white: hsl(from var(--color-lily-white) h 20% 30%);
-  --color-dark-yellow: hsl(from var(--color-yellow) h s 50%);
-  --color-dark-white: hsl(199 8% 75%);
-  --color-lifted-green: hsl(from var(--color-dark-green) h 41% 21%);
-  --color-highlight: hsl(from var(--color-blue) h s l / 30%);
+  --color-light-text: var(--foreground-dark);
+  --color-light-text-disabled: var(--foreground-dark-muted);
+  --color-dark-text: var(--foreground-light);
+  --color-dark-text-disabled: var(--foreground-light-muted);
 
-  /* background colors*/
-  --color-main-background: var(--color-dark-green);
-  --color-card-background: var(--color-white);
-  --color-highlighted-card-background: var(--color-dark-white);
-  --color-highlighted-playing-card-background: hsl(48 80% 85%);
-  --color-alt-background: var(--color-grey-lily-white);
-  --color-panel-background: var(--color-lifted-green);
-  --color-input-background: var(--color-lily-white);
+  --color-border: var(--border-dark);
+  --color-ring: var(--ring-color-focus);
 
-  /* text colors*/
-  --color-light-text: var(--color-slate);
-  --color-light-text-disabled: var(--color-light-slate);
-  --color-dark-text: var(--color-white);
-  --color-dark-text-disabled: var(--color-dark-white);
-
-  /* border colors*/
-  --color-border: var(--color-slate);
-  --color-ring: var(--color-dark-yellow);
-
-  /* interaction colors  */
-  --color-primary: var(--color-yellow);
-  --color-primary-disabled: hsl(from var(--color-yellow) h s 90%);
-  --color-secondary: var(--color-lily-white);
-  --color-secondary-disabled: hsl(from var(--color-lily-white) h s 100%);
-  --color-danger: var(--color-red);
-  --color-danger-disabled: hsl(from var(--color-red) h s 90%);
-
-  /* suit colors */
-  --color-spades: hsl(207.86, 43.75%, 12.55%);
-  --color-hearts: hsl(0, 100%, 50%);
-  --color-diamonds: var(--color-hearts);
-  --color-clubs: var(--color-spades);
-  --color-joker-black: var(--color-spades);
-  --color-joker-red: var(--color-hearts);
-
-  --animate-rain: rain 10s linear forwards;
-  --animate-celebration-rain: celebration-rain 6s linear forwards;
-  --animate-reaction-emoji: reaction-emoji 5s ease-out forwards;
-  --animate-pulse-bg: pulse-bg 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-marquee: marquee 10s linear infinite;
-
-  @keyframes rain {
-    0% {
-      transform: translateY(-100%);
-    }
-    100% {
-      transform: translateY(100vh);
-    }
-  }
-
-  @keyframes celebration-rain {
-    0% {
-      transform: translateY(0);
-    }
-    100% {
-      transform: translateY(calc(100dvh + 4rem));
-    }
-  }
-
-  @keyframes pulse-bg {
-    0%,
-    100% {
-      box-shadow: inset 0 0 0 100vmax transparent;
-    }
-    50% {
-      box-shadow: inset 0 0 0 100vmax var(--color-highlight);
-    }
-  }
-
-  @keyframes reaction-emoji {
-    0% {
-      opacity: 0;
-      transform: scale(0.5);
-    }
-    10% {
-      opacity: 1;
-      transform: scale(1.2);
-    }
-    20% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    80% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(0.5);
-    }
-  }
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
+  --color-primary: var(--background-color-action-primary);
+  --color-primary-disabled: var(--background-color-action-primary-disabled);
+  --color-secondary: var(--background-color-action-secondary);
+  --color-secondary-disabled: var(--background-color-action-secondary-disabled);
 }
 
 /* custom classes */

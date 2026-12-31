@@ -1,7 +1,11 @@
 import type { StorybookConfig } from '@storybook/nextjs-vite';
 
 const config: StorybookConfig = {
-  stories: ['./introduction.mdx', '../src/**/*.stories.@(ts|tsx)'],
+  stories: [
+    './introduction.mdx',
+    './tokens/*.mdx',
+    '../src/**/*.stories.@(ts|tsx)',
+  ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   framework: '@storybook/nextjs-vite',
   core: {
@@ -14,7 +18,9 @@ const config: StorybookConfig = {
   features: {
     componentsManifest: true,
   },
-  storySorts: [{ order: ['Introduction'] }],
+  storySorts: [
+    { method: 'alphabetical', order: ['Introduction', 'Tokens', '*'] },
+  ],
 };
 
 export default config;
