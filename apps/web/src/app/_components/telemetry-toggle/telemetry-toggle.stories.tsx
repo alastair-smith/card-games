@@ -5,7 +5,7 @@ import { Card } from '~/components/ui/card';
 import { TelemetryToggleView } from './telemetry-toggle.view';
 
 const meta = {
-  title: 'Non-game pages / Home / Telemetry Toggle',
+  title: 'Non-Game Pages / Home / Telemetry Toggle',
   component: TelemetryToggleView,
   decorators: [
     (Story) => (

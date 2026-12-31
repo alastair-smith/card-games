@@ -4,7 +4,7 @@ import { fn } from 'storybook/test';
 import { About } from './about';
 
 const meta = {
-  title: 'Non-game pages / Home / About',
+  title: 'Non-Game Pages / Home / About',
   component: About,
   decorators: [
     (Story) => (

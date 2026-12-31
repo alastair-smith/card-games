@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { YanivThumbnail } from './yaniv';
 
 const meta = {
-  title: 'Non-game pages / Home / Yaniv Thumbnail',
+  title: 'Non-Game Pages / Home / Yaniv Thumbnail',
   component: YanivThumbnail,
 } satisfies Meta<typeof YanivThumbnail>;
 

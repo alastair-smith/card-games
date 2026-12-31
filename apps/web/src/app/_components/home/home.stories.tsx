@@ -4,7 +4,7 @@ import { fn } from 'storybook/test';
 import { HomeView } from './home.view';
 
 const meta = {
-  title: 'Non-game pages / Home / Home',
+  title: 'Non-Game Pages / Home / Home',
   component: HomeView,
   parameters: { containerSize: 'fullScreen' },
   decorators: [

@@ -3,7 +3,7 @@ import { expect, fn } from 'storybook/test';
 import { JoinGame } from './join-game';
 
 const meta = {
-  title: 'Non-game pages / Home / Join Game',
+  title: 'Non-Game Pages / Home / Join Game',
   component: JoinGame,
   decorators: [
     (Story) => (
