@@ -8,7 +8,7 @@ type DesignSystemLayer = {
   description: string;
   examples: string;
   pages: DocsPage[];
-  widthClassName: string;
+  paddingClassName: string;
 };
 
 const TOKEN_PAGES: DocsPage[] = [
@@ -29,7 +29,7 @@ const LAYERS: DesignSystemLayer[] = [
       'A part of the app or a game, built from base components and layouts. Shared ones live in ~/components, and a game’s own in app/<game>/_components.',
     examples: 'The lobby, a player tag, a game’s hand',
     pages: [],
-    widthClassName: 'w-full',
+    paddingClassName: 'px-[4%] sm:px-[7%]',
   },
   {
     name: 'Base components and layouts',
@@ -37,7 +37,7 @@ const LAYERS: DesignSystemLayer[] = [
       'The building blocks in ~/components/ui, styled only with semantic tokens, and the layouts in ~/components/layout that arrange them on a page.',
     examples: 'Button, Input, Dialog, Card, GameLayout',
     pages: [],
-    widthClassName: 'w-23/25 sm:w-17/20',
+    paddingClassName: 'px-[7%] sm:px-[12%]',
   },
   {
     name: 'Semantic tokens',
@@ -45,7 +45,7 @@ const LAYERS: DesignSystemLayer[] = [
       'Values named by what they’re for, each built from a primitive. Components use these.',
     examples: 'bg-surface, text-body, gap-related, rounded-control, z-overlay',
     pages: TOKEN_PAGES,
-    widthClassName: 'w-21/25 sm:w-7/10',
+    paddingClassName: 'px-[10%] sm:px-[17%]',
   },
   {
     name: 'Primitive tokens',
@@ -53,19 +53,19 @@ const LAYERS: DesignSystemLayer[] = [
       'Raw values with no meaning of their own, which only semantic tokens use.',
     examples: 'The palette, and Tailwind’s spacing step, radii and shadows',
     pages: [{ title: 'Colours', id: 'colours--docs' }],
-    widthClassName: 'w-19/25 sm:w-11/20',
+    paddingClassName: 'px-[13%] sm:px-[23%]',
   },
 ];
 
 export const DesignSystemDiagram = () => (
   <figure className='flex flex-col items-center gap-3 rounded-md bg-main p-4'>
-    <ol className='m-0 flex w-full max-w-3xl list-none flex-col items-center gap-1 p-0'>
+    <ol className='m-0 flex w-full max-w-3xl list-none flex-col bg-panel p-0 [clip-path:polygon(0_0,100%_0,88%_100%,12%_100%)] sm:[clip-path:polygon(0_0,100%_0,78%_100%,22%_100%)]'>
       {LAYERS.map((layer) => (
         <li
           key={layer.name}
           className={cn(
-            'm-0 flex flex-col items-center gap-1 rounded-md border border-white bg-panel p-3 text-center text-sm',
-            layer.widthClassName,
+            'm-0 flex flex-col items-center gap-1 border-white not-first:border-t py-4 text-center text-sm',
+            layer.paddingClassName,
           )}
         >
           <span className='font-semibold text-base'>{layer.name}</span>
