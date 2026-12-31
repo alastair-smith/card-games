@@ -18,7 +18,7 @@ const groups = readTokenGroups({
     /** Panels a shade lighter than the felt. */
     --background-color-panel: var(--color-lifted-green);
     /** Cards and dialogs. */
-    --background-color-card: var(--color-white);
+    --background-color-surface: var(--color-white);
     /** The felt under the scoreboard. */
     --background-color-scoreboard: var(--background-color-main);
   }`,
@@ -33,8 +33,8 @@ describe('filtering colours', () => {
   });
 
   it('finds a colour by its class name', () => {
-    expect(tokenNames(filterTokenGroups(groups, 'bg-card'))).toEqual([
-      '--background-color-card',
+    expect(tokenNames(filterTokenGroups(groups, 'bg-surface'))).toEqual([
+      '--background-color-surface',
     ]);
   });
 

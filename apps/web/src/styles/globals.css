@@ -12,12 +12,10 @@
 @theme {
   /* old names, until components use the classes from tokens/ (#598) */
   --color-main-background: var(--background-color-main);
-  --color-card-background: var(--background-color-card);
-  --color-highlighted-card-background: var(--background-color-highlighted-card);
-  --color-highlighted-playing-card-background: var(
-    --background-color-highlighted-playing-card
-  );
-  --color-alt-background: var(--background-color-alt);
+  --color-card-background: var(--background-color-surface);
+  --color-highlighted-card-background: var(--background-color-surface-hover);
+  --color-highlighted-playing-card-background: var(--background-color-picked);
+  --color-alt-background: var(--background-color-muted);
   --color-panel-background: var(--background-color-panel);
   --color-input-background: var(--background-color-input);
 
@@ -29,10 +27,10 @@
   --color-border: var(--border-dark);
   --color-ring: var(--ring-color-focus);
 
-  --color-primary: var(--background-color-primary);
-  --color-primary-disabled: var(--background-color-primary-disabled);
-  --color-secondary: var(--background-color-secondary);
-  --color-secondary-disabled: var(--background-color-secondary-disabled);
+  --color-primary: var(--background-color-action-primary);
+  --color-primary-disabled: var(--background-color-action-primary-disabled);
+  --color-secondary: var(--background-color-action-secondary);
+  --color-secondary-disabled: var(--background-color-action-secondary-disabled);
   --animate-rain: rain 10s linear forwards;
   --animate-celebration-rain: celebration-rain 6s linear forwards;
   --animate-reaction-emoji: reaction-emoji 5s ease-out forwards;

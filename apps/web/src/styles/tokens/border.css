@@ -6,22 +6,22 @@
  * must be constructed by inheriting a palette colour.
  */
 @theme static {
-  /** Borders on dark backgrounds, such as player tags and tabs. */
+  /** Borders on dark backgrounds. */
   --border-light: var(--color-white);
 
-  /** Borders on light backgrounds, such as cards, inputs, buttons and dialogs. */
+  /** Borders on light backgrounds. */
   --border-dark: var(--color-slate);
 
-  /** Quieter borders on dark backgrounds, such as around the page panel and hands. */
+  /** Quieter borders on dark backgrounds, such as around a section. */
   --border-light-muted: var(--color-faint-white);
 
-  /** Quieter borders on light backgrounds, such as a disabled button. */
+  /** Quieter borders on light backgrounds, such as around a control that can't be used. */
   --border-dark-muted: var(--color-light-slate);
 
   /** Error borders on dark backgrounds. */
   --border-light-danger: var(--color-red);
 
-  /** Error borders on light backgrounds, such as an input with an error. */
+  /** Error borders on light backgrounds. */
   --border-dark-danger: var(--color-red);
 }
 

@@ -13,16 +13,16 @@
   /** Text on light backgrounds. */
   --foreground-dark: var(--color-slate);
 
-  /** Quieter secondary text on dark backgrounds, such as labels and captions. */
+  /** Quieter secondary text on dark backgrounds. */
   --foreground-light-muted: var(--color-dark-white);
 
-  /** Quieter secondary text on light backgrounds, such as labels and captions. */
+  /** Quieter secondary text on light backgrounds. */
   --foreground-dark-muted: var(--color-light-slate);
 
-  /** Errors on dark backgrounds, such as a form field's error message. */
+  /** Errors and warnings on dark backgrounds. */
   --foreground-light-danger: var(--color-red);
 
-  /** Errors on light backgrounds, such as destructive menu items. */
+  /** Errors and warnings on light backgrounds. */
   --foreground-dark-danger: var(--color-red);
 }
 

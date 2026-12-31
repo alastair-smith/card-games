@@ -8,44 +8,44 @@
  * Each one must be constructed by inheriting a palette colour.
  */
 @theme static {
-  /** The felt behind the game table and the home page's game picker. */
+  /** The page background, behind everything else. */
   --background-color-main: var(--color-dark-green);
 
-  /** Surfaces raised above the felt: cards, dialogs, menus, popovers and tooltips. */
-  --background-color-card: var(--color-white);
+  /** Content raised above the page background, such as cards, dialogs and menus. */
+  --background-color-surface: var(--color-white);
 
-  /** The focused item in a dropdown menu. */
-  --background-color-highlighted-card: var(--color-dark-white);
+  /** An item on a surface that's under the pointer or has keyboard focus. */
+  --background-color-surface-hover: var(--color-dark-white);
 
-  /** A playing card that's highlighted or pressed, face up or face down. */
-  --background-color-highlighted-playing-card: var(--color-pale-yellow);
+  /** An item the player has picked, or the game picks out to draw their attention. */
+  --background-color-picked: var(--color-pale-yellow);
 
-  /** Quieter fills: tab lists, switch tracks, skeletons and emoji reactions. */
-  --background-color-alt: var(--color-grey-lily-white);
+  /** A quieter fill on the page background, such as a track, placeholder or group of controls. */
+  --background-color-muted: var(--color-grey-lily-white);
 
-  /** Panels a shade lighter than the felt, such as the page panel. */
+  /** A section a shade lighter than the page background, grouping what's on it. */
   --background-color-panel: var(--color-lifted-green);
 
-  /** Text inputs and choice groups. */
+  /** Somewhere to enter or choose a value. */
   --background-color-input: var(--color-lily-white);
 
-  /** The main action: default buttons, toast actions, checked switches and the checked option in a button group. */
-  --background-color-primary: var(--color-yellow);
+  /** The main action, and controls that are on or chosen. */
+  --background-color-action-primary: var(--color-yellow);
 
-  /** A disabled default button, or a checked button group option that's disabled. */
-  --background-color-primary-disabled: var(--color-faded-yellow);
+  /** The main action, or a chosen control, that can't be used right now. */
+  --background-color-action-primary-disabled: var(--color-faded-yellow);
 
-  /** Secondary buttons. */
-  --background-color-secondary: var(--color-lily-white);
+  /** Other actions beside the main one. */
+  --background-color-action-secondary: var(--color-lily-white);
 
-  /** A disabled secondary button or button group option. */
-  --background-color-secondary-disabled: var(--color-true-white);
+  /** Another action that can't be used right now. */
+  --background-color-action-secondary-disabled: var(--color-true-white);
 
-  /** Danger buttons. */
-  --background-color-danger: var(--color-red);
+  /** An action that removes something or can't be undone. */
+  --background-color-action-danger: var(--color-red);
 
-  /** A disabled danger button. */
-  --background-color-danger-disabled: var(--color-faded-red);
+  /** A danger action that can't be used right now. */
+  --background-color-action-danger-disabled: var(--color-faded-red);
 }
 
 /* Each background sets its normal text colour, and the colours text-normal,
@@ -62,7 +62,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-card {
+@utility bg-surface {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
   --foreground-danger: var(--foreground-dark-danger);
@@ -72,7 +72,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-highlighted-card {
+@utility bg-surface-hover {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
   --foreground-danger: var(--foreground-dark-danger);
@@ -82,7 +82,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-highlighted-playing-card {
+@utility bg-picked {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
   --foreground-danger: var(--foreground-dark-danger);
@@ -92,7 +92,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-alt {
+@utility bg-muted {
   --foreground-normal: var(--foreground-light);
   --foreground-muted: var(--foreground-light-muted);
   --foreground-danger: var(--foreground-light-danger);
@@ -122,7 +122,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-primary {
+@utility bg-action-primary {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
   --foreground-danger: var(--foreground-dark-danger);
@@ -132,7 +132,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-primary-disabled {
+@utility bg-action-primary-disabled {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
   --foreground-danger: var(--foreground-dark-danger);
@@ -142,7 +142,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-secondary {
+@utility bg-action-secondary {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
   --foreground-danger: var(--foreground-dark-danger);
@@ -152,7 +152,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-secondary-disabled {
+@utility bg-action-secondary-disabled {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
   --foreground-danger: var(--foreground-dark-danger);
@@ -162,7 +162,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-danger {
+@utility bg-action-danger {
   --foreground-normal: var(--foreground-light);
   --foreground-muted: var(--foreground-light-muted);
   --foreground-danger: var(--foreground-light-danger);
@@ -172,7 +172,7 @@
   color: var(--foreground-normal);
 }
 
-@utility bg-danger-disabled {
+@utility bg-action-danger-disabled {
   --foreground-normal: var(--foreground-dark);
   --foreground-muted: var(--foreground-dark-muted);
   --foreground-danger: var(--foreground-dark-danger);

@@ -17,7 +17,7 @@ const groups = readTokenGroups({
     /** The felt behind the game table. */
     --background-color-main: var(--color-dark-green);
     /** Cards and dialogs. */
-    --background-color-card: var(--color-white);
+    --background-color-surface: var(--color-white);
   }`,
 });
 
@@ -40,7 +40,7 @@ describe('colour tokens', () => {
       target: { value: 'dialogs' },
     });
 
-    expect(screen.getByText('bg-card')).toBeInTheDocument();
+    expect(screen.getByText('bg-surface')).toBeInTheDocument();
     expect(screen.queryByText('bg-main')).not.toBeInTheDocument();
     expect(
       screen.queryByRole('heading', { name: 'palette' }),
@@ -69,15 +69,15 @@ describe('colour tokens', () => {
 
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Show --background-color-card and the colours inheriting it',
+        name: 'Show --background-color-surface and the colours inheriting it',
       }),
     );
 
     expect(screen.getByLabelText('Search colours')).toHaveValue(
-      '--background-color-card',
+      '--background-color-surface',
     );
     expect(screen.getAllByRole('term').map((term) => term.textContent)).toEqual(
-      ['bg-card'],
+      ['bg-surface'],
     );
   });
 
@@ -138,7 +138,7 @@ describe('colour tokens', () => {
     render(<ColourTokens groups={groups} />);
 
     expect(screen.getAllByRole('term').map((term) => term.textContent)).toEqual(
-      ['--color-dark-green', '--color-white', 'bg-main', 'bg-card'],
+      ['--color-dark-green', '--color-white', 'bg-main', 'bg-surface'],
     );
   });
 
