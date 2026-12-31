@@ -1,0 +1,13 @@
+/**
+ * How big icons are, used through the size-* classes, such as size-icon. The
+ * icons come from Lucide. An icon inside a line of text sizes itself in em
+ * instead, so it grows with the text. Each one is a number of Tailwind's
+ * --spacing steps.
+ */
+@theme static {
+  /** An icon beside text in a control, such as a button or a menu item. */
+  --spacing-icon: calc(var(--spacing) * 4);
+
+  /** An icon on its own, such as in a button with no text or beside a status. */
+  --spacing-icon-large: calc(var(--spacing) * 5);
+}

@@ -9,7 +9,15 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: ['caption', 'label', 'body', 'heading', 'title', 'display', 'hero'],
       font: ['body', 'display', 'accent'],
-      spacing: ['tight', 'related', 'group', 'panel', 'section'],
+      spacing: [
+        'tight',
+        'related',
+        'group',
+        'panel',
+        'section',
+        'icon',
+        'icon-large',
+      ],
       radius: ['tag', 'control', 'panel'],
       shadow: ['raised', 'floating'],
       'drop-shadow': ['hard'],

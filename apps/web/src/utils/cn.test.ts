@@ -23,6 +23,10 @@ describe('cn', () => {
     expect(cn('gap-related', 'gap-2')).toBe('gap-2');
   });
 
+  it('keeps the later of two icon sizes', () => {
+    expect(cn('size-4', 'size-icon-large')).toBe('size-icon-large');
+  });
+
   it('keeps the later of two corner radii', () => {
     expect(cn('rounded-md', 'rounded-control')).toBe('rounded-control');
   });

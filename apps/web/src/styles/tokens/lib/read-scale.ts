@@ -87,6 +87,12 @@ export const SCALE_FILES: ScaleFile[] = [
     isLength: true,
     isBuiltFromVariables: false,
   },
+  {
+    name: 'icon',
+    namespaces: [{ namespace: '--spacing-', classNames: ['size-*'] }],
+    isLength: true,
+    isBuiltFromVariables: true,
+  },
 ];
 
 const scaleSources = import.meta.glob<string>('../*.css', {
