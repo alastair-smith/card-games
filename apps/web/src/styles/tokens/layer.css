@@ -3,6 +3,7 @@
  * z-overlay. Pick one by what the thing has to cover. Anything else stays in
  * the page's normal order, which needs no class.
  */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
 @theme static {
   /** Something lifted above its neighbours, such as an item being dragged. */
   --layer-raised: 10;

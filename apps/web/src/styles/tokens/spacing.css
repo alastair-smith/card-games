@@ -5,6 +5,7 @@
  * between them. Each one is a number of Tailwind's --spacing steps. The sizes
  * of things, such as icons or playing cards, aren't spacing.
  */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
 @theme static {
   /** Between the parts of one small thing, such as an icon and its label. */
   --spacing-tight: calc(var(--spacing) * 1);

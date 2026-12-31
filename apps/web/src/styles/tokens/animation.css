@@ -6,6 +6,7 @@
  * tw-animate-css's animate-in and animate-out with a duration from here, and
  * Tailwind's animate-spin for something loading.
  */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
 @theme static {
   /** Something that changes in place, such as a hover colour, a button pressing in or an arrow turning. */
   --transition-duration-quick: 200ms;

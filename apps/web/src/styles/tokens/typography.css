@@ -5,6 +5,7 @@
  * typeface for a kind of text, loaded in styles/fonts.ts. Things that scale
  * with their font size rather than UI text use Tailwind's own sizes instead.
  */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
 @source inline("text-{caption,label,body,heading,title,display,hero}");
 @theme static {
   /** Text people read: paragraphs, descriptions and most of the page. */

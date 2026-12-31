@@ -4,6 +4,7 @@
  * instead, so it grows with the text. Each one is a number of Tailwind's
  * --spacing steps.
  */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
 @theme static {
   /** An icon beside text in a control, such as a button or a menu item. */
   --spacing-icon: calc(var(--spacing) * 4);

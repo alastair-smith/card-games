@@ -4,6 +4,7 @@
  * what the thing is: bigger things get rounder corners. Use rounded-full for
  * pills and circles. Each one is built from one of Tailwind's radii.
  */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
 @theme static {
   /** Small things, such as a tag, a badge or a mini card. */
   --radius-tag: var(--radius-sm);

@@ -4,6 +4,7 @@
  * behind it. Each one is built from one of Tailwind's shadows, or from a
  * border colour.
  */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
 @theme static {
   /** Something lifted a little off the surface it's on, such as the chosen tab or a switch's thumb. */
   --shadow-raised: var(--shadow-sm);

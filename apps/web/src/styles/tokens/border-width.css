@@ -5,6 +5,7 @@
  * keyboard focus, so every control shows focus the same way. Lines drawn as
  * part of a game, such as a playing card's edge, scale with the card instead.
  */
+/* Add, rename or remove a token's name in twMerge in apps/web/src/utils/cn.ts too */
 @theme static {
   /** Quiet lines, such as a divider or the edge of a section. */
   --border-width-thin: 1px;

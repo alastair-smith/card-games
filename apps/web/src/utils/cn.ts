@@ -1,7 +1,8 @@
 import { type ClassValue, clsx } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
-// The token names in styles/tokens/. Without these, tailwind-merge takes
+// The token names in styles/tokens/, kept in step by hand, as the app's
+// bundler can't read the CSS files. Without these, tailwind-merge takes
 // text-body for a colour and drops it beside text-muted, and can't tell
 // p-panel and p-4 apart
 const twMerge = extendTailwindMerge({
