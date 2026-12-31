@@ -43,21 +43,8 @@ const preview: Preview = {
     interactions: { disable: true },
     options: {
       storySort: {
-        order: [
-          'Introduction',
-          'Tokens',
-          [
-            'Colours',
-            'Typeface',
-            'Spacing',
-            'Corners and shadows',
-            'Borders and layers',
-            'Animations',
-            'Breakpoints',
-            'Icons',
-          ],
-          '*',
-        ],
+        method: 'alphabetical',
+        order: ['Introduction', 'Tokens', '*'],
       },
     },
   },
