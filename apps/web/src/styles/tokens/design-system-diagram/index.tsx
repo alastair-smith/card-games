@@ -1,5 +1,5 @@
-import { ArrowUpIcon } from 'lucide-react';
 import { Link } from '~/components/ui/link';
+import { cn } from '~/utils/cn';
 
 type DocsPage = { title: string; id: string };
 
@@ -8,6 +8,7 @@ type DesignSystemLayer = {
   description: string;
   examples: string;
   pages: DocsPage[];
+  widthClassName: string;
 };
 
 const TOKEN_PAGES: DocsPage[] = [
@@ -28,6 +29,7 @@ const LAYERS: DesignSystemLayer[] = [
       'A part of the app or a game, built from base components and layouts. Shared ones live in ~/components, and a game’s own in app/<game>/_components.',
     examples: 'The lobby, a player tag, a game’s hand',
     pages: [],
+    widthClassName: 'w-19/25 sm:w-11/20',
   },
   {
     name: 'Base components and layouts',
@@ -35,6 +37,7 @@ const LAYERS: DesignSystemLayer[] = [
       'The building blocks in ~/components/ui, styled only with semantic tokens, and the layouts in ~/components/layout that arrange them on a page.',
     examples: 'Button, Input, Dialog, Card, GameLayout',
     pages: [],
+    widthClassName: 'w-21/25 sm:w-7/10',
   },
   {
     name: 'Semantic tokens',
@@ -42,6 +45,7 @@ const LAYERS: DesignSystemLayer[] = [
       'Values named by what they’re for, each built from a primitive. Components use these.',
     examples: 'bg-surface, text-body, gap-related, rounded-control, z-overlay',
     pages: TOKEN_PAGES,
+    widthClassName: 'w-23/25 sm:w-17/20',
   },
   {
     name: 'Primitive tokens',
@@ -49,46 +53,42 @@ const LAYERS: DesignSystemLayer[] = [
       'Raw values with no meaning of their own, which only semantic tokens use.',
     examples: 'The palette, and Tailwind’s spacing step, radii and shadows',
     pages: [{ title: 'Colours', id: 'colours--docs' }],
+    widthClassName: 'w-full',
   },
 ];
 
 export const DesignSystemDiagram = () => (
-  <figure className='flex flex-col items-center gap-2 rounded-md bg-main p-4'>
-    <ol className='m-0 flex w-full list-none flex-col items-center gap-2 p-0'>
-      {LAYERS.map((layer, index) => (
+  <figure className='flex flex-col items-center gap-3 rounded-md bg-main p-4'>
+    <ol className='m-0 flex w-full max-w-3xl list-none flex-col items-center gap-1 p-0'>
+      {LAYERS.map((layer) => (
         <li
           key={layer.name}
-          className='m-0 flex w-full max-w-2xl flex-col items-center gap-2 p-0'
-        >
-          {index > 0 && (
-            <ArrowUpIcon
-              aria-hidden
-              className='size-icon-large shrink-0 text-muted'
-            />
+          className={cn(
+            'm-0 flex flex-col items-center gap-1 rounded-md border border-white bg-panel p-3 text-center text-sm',
+            layer.widthClassName,
           )}
-          <div className='flex w-full flex-col gap-1 rounded-md border border-white bg-panel p-3 text-sm'>
-            <span className='font-semibold text-base'>{layer.name}</span>
-            <span>{layer.description}</span>
-            <span className='text-muted'>Such as: {layer.examples}</span>
-            {layer.pages.length > 0 && (
-              <span className='flex flex-wrap gap-x-3 gap-y-1'>
-                {layer.pages.map((page) => (
-                  <Link
-                    key={page.id}
-                    href={`/?path=/docs/${page.id}`}
-                    target='_top'
-                  >
-                    {page.title}
-                  </Link>
-                ))}
-              </span>
-            )}
-          </div>
+        >
+          <span className='font-semibold text-base'>{layer.name}</span>
+          <span>{layer.description}</span>
+          <span className='text-muted'>Such as: {layer.examples}</span>
+          {layer.pages.length > 0 && (
+            <span className='flex flex-wrap justify-center gap-x-3 gap-y-1'>
+              {layer.pages.map((page) => (
+                <Link
+                  key={page.id}
+                  href={`/?path=/docs/${page.id}`}
+                  target='_top'
+                >
+                  {page.title}
+                </Link>
+              ))}
+            </span>
+          )}
         </li>
       ))}
     </ol>
     <figcaption className='text-muted text-sm'>
-      Each layer is built from the layers below it.
+      Each layer is built on the layers below it.
     </figcaption>
   </figure>
 );
