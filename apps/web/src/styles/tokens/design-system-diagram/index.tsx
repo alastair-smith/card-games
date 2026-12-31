@@ -29,7 +29,7 @@ const LAYERS: DesignSystemLayer[] = [
       'A part of the app or a game, built from base components and layouts. Shared ones live in ~/components, and a game’s own in app/<game>/_components.',
     examples: 'The lobby, a player tag, a game’s hand',
     pages: [],
-    widthClassName: 'w-19/25 sm:w-11/20',
+    widthClassName: 'w-full',
   },
   {
     name: 'Base components and layouts',
@@ -37,7 +37,7 @@ const LAYERS: DesignSystemLayer[] = [
       'The building blocks in ~/components/ui, styled only with semantic tokens, and the layouts in ~/components/layout that arrange them on a page.',
     examples: 'Button, Input, Dialog, Card, GameLayout',
     pages: [],
-    widthClassName: 'w-21/25 sm:w-7/10',
+    widthClassName: 'w-23/25 sm:w-17/20',
   },
   {
     name: 'Semantic tokens',
@@ -45,7 +45,7 @@ const LAYERS: DesignSystemLayer[] = [
       'Values named by what they’re for, each built from a primitive. Components use these.',
     examples: 'bg-surface, text-body, gap-related, rounded-control, z-overlay',
     pages: TOKEN_PAGES,
-    widthClassName: 'w-23/25 sm:w-17/20',
+    widthClassName: 'w-21/25 sm:w-7/10',
   },
   {
     name: 'Primitive tokens',
@@ -53,7 +53,7 @@ const LAYERS: DesignSystemLayer[] = [
       'Raw values with no meaning of their own, which only semantic tokens use.',
     examples: 'The palette, and Tailwind’s spacing step, radii and shadows',
     pages: [{ title: 'Colours', id: 'colours--docs' }],
-    widthClassName: 'w-full',
+    widthClassName: 'w-19/25 sm:w-11/20',
   },
 ];
 
