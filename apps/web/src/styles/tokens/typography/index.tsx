@@ -5,6 +5,7 @@ import {
   readTypography,
   type Typography,
 } from '~/styles/tokens/lib/read-typography';
+import { reactionEmojiSchema } from '~/types/game';
 import { cn } from '~/utils/cn';
 
 export const FONT_SIZES = [
@@ -20,6 +21,8 @@ export const FONT_SIZES = [
 ] as const;
 
 const DEFAULT_SAMPLE_TEXT = 'Sphinx of black quartz, judge my vow!';
+
+const EMOJI_SAMPLE = reactionEmojiSchema.options.join(' ');
 
 const SampleCard = ({
   name,
@@ -171,8 +174,22 @@ export const TypographyTokens = ({
       </Section>
 
       <Section
+        title='Emojis'
+        description='The reaction emoji in each font. A font without emoji falls back to the device’s emoji font, so a font that has its own would show here.'
+      >
+        <dl className='flex flex-col gap-3'>
+          <SampleCard
+            name='text-2xl'
+            sampleClassName='text-2xl'
+            sampleText={EMOJI_SAMPLE}
+            fontClassNames={fontClassNames}
+          />
+        </dl>
+      </Section>
+
+      <Section
         title='Sizes'
-        description="Tailwind's own sizes, shown here in each font, for game components and emoji that scale with their font size, such as playing cards and hands."
+        description="Tailwind's own sizes, shown here in each font, for things that scale with their font size rather than UI text."
       >
         <dl className='flex flex-col gap-3'>
           {FONT_SIZES.map((fontSize) => (

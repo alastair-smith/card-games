@@ -2,8 +2,8 @@
  * The fonts and text styles for UI text. Each text-* style sets a size, line
  * height and, for headings, a weight that belong together, so pick the style
  * for what the text is rather than a size. Each font-* class picks the
- * typeface for a kind of text, loaded in styles/fonts.ts. Game components and
- * emoji that scale with their font size use Tailwind's own sizes instead.
+ * typeface for a kind of text, loaded in styles/fonts.ts. Things that scale
+ * with their font size rather than UI text use Tailwind's own sizes instead.
  */
 @source inline("text-{caption,label,body,heading,title,display,hero}");
 @theme static {
@@ -13,7 +13,7 @@
   /** Big titles. */
   --font-display: var(--font-permanent-marker), var(--font-sans);
 
-  /** Text with personality, such as game codes, scores and calls like Yaniv!. */
+  /** Short text with personality, such as a code, a score or a shout. */
   --font-accent: var(--font-permanent-marker), var(--font-sans);
 
   --default-font-family: var(--font-body);
@@ -40,12 +40,12 @@
   --text-title--line-height: calc(2 / 1.5);
   --text-title--font-weight: 600;
 
-  /** Large text read at a glance, such as a score or a game code. */
+  /** Large text read at a glance, such as a number or a code. */
   --text-display: 2.25rem;
   --text-display--line-height: 1;
   --text-display--font-weight: 800;
 
-  /** The biggest text on a hero page, such as a game's name, a few words at most. It grows with the screen width. */
+  /** The biggest text on a hero page, a few words at most. It grows with the screen width. */
   --text-hero: clamp(3rem, 12vw, 6rem);
   --text-hero--line-height: 1;
   --text-hero--font-weight: 400;

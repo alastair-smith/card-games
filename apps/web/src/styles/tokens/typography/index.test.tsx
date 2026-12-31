@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { parseTypography } from '~/styles/tokens/lib/read-typography';
+import { reactionEmojiSchema } from '~/types/game';
 import { FONT_SIZES, TypographyTokens } from '.';
 
 const typography = parseTypography(`/** Fonts and text styles. */
@@ -22,7 +23,7 @@ describe('TypographyTokens', () => {
     render(<TypographyTokens typography={typography} />);
 
     expect(screen.getAllByRole('term').map((term) => term.textContent)).toEqual(
-      ['font-body', 'font-display', 'text-body', ...FONT_SIZES].map(
+      ['font-body', 'font-display', 'text-body', 'text-2xl', ...FONT_SIZES].map(
         (className) => expect.stringContaining(className),
       ),
     );
@@ -40,6 +41,16 @@ describe('TypographyTokens', () => {
     ).toEqual(['font-body', 'font-display']);
     expect(
       within(textStyles).getAllByText('Sphinx of black quartz, judge my vow!'),
+    ).toHaveLength(fontCount);
+  });
+
+  it('shows the reaction emoji in each font', () => {
+    render(<TypographyTokens typography={typography} />);
+
+    const emojis = screen.getByRole('region', { name: 'Emojis' });
+
+    expect(
+      within(emojis).getAllByText(reactionEmojiSchema.options.join(' ')),
     ).toHaveLength(fontCount);
   });
 
