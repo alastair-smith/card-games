@@ -41,12 +41,6 @@ const preview: Preview = {
       test: 'todo',
     },
     interactions: { disable: true },
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        order: ['Introduction', 'Tokens', '*'],
-      },
-    },
   },
   decorators: [
     (Story, { viewMode, parameters }) => {
