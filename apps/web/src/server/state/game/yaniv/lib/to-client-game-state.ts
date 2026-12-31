@@ -33,9 +33,7 @@ type ClientLobbyGameState = {
 };
 
 export type ClientGameState =
-  | ClientInProgressGameState
-  | ClientFinishedGameState
-  | ClientLobbyGameState;
+  ClientInProgressGameState | ClientFinishedGameState | ClientLobbyGameState;
 
 type ActiveGameState = Extract<
   GameState,
