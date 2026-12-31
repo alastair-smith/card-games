@@ -56,8 +56,6 @@ const preview: Preview = {
             'Breakpoints',
             'Icons',
           ],
-          'Games',
-          ['Shared', 'Yaniv', 'Shithead'],
           '*',
         ],
       },
