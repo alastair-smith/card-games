@@ -1,0 +1,52 @@
+/**
+ * The fonts and text styles for UI text. Each text-* style sets a size, line
+ * height and, for headings, a weight that belong together, so pick the style
+ * for what the text is rather than a size. Each font-* class picks the
+ * typeface for a kind of text, loaded in styles/fonts.ts. Game components and
+ * emoji that scale with their font size use Tailwind's own sizes instead.
+ */
+@source inline("text-{caption,label,body,heading,title,display,hero}");
+@theme static {
+  /** Text people read: paragraphs, descriptions and most of the page. */
+  --font-body: var(--font-inclusive-sans), var(--font-sans);
+
+  /** Big titles. */
+  --font-display: var(--font-permanent-marker), var(--font-sans);
+
+  /** Text with personality, such as game codes, scores and calls like Yaniv!. */
+  --font-accent: var(--font-permanent-marker), var(--font-sans);
+
+  --default-font-family: var(--font-body);
+
+  /** Small print beside other text, such as a hint or a count. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: calc(1 / 0.75);
+
+  /** Short text on controls and beside fields, such as buttons, labels and menu items. */
+  --text-label: 0.875rem;
+  --text-label--line-height: calc(1.25 / 0.875);
+
+  /** Running text, such as paragraphs and descriptions. */
+  --text-body: 1rem;
+  --text-body--line-height: calc(1.5 / 1);
+
+  /** A heading that starts a section. */
+  --text-heading: 1.25rem;
+  --text-heading--line-height: calc(1.75 / 1.25);
+  --text-heading--font-weight: 600;
+
+  /** The title of a page, dialog or card. */
+  --text-title: 1.5rem;
+  --text-title--line-height: calc(2 / 1.5);
+  --text-title--font-weight: 600;
+
+  /** Large text read at a glance, such as a score or a game code. */
+  --text-display: 2.25rem;
+  --text-display--line-height: 1;
+  --text-display--font-weight: 800;
+
+  /** The biggest text on a hero page, such as a game's name, a few words at most. It grows with the screen width. */
+  --text-hero: clamp(3rem, 12vw, 6rem);
+  --text-hero--line-height: 1;
+  --text-hero--font-weight: 400;
+}

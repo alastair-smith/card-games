@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '~/styles/globals.css';
 import 'sonner/dist/styles.css'; // required as lib-injected styles are blocked by CSP
 import { Toaster } from '~/components/ui/toast';
+import { fontVariables } from '~/styles/fonts';
 import { TelemetryProvider } from '~/telemetry/provider';
 import { TRPCReactProvider } from '~/trpc/react';
 
@@ -48,7 +49,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang='en'>
+    <html lang='en' className={fontVariables}>
       <body className='bg-dark-green background-noise text-dark-text'>
         <TelemetryProvider />
         <TRPCReactProvider>{children}</TRPCReactProvider>

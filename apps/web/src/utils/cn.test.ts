@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { cn } from './cn';
+
+describe('cn', () => {
+  it('keeps a text style beside a text colour', () => {
+    expect(cn('text-body', 'text-muted')).toBe('text-body text-muted');
+  });
+
+  it('keeps the later of two text styles', () => {
+    expect(cn('text-body', 'text-title')).toBe('text-title');
+  });
+
+  it('keeps a font beside a font weight', () => {
+    expect(cn('font-display', 'font-bold')).toBe('font-display font-bold');
+  });
+
+  it('keeps the later of two fonts', () => {
+    expect(cn('font-display', 'font-accent')).toBe('font-accent');
+  });
+});

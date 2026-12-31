@@ -7,7 +7,10 @@ import { parseTokenFile, readTokenGroups, TOKEN_FILES } from './read-tokens';
 const tokensFolder = path.join(import.meta.dirname, '..');
 const tokenFiles = Object.fromEntries(
   readdirSync(tokensFolder)
-    .filter((fileName) => fileName.endsWith('.css'))
+    // typography.css has its own reader
+    .filter(
+      (fileName) => fileName.endsWith('.css') && fileName !== 'typography.css',
+    )
     .map((fileName) => [
       `../${fileName}`,
       readFileSync(path.join(tokensFolder, fileName), 'utf8'),
