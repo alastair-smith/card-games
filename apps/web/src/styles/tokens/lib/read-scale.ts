@@ -71,6 +71,15 @@ export const SCALE_FILES: ScaleFile[] = [
     isLength: false,
     isBuiltFromVariables: false,
   },
+  {
+    name: 'animation',
+    namespaces: [
+      { namespace: '--transition-duration-', classPrefixes: ['duration-'] },
+      { namespace: '--animate-', classPrefixes: ['animate-'] },
+    ],
+    isLength: false,
+    isBuiltFromVariables: false,
+  },
 ];
 
 const scaleSources = import.meta.glob<string>('../*.css', {

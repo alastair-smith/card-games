@@ -1,0 +1,78 @@
+/**
+ * Movement: duration-* classes for how long a transition takes, and animate-*
+ * classes for animations. Put each one behind motion-safe:, so players who've
+ * asked for less motion don't get it. Pick a duration by how far the thing
+ * moves. For things that come and go, such as dialogs and menus, use
+ * tw-animate-css's animate-in and animate-out with a duration from here, and
+ * Tailwind's animate-spin for something loading.
+ */
+@theme static {
+  /** Something that changes in place, such as a hover colour, a button pressing in or an arrow turning. */
+  --transition-duration-quick: 200ms;
+
+  /** Something that comes, goes or moves across the screen, such as a dialog opening or a card sliding. */
+  --transition-duration-moving: 300ms;
+
+  /** Things falling from the top of the screen to the bottom, such as emoji raining down. */
+  --animate-celebration-rain: celebration-rain 6s linear forwards;
+
+  /** Something popping up, staying a few seconds, then shrinking away. */
+  --animate-reaction-emoji: reaction-emoji 5s ease-out forwards;
+
+  /** A background pulsing in the highlight colour, to draw the eye to something the player can act on. */
+  --animate-pulse-bg: pulse-bg 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  /** Text scrolling sideways in a loop, for a short message that has to stand out. */
+  --animate-marquee: marquee 10s linear infinite;
+
+  @keyframes celebration-rain {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(calc(100dvh + 4rem));
+    }
+  }
+
+  @keyframes reaction-emoji {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    10% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    20% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    80% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+
+  @keyframes pulse-bg {
+    0%,
+    100% {
+      box-shadow: inset 0 0 0 100vmax transparent;
+    }
+    50% {
+      box-shadow: inset 0 0 0 100vmax var(--color-highlight);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}

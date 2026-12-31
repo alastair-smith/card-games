@@ -13,10 +13,12 @@ const twMerge = extendTailwindMerge({
       radius: ['tag', 'control', 'panel'],
       shadow: ['raised', 'floating'],
       'drop-shadow': ['hard'],
+      animate: ['celebration-rain', 'reaction-emoji', 'pulse-bg', 'marquee'],
     },
     classGroups: {
       'border-w': [{ border: ['thin', 'thick'] }],
       z: [{ z: ['raised', 'above', 'overlay'] }],
+      duration: [{ duration: ['quick', 'moving'] }],
     },
   },
 });

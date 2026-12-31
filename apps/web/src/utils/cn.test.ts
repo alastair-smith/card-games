@@ -41,6 +41,14 @@ describe('cn', () => {
     expect(cn('z-50', 'z-overlay')).toBe('z-overlay');
   });
 
+  it('keeps the later of two durations', () => {
+    expect(cn('duration-300', 'duration-quick')).toBe('duration-quick');
+  });
+
+  it('keeps the later of two animations', () => {
+    expect(cn('animate-spin', 'animate-pulse-bg')).toBe('animate-pulse-bg');
+  });
+
   it('keeps the later of two shadows', () => {
     expect(cn('shadow-lg', 'shadow-floating')).toBe('shadow-floating');
     expect(cn('drop-shadow', 'drop-shadow-hard')).toBe('drop-shadow-hard');
