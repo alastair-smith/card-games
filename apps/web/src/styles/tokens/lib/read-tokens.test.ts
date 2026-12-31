@@ -1,15 +1,19 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { SCALE_FILES } from './read-scale';
 import { parseTokenFile, readTokenGroups, TOKEN_FILES } from './read-tokens';
 
 // Vitest replaces CSS imports with empty strings, so read the files from disk
 const tokensFolder = path.join(import.meta.dirname, '..');
 const tokenFiles = Object.fromEntries(
   readdirSync(tokensFolder)
-    // typography.css has its own reader
+    // The other files have their own readers
     .filter(
-      (fileName) => fileName.endsWith('.css') && fileName !== 'typography.css',
+      (fileName) =>
+        fileName.endsWith('.css') &&
+        fileName !== 'typography.css' &&
+        !SCALE_FILES.some((scaleFile) => fileName === `${scaleFile.name}.css`),
     )
     .map((fileName) => [
       `../${fileName}`,

@@ -1,4 +1,5 @@
-import postcss, { type Comment } from 'postcss';
+import postcss from 'postcss';
+import { commentText } from './comment-text';
 
 const typographySources = import.meta.glob<string>('../typography.css', {
   query: '?raw',
@@ -31,13 +32,6 @@ const FONT_PREFIX = '--font-';
 const TEXT_PREFIX = '--text-';
 const LINE_HEIGHT_SUFFIX = '--line-height';
 const FONT_WEIGHT_SUFFIX = '--font-weight';
-
-const commentText = (comment: Comment) =>
-  comment.text
-    .split('\n')
-    .map((line) => line.replace(/^\s*\*\s?/, ''))
-    .join(' ')
-    .trim();
 
 export const parseTypography = (source: string): Typography => {
   const root = postcss.parse(source);

@@ -9,6 +9,7 @@
 @import "./tokens/ring.css";
 @import "./tokens/suit.css";
 @import "./tokens/typography.css";
+@import "./tokens/spacing.css";
 
 @theme {
   /* old names, until components use the classes from tokens/ (#598) */

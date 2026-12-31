@@ -17,4 +17,9 @@ describe('cn', () => {
   it('keeps the later of two fonts', () => {
     expect(cn('font-display', 'font-accent')).toBe('font-accent');
   });
+
+  it('keeps the later of two spacings', () => {
+    expect(cn('p-4', 'p-panel')).toBe('p-panel');
+    expect(cn('gap-related', 'gap-2')).toBe('gap-2');
+  });
 });

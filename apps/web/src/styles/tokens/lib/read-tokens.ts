@@ -1,4 +1,5 @@
-import postcss, { type Comment } from 'postcss';
+import postcss from 'postcss';
+import { commentText } from './comment-text';
 
 export type Token = {
   name: string;
@@ -78,13 +79,6 @@ const tokenFileSources = import.meta.glob<string>('../*.css', {
   import: 'default',
   eager: true,
 });
-
-const commentText = (comment: Comment) =>
-  comment.text
-    .split('\n')
-    .map((line) => line.replace(/^\s*\*\s?/, ''))
-    .join(' ')
-    .trim();
 
 export const parseTokenFile = (
   source: string,
