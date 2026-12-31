@@ -51,12 +51,6 @@ export const PlayerColours = ({
     aria-label='Player colours'
     className='flex flex-col gap-3 rounded-md bg-main p-4'
   >
-    <p>
-      Players pick one of these as their colour. Each card shows the colour with
-      white outlined text, as a player's name sits on it, then its highlight: a
-      lighter, see-through version for marking things in the player's colour on
-      the felt.
-    </p>
     <ColourWheel
       colours={colours.map((colour) => ({
         name: colour.name,
