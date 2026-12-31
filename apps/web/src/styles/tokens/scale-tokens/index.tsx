@@ -10,12 +10,13 @@ const ScaleTokenCard = ({
   isLength: boolean;
   sample: ReactNode;
 }) => {
-  const lengthProbeRef = useRef<HTMLSpanElement>(null);
+  const lengthBarRef = useRef<HTMLSpanElement>(null);
   const [pixels, setPixels] = useState<number>();
 
+  // Reads the bar's full width even where the card cuts it off
   useEffect(() => {
-    if (!lengthProbeRef.current) return;
-    setPixels(lengthProbeRef.current.getBoundingClientRect().width);
+    if (!lengthBarRef.current) return;
+    setPixels(lengthBarRef.current.getBoundingClientRect().width);
   }, []);
 
   return (
@@ -31,19 +32,20 @@ const ScaleTokenCard = ({
       </dt>
       {token.usage && <dd>{token.usage}</dd>}
       {sample && <dd className='py-1'>{sample}</dd>}
+      {isLength && (
+        <dd aria-hidden className='overflow-hidden'>
+          <span
+            ref={lengthBarRef}
+            className='block h-2 rounded-full bg-white'
+            style={{ width: `var(${token.name})` }}
+          />
+        </dd>
+      )}
       <dd className='text-muted text-xs'>
         <code>{token.value}</code>
         {pixels !== undefined &&
           token.value !== `${pixels}px` &&
           ` = ${pixels}px`}
-        {isLength && (
-          <span
-            ref={lengthProbeRef}
-            aria-hidden
-            className='invisible absolute h-0'
-            style={{ width: `var(${token.name})` }}
-          />
-        )}
       </dd>
     </div>
   );
