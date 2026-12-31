@@ -68,7 +68,12 @@ describe('reading a scale', () => {
     it('only holds variables in its namespaces', () => {
       expect(
         scale.tokens
-          .filter((token) => token.classNames.length === 0)
+          .filter(
+            (token) =>
+              !file.namespaces.some(({ namespace }) =>
+                token.name.startsWith(namespace),
+              ),
+          )
           .map((token) => token.name),
       ).toEqual([]);
     });

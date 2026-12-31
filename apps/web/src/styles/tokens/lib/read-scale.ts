@@ -55,6 +55,22 @@ export const SCALE_FILES: ScaleFile[] = [
     isLength: false,
     isBuiltFromVariables: true,
   },
+  {
+    name: 'border-width',
+    namespaces: [
+      { namespace: '--border-width-', classPrefixes: ['border-'] },
+      // Both feed the one focus-ring class
+      { namespace: '--focus-ring-', classPrefixes: [] },
+    ],
+    isLength: true,
+    isBuiltFromVariables: false,
+  },
+  {
+    name: 'layer',
+    namespaces: [{ namespace: '--layer-', classPrefixes: ['z-'] }],
+    isLength: false,
+    isBuiltFromVariables: false,
+  },
 ];
 
 const scaleSources = import.meta.glob<string>('../*.css', {

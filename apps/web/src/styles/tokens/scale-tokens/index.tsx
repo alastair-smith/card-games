@@ -33,7 +33,9 @@ const ScaleTokenCard = ({
       {sample && <dd className='py-1'>{sample}</dd>}
       <dd className='text-muted text-xs'>
         <code>{token.value}</code>
-        {pixels !== undefined && ` = ${pixels}px`}
+        {pixels !== undefined &&
+          token.value !== `${pixels}px` &&
+          ` = ${pixels}px`}
         {isLength && (
           <span
             ref={lengthProbeRef}

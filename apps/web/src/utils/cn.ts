@@ -14,6 +14,10 @@ const twMerge = extendTailwindMerge({
       shadow: ['raised', 'floating'],
       'drop-shadow': ['hard'],
     },
+    classGroups: {
+      'border-w': [{ border: ['thin', 'thick'] }],
+      z: [{ z: ['raised', 'above', 'overlay'] }],
+    },
   },
 });
 

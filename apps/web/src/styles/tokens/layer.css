@@ -1,0 +1,27 @@
+/**
+ * Which things sit on top of which, used through the z-* classes, such as
+ * z-overlay. Pick one by what the thing has to cover. Anything else stays in
+ * the page's normal order, which needs no class.
+ */
+@theme static {
+  /** Something lifted above its neighbours, such as an item being dragged. */
+  --layer-raised: 10;
+
+  /** Something shown over raised things, such as a reaction over a tag. */
+  --layer-above: 20;
+
+  /** Something over the whole page, such as a dialog, a menu, a tooltip or a toast. */
+  --layer-overlay: 50;
+}
+
+@utility z-raised {
+  z-index: var(--layer-raised);
+}
+
+@utility z-above {
+  z-index: var(--layer-above);
+}
+
+@utility z-overlay {
+  z-index: var(--layer-overlay);
+}

@@ -27,6 +27,20 @@ describe('cn', () => {
     expect(cn('rounded-md', 'rounded-control')).toBe('rounded-control');
   });
 
+  it('keeps a border width beside a border colour', () => {
+    expect(cn('border-thick', 'border-normal')).toBe(
+      'border-thick border-normal',
+    );
+  });
+
+  it('keeps the later of two border widths', () => {
+    expect(cn('border-2', 'border-thin')).toBe('border-thin');
+  });
+
+  it('keeps the later of two layers', () => {
+    expect(cn('z-50', 'z-overlay')).toBe('z-overlay');
+  });
+
   it('keeps the later of two shadows', () => {
     expect(cn('shadow-lg', 'shadow-floating')).toBe('shadow-floating');
     expect(cn('drop-shadow', 'drop-shadow-hard')).toBe('drop-shadow-hard');

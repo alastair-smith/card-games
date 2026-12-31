@@ -12,6 +12,8 @@
 @import "./tokens/spacing.css";
 @import "./tokens/radius.css";
 @import "./tokens/shadow.css";
+@import "./tokens/border-width.css";
+@import "./tokens/layer.css";
 
 @theme {
   /* old names, until components use the classes from tokens/ (#598) */
