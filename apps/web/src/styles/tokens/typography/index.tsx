@@ -27,30 +27,40 @@ const SampleCard = ({
   sampleClassName,
   sampleText,
   fontClassNames = [],
+  isFontNameShown = false,
 }: {
   name: string;
   usage?: string | undefined;
   sampleClassName: string;
   sampleText: string;
   fontClassNames?: string[];
+  isFontNameShown?: boolean;
 }) => {
   const sampleRef = useRef<HTMLParagraphElement>(null);
   const [measurements, setMeasurements] = useState<string>();
+  const [fontName, setFontName] = useState<string>();
 
   useEffect(() => {
     if (!sampleRef.current) return;
-    const { fontSize, lineHeight, fontWeight } = getComputedStyle(
+    const { fontSize, lineHeight, fontWeight, fontFamily } = getComputedStyle(
       sampleRef.current,
     );
     setMeasurements(
       `Size ${fontSize} · Line height ${lineHeight} · Weight ${fontWeight}`,
     );
+    // Storybook's next/font sets each font's variable to its family name
+    setFontName(fontFamily.split(',')[0]?.trim().replaceAll(/['"]/g, ''));
   }, []);
 
   return (
     <div className='flex flex-col gap-1 rounded-md border border-white bg-panel p-2'>
       <dt className='flex flex-wrap items-baseline justify-between gap-x-2 text-sm'>
-        <code className='font-medium'>{name}</code>
+        <span>
+          <code className='font-medium'>{name}</code>
+          {isFontNameShown && fontName && (
+            <span className='font-semibold'> · {fontName}</span>
+          )}
+        </span>
         {measurements && (
           <span className='text-muted text-xs'>{measurements}</span>
         )}
@@ -136,6 +146,7 @@ export const TypographyTokens = ({
               usage={font.usage}
               sampleClassName={cn(font.className, 'text-2xl')}
               sampleText={shownText}
+              isFontNameShown
             />
           ))}
         </dl>
