@@ -1,10 +1,10 @@
-import { ColourWheel } from '~/styles/tokens/colour-tokens/colour-wheel';
 import {
   DEFAULT_PLAYER_COLOR,
   PLAYER_COLOR_OPTIONS,
   type PlayerColor,
   playerColorHighlight,
 } from '~/utils/player-color';
+import { ColourWheel } from '../colour-tokens/colour-wheel';
 
 type PlayerColourOption = {
   key: PlayerColor;

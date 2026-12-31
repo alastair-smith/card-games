@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { readScale, SCALE_FILES } from '~/styles/tokens/lib/read-scale';
-import { parseTypography } from '~/styles/tokens/lib/read-typography';
+import { readScale, SCALE_FILES } from '../../.storybook/tokens/lib/read-scale';
+import { parseTypography } from '../../.storybook/tokens/lib/read-typography';
 import { cn } from './cn';
 
 // Vitest replaces CSS imports with empty strings, so read the files from disk

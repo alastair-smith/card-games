@@ -3,7 +3,7 @@ import { icons } from 'lucide-react';
 // Loaded only when asked for, so the source reaches the browser only on the
 // Icons page
 const sourceLoaders = import.meta.glob<string>(
-  ['../../../**/*.{ts,tsx}', '!../../../**/*.{test,stories}.{ts,tsx}'],
+  ['../../../src/**/*.{ts,tsx}', '!../../../src/**/*.{test,stories}.{ts,tsx}'],
   { query: '?raw', import: 'default' },
 );
 

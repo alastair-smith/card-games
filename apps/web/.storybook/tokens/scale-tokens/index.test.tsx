@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import type { Scale } from '~/styles/tokens/lib/read-scale';
+import type { Scale } from '../lib/read-scale';
 import { ScaleTokens } from '.';
 
 const spacing: Scale = {

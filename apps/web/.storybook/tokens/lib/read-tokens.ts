@@ -74,11 +74,14 @@ export const TOKEN_FILES = [
 const inheritedVariable = (value: string) =>
   value.match(/^var\((--[\w-]+)\)$/)?.[1];
 
-const tokenFileSources = import.meta.glob<string>('../*.css', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
+const tokenFileSources = import.meta.glob<string>(
+  '../../../src/styles/tokens/*.css',
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  },
+);
 
 export const parseTokenFile = (
   source: string,

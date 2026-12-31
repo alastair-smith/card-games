@@ -1,11 +1,14 @@
 import postcss from 'postcss';
 import { commentText } from './comment-text';
 
-const typographySources = import.meta.glob<string>('../typography.css', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
+const typographySources = import.meta.glob<string>(
+  '../../../src/styles/tokens/typography.css',
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  },
+);
 
 export type FontToken = {
   name: string;

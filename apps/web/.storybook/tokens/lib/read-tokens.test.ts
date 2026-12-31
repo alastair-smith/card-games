@@ -5,7 +5,10 @@ import { SCALE_FILES } from './read-scale';
 import { parseTokenFile, readTokenGroups, TOKEN_FILES } from './read-tokens';
 
 // Vitest replaces CSS imports with empty strings, so read the files from disk
-const tokensFolder = path.join(import.meta.dirname, '..');
+const tokensFolder = path.join(
+  import.meta.dirname,
+  '../../../src/styles/tokens',
+);
 const tokenFiles = Object.fromEntries(
   readdirSync(tokensFolder)
     // The other files have their own readers

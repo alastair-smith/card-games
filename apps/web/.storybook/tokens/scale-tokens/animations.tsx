@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '~/components/ui/button';
-import {
-  readScale,
-  type Scale,
-  type ScaleToken,
-} from '~/styles/tokens/lib/read-scale';
+import { readScale, type Scale, type ScaleToken } from '../lib/read-scale';
 import { ScaleTokens } from '.';
 
 const MotionSample = ({ token }: { token: ScaleToken }) => {

@@ -1,4 +1,4 @@
-import { readScale, type Scale } from '~/styles/tokens/lib/read-scale';
+import { readScale, type Scale } from '../lib/read-scale';
 import { ScaleTokens } from '.';
 
 export const CornersAndShadowsTokens = ({

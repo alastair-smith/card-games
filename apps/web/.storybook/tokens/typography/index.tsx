@@ -1,12 +1,9 @@
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { Input } from '~/components/ui/input';
 import { Label } from '~/components/ui/label';
-import {
-  readTypography,
-  type Typography,
-} from '~/styles/tokens/lib/read-typography';
 import { reactionEmojiSchema } from '~/types/game';
 import { cn } from '~/utils/cn';
+import { readTypography, type Typography } from '../lib/read-typography';
 
 export const FONT_SIZES = [
   'text-xs',

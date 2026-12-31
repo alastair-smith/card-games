@@ -3,7 +3,7 @@ import type { StorybookConfig } from '@storybook/nextjs-vite';
 const config: StorybookConfig = {
   stories: [
     './introduction.mdx',
-    '../src/**/*.mdx',
+    './tokens/*.mdx',
     '../src/**/*.stories.@(ts|tsx)',
   ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],

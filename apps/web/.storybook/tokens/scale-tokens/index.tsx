@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import type { Scale, ScaleToken } from '~/styles/tokens/lib/read-scale';
+import type { Scale, ScaleToken } from '../lib/read-scale';
 
 const ScaleTokenCard = ({
   token,

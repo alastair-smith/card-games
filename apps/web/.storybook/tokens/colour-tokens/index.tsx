@@ -2,14 +2,14 @@ import { useId, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Label } from '~/components/ui/label';
-import { filterTokenGroups } from '~/styles/tokens/lib/filter-token-groups';
-import { readHsl, resolveVariables } from '~/styles/tokens/lib/read-hsl';
+import { cn } from '~/utils/cn';
+import { filterTokenGroups } from '../lib/filter-token-groups';
+import { readHsl, resolveVariables } from '../lib/read-hsl';
 import {
   readTokenGroups,
   type Token,
   type TokenGroup,
-} from '~/styles/tokens/lib/read-tokens';
-import { cn } from '~/utils/cn';
+} from '../lib/read-tokens';
 import { ColourWheel } from './colour-wheel';
 
 const TokenCard = ({

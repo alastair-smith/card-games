@@ -3,12 +3,9 @@ import { useEffect, useId, useState } from 'react';
 import { Input } from '~/components/ui/input';
 import { Label } from '~/components/ui/label';
 import { Link } from '~/components/ui/link';
-import {
-  type ImportedIcon,
-  readImportedIcons,
-} from '~/styles/tokens/lib/read-icons';
-import { readScale, type Scale } from '~/styles/tokens/lib/read-scale';
-import { ScaleTokens } from '~/styles/tokens/scale-tokens';
+import { type ImportedIcon, readImportedIcons } from '../lib/read-icons';
+import { readScale, type Scale } from '../lib/read-scale';
+import { ScaleTokens } from '../scale-tokens';
 
 const IconSizes = ({ iconSizes }: { iconSizes: Scale }) => (
   <ScaleTokens

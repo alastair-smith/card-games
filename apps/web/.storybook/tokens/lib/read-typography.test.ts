@@ -63,7 +63,10 @@ describe('reading typography', () => {
   describe('the typography file', () => {
     const typography = parseTypography(
       readFileSync(
-        path.join(import.meta.dirname, '..', 'typography.css'),
+        path.join(
+          import.meta.dirname,
+          '../../../src/styles/tokens/typography.css',
+        ),
         'utf8',
       ),
     );

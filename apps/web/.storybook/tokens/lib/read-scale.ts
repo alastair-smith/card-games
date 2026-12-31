@@ -93,11 +93,14 @@ export const SCALE_FILES: ScaleFile[] = [
   },
 ];
 
-const scaleSources = import.meta.glob<string>('../*.css', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
+const scaleSources = import.meta.glob<string>(
+  '../../../src/styles/tokens/*.css',
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  },
+);
 
 const firstVariable = (value: string) => value.match(/var\((--[\w-]+)\)/)?.[1];
 

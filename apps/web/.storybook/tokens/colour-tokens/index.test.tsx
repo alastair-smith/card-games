@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { readTokenGroups } from '~/styles/tokens/lib/read-tokens';
+import { readTokenGroups } from '../lib/read-tokens';
 import { ColourTokens } from '.';
 
 const groups = readTokenGroups({

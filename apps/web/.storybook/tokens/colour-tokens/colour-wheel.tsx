@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react';
-import { readHue } from '~/styles/tokens/lib/read-hsl';
+import { readHue } from '../lib/read-hsl';
 
 const edgePoint = (turn: number) => {
   const angle = turn * 2 * Math.PI;

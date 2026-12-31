@@ -4,7 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { parseScale, readScale, SCALE_FILES } from './read-scale';
 
 // Vitest replaces CSS imports with empty strings, so read the files from disk
-const tokensFolder = path.join(import.meta.dirname, '..');
+const tokensFolder = path.join(
+  import.meta.dirname,
+  '../../../src/styles/tokens',
+);
 const scaleSources = Object.fromEntries(
   readdirSync(tokensFolder)
     .filter((fileName) => fileName.endsWith('.css'))

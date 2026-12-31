@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  readScale,
-  type Scale,
-  type ScaleToken,
-} from '~/styles/tokens/lib/read-scale';
+import { readScale, type Scale, type ScaleToken } from '../lib/read-scale';
 import { ScaleTokens } from '.';
 
 /** Whether the page is at least as wide as the breakpoint, as Tailwind checks it */

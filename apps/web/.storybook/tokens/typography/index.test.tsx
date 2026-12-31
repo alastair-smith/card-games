@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { parseTypography } from '~/styles/tokens/lib/read-typography';
 import { reactionEmojiSchema } from '~/types/game';
+import { parseTypography } from '../lib/read-typography';
 import { FONT_SIZES, TypographyTokens } from '.';
 
 const typography = parseTypography(`/** Fonts and text styles. */
