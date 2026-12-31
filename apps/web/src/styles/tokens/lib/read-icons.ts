@@ -9,7 +9,6 @@ const sourceLoaders = import.meta.glob<string>(
 
 const LUCIDE_IMPORT_PATTERN = /import\s*\{([^}]*)\}\s*from\s*'lucide-react'/g;
 
-/** A name in Lucide's icons, such as Crown */
 type IconName = keyof typeof icons;
 
 export type ImportedIcon = {
@@ -20,7 +19,7 @@ export type ImportedIcon = {
 const isIconName = (name: string): name is IconName =>
   Object.hasOwn(icons, name);
 
-/** The Lucide icon names a file imports, whichever alias it uses */
+/** Includes icons imported under an alias */
 export const parseLucideImports = (source: string): IconName[] =>
   [...source.matchAll(LUCIDE_IMPORT_PATTERN)]
     .flatMap((match) => (match[1] ?? '').split(','))

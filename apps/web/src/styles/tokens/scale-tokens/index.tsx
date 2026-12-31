@@ -55,7 +55,6 @@ export type ScaleSection = {
   renderSample?: (token: ScaleToken) => ReactNode;
 };
 
-/** Lists each token of one or more scales, with a sample of each */
 export const ScaleTokens = ({ sections }: { sections: ScaleSection[] }) => {
   const headingId = useId();
 

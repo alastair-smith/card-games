@@ -1,7 +1,6 @@
 import { type KeyboardEvent, useEffect, useState } from 'react';
 import { readHue } from '~/styles/tokens/lib/read-hsl';
 
-/** A point on the wheel's edge, clockwise from the top */
 const edgePoint = (turn: number) => {
   const angle = turn * 2 * Math.PI;
   return `${50 + Math.sin(angle) * 50} ${50 - Math.cos(angle) * 50}`;

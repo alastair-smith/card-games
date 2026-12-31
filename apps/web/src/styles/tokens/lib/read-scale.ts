@@ -6,7 +6,6 @@ export type ScaleToken = {
   classNames: string[];
   value: string;
   usage: string | undefined;
-  /** The first variable the value is built from */
   inheritsFrom: string | undefined;
 };
 
@@ -26,9 +25,8 @@ type ScaleNamespace = {
 type ScaleFile = {
   name: string;
   namespaces: ScaleNamespace[];
-  /** Whether each value is a length, so the docs can show it in pixels */
+  /** So the docs can show it in pixels */
   isLength: boolean;
-  /** Whether each token must be built from another variable */
   isBuiltFromVariables: boolean;
 };
 

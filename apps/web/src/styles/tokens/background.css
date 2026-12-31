@@ -48,10 +48,7 @@
   --background-color-action-danger-disabled: var(--color-faded-red);
 }
 
-/* Each background sets its normal text colour, and the colours text-normal,
-   text-muted, text-danger, border-normal, border-muted and border-danger use
-   inside it, from
-   the ones in text.css and border.css */
+/* Each background sets the text and border colours used inside it */
 @utility bg-main {
   --foreground-normal: var(--foreground-light);
   --foreground-muted: var(--foreground-light-muted);

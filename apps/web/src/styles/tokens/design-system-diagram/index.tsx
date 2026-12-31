@@ -21,7 +21,6 @@ const TOKEN_PAGES: DocsPage[] = [
   { title: 'Icons', id: 'icons--docs' },
 ];
 
-/** From the top of the diagram down, each built from the layers below */
 const LAYERS: DesignSystemLayer[] = [
   {
     name: 'Feature components',
