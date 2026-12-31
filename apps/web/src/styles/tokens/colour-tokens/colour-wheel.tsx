@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useEffect, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { readHue } from '~/styles/tokens/lib/read-hsl';
 
 const edgePoint = (turn: number) => {
@@ -10,9 +10,9 @@ export type WheelColour = {
   name: string;
   /** A CSS colour, or var() of a colour variable */
   value: string;
+  /** From the source, so the order doesn't depend on how a build writes the CSS */
+  hsl: string | undefined;
 };
-
-const variableName = (value: string) => value.match(/^var\((--[\w-]+)\)$/)?.[1];
 
 export const ColourWheel = ({
   colours,
@@ -27,28 +27,10 @@ export const ColourWheel = ({
   onColourClick?: (name: string) => void;
   onClear?: () => void;
 }) => {
-  const [sortedColours, setSortedColours] = useState<WheelColour[]>([]);
-  // A string, as filtering makes a new colours array on every render
-  const coloursJson = JSON.stringify(colours);
-
-  // The browser replaces var() in each variable's value
-  useEffect(() => {
-    const rootStyle = getComputedStyle(document.documentElement);
-    const hueOf = (colour: WheelColour) => {
-      const name = variableName(colour.value);
-      return (
-        readHue(
-          name ? rootStyle.getPropertyValue(name).trim() : colour.value,
-        ) ?? 0
-      );
-    };
-    const parsedColours: WheelColour[] = JSON.parse(coloursJson);
-    setSortedColours(
-      parsedColours.sort(
-        (colour, otherColour) => hueOf(colour) - hueOf(otherColour),
-      ),
-    );
-  }, [coloursJson]);
+  const hueOf = (colour: WheelColour) => readHue(colour.hsl ?? '') ?? 0;
+  const sortedColours = [...colours].sort(
+    (colour, otherColour) => hueOf(colour) - hueOf(otherColour),
+  );
 
   const isOnlyColour = sortedColours.length === 1;
   const isSelectable = Boolean(onColourClick);

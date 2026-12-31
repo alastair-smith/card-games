@@ -1,10 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Label } from '~/components/ui/label';
-import { computedColorToHsl } from '~/styles/tokens/lib/computed-color-to-hsl';
 import { filterTokenGroups } from '~/styles/tokens/lib/filter-token-groups';
-import { readHsl } from '~/styles/tokens/lib/read-hsl';
+import { readHsl, resolveVariables } from '~/styles/tokens/lib/read-hsl';
 import {
   readTokenGroups,
   type Token,
@@ -15,27 +14,13 @@ import { ColourWheel } from './colour-wheel';
 
 const TokenCard = ({
   token,
+  hsl,
   onTokenNameClick,
 }: {
   token: Token;
+  hsl: string | undefined;
   onTokenNameClick: (name: string) => void;
 }) => {
-  const swatchRef = useRef<HTMLElement>(null);
-  const [computedHsl, setComputedHsl] = useState<string>();
-
-  // The browser replaces var() in the variable's value; the shown colour is a
-  // fallback, as it's rounded to 8-bit RGB
-  useEffect(() => {
-    if (!swatchRef.current) return;
-    const variableValue = getComputedStyle(document.documentElement)
-      .getPropertyValue(token.name)
-      .trim();
-    setComputedHsl(
-      readHsl(variableValue) ??
-        computedColorToHsl(getComputedStyle(swatchRef.current).backgroundColor),
-    );
-  }, [token.name]);
-
   return (
     <div className='grid grid-cols-[auto_1fr] grid-rows-[auto_auto_1fr] gap-x-3 gap-y-1 rounded-md border border-white bg-panel p-2 text-sm'>
       <dt className='col-start-2 font-medium'>
@@ -49,7 +34,6 @@ const TokenCard = ({
         </Button>
       </dt>
       <dd
-        ref={swatchRef}
         aria-hidden
         className='col-start-1 row-span-3 row-start-1 flex h-12 w-18 items-center justify-center rounded-tr-full rounded-bl-full border-2 border-white font-bold text-lg'
         style={{
@@ -79,7 +63,7 @@ const TokenCard = ({
           token.usage ? 'row-start-3' : 'row-start-2',
         )}
       >
-        <span className='whitespace-nowrap'>{computedHsl ?? token.value}</span>
+        <span className='whitespace-nowrap'>{hsl ?? token.value}</span>
         {token.inheritsFrom && (
           <Button
             variant='link'
@@ -107,6 +91,13 @@ export const ColourTokens = ({
 }) => {
   const searchId = useId();
   const [search, setSearch] = useState('');
+  const valuesByName = new Map(
+    groups.flatMap((group) =>
+      group.tokens.map((token) => [token.name, token.value] as const),
+    ),
+  );
+  const hslOf = (token: Token) =>
+    readHsl(resolveVariables(token.value, valuesByName));
   const searchInputRef = useRef<HTMLInputElement>(null);
   const filteredGroups = filterTokenGroups(groups, search);
   const colourCount = filteredGroups.reduce(
@@ -166,6 +157,7 @@ export const ColourTokens = ({
               colours={group.tokens.map((token) => ({
                 name: token.name,
                 value: `var(${token.name})`,
+                hsl: hslOf(token),
               }))}
               title='Palette colours in order of hue'
               caption='Select palette colour.'
@@ -178,6 +170,7 @@ export const ColourTokens = ({
               <TokenCard
                 key={token.name}
                 token={token}
+                hsl={hslOf(token)}
                 onTokenNameClick={setSearch}
               />
             ))}

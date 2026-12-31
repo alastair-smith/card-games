@@ -33,6 +33,14 @@ describe('colour tokens', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows a colour that inherits another as the hsl it comes out as', () => {
+    render(<ColourTokens groups={groups} />);
+
+    expect(
+      screen.getByRole('region', { name: 'background' }),
+    ).toHaveTextContent('hsl(290 25% 95%)');
+  });
+
   it('shows only the colours matching the search', () => {
     render(<ColourTokens groups={groups} />);
 

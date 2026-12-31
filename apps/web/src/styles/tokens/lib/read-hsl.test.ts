@@ -1,5 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { readHsl, readHue } from './read-hsl';
+import { readHsl, readHue, resolveVariables } from './read-hsl';
+
+describe('resolving the variables in a colour', () => {
+  const valuesByName = new Map([
+    ['--color-slate', 'hsl(210 33% 18%)'],
+    ['--color-light-slate', 'hsl(from var(--color-slate) h s 40%)'],
+    ['--border-dark', 'var(--color-light-slate)'],
+  ]);
+
+  it('swaps in the value of a variable it inherits, through every step', () => {
+    expect(resolveVariables('var(--border-dark)', valuesByName)).toBe(
+      'hsl(from hsl(210 33% 18%) h s 40%)',
+    );
+  });
+
+  it('leaves a variable that is not in the token files as it is', () => {
+    expect(resolveVariables('var(--unknown)', valuesByName)).toBe(
+      'var(--unknown)',
+    );
+  });
+});
 
 describe('reading a colour as hsl', () => {
   it('reads an hsl colour as written', () => {

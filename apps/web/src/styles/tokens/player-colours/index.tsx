@@ -55,6 +55,7 @@ export const PlayerColours = ({
       colours={colours.map((colour) => ({
         name: colour.name,
         value: colour.value,
+        hsl: colour.value,
       }))}
       title='Player colours in order of hue'
       caption='Player colours in order of hue, to show how far apart they are.'
