@@ -163,7 +163,12 @@ export const ColourTokens = ({
           {group.description && <p>{group.description}</p>}
           {group.kind === 'palette' && (
             <ColourWheel
-              tokens={group.tokens}
+              colours={group.tokens.map((token) => ({
+                name: token.name,
+                value: `var(${token.name})`,
+              }))}
+              title='Palette colours in order of hue'
+              caption='Select palette colour.'
               onColourClick={setSearch}
               onClear={() => setSearch('')}
             />

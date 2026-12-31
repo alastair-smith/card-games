@@ -1,5 +1,6 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
 import { ColourTokens } from './colour-tokens';
+import { PlayerColours } from './player-colours';
 
 <Meta title="Colours" />
 
@@ -9,4 +10,12 @@ Each colour is read from the files in `apps/web/src/styles/tokens/`, one section
 
 <Unstyled>
   <ColourTokens />
+</Unstyled>
+
+## Player colours
+
+Player colours are read from `PLAYER_COLOR_OPTIONS` in `apps/web/src/utils/player-color.ts` rather than CSS, as the server checks a player's choice against the same list.
+
+<Unstyled>
+  <PlayerColours />
 </Unstyled>
