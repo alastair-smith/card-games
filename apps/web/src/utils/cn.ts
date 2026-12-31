@@ -9,7 +9,6 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: ['caption', 'label', 'body', 'heading', 'title', 'display', 'hero'],
-      font: ['body', 'display', 'accent'],
       spacing: [
         'tight',
         'related',
