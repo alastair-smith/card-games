@@ -1,4 +1,5 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { DesignSystemDiagram } from '../src/styles/tokens/design-system-diagram';
 
 <Meta title="Introduction" />
 
@@ -12,6 +13,21 @@ The components of Play Cards, the app for playing multiplayer card games online 
 - **Checking screen sizes:** the viewport menu in the toolbar sets the screen size of a story. A component's Docs page shows its stories at the page's width, without running their `play` functions
 - **Testing:** in CI, each story runs as a test in a real browser. A story's `play` function clicks or types through it and checks the result, and the accessibility addon warns about problems it finds
 - **Previewing pull requests:** each pull request that changes the app gets its own copy of this Storybook
+
+## How the design system fits together
+
+The design system is built in layers, each from the layers below it, so a change to a lower layer reaches everything above it:
+
+- **Primitive tokens:** raw values with no meaning of their own, such as the palette and Tailwind's spacing step. Only semantic tokens use them
+- **Semantic tokens:** values named by what they're for, such as `bg-surface`, `text-body` or `gap-related`, each built from a primitive. The pages after this one list them, with when to use each
+- **Base components and layouts:** the building blocks in `~/components/ui`, such as buttons, inputs and dialogs, styled only with semantic tokens, and the layouts in `~/components/layout` that arrange them on a page
+- **Feature components:** parts of the app or a game, such as the lobby, a player tag or a game's hand, built from base components and layouts
+
+Pick the semantic token for what something is, rather than a value that looks right, and add a token when nothing fits. Moving components onto the semantic tokens is [#598](https://github.com/alastair-smith/card-games/issues/598).
+
+<Unstyled>
+  <DesignSystemDiagram />
+</Unstyled>
 
 ## Writing stories
 
